@@ -51,9 +51,10 @@ services:
       retries: 30
   user-service:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./user-service/target/user-service-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8091:8091", "127.0.0.1:9091:9091"]
     environment:
@@ -78,9 +79,10 @@ services:
       kafka: {condition: service_healthy}
   tour-service:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./tour-service/target/tour-service-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8092:8092", "127.0.0.1:9092:9092"]
     environment:
@@ -105,9 +107,10 @@ services:
       kafka: {condition: service_healthy}
   booking-service:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./booking-service/target/booking-service-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8093:8093", "127.0.0.1:9093:9093"]
     environment:
@@ -132,9 +135,10 @@ services:
       kafka: {condition: service_healthy}
   payment-service:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./payment-service/target/payment-service-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8094:8094", "127.0.0.1:9094:9094"]
     environment:
@@ -159,9 +163,10 @@ services:
       kafka: {condition: service_healthy}
   notification-service:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./notification-service/target/notification-service-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8095:8095", "127.0.0.1:9095:9095"]
     environment:
@@ -186,9 +191,10 @@ services:
       kafka: {condition: service_healthy}
   analytics-service:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./analytics-service/target/analytics-service-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8096:8096", "127.0.0.1:9096:9096"]
     environment:
@@ -213,9 +219,10 @@ services:
       kafka: {condition: service_healthy}
   auth-service:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./auth-service/target/auth-service-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8190:8190"]
     environment:
@@ -242,9 +249,10 @@ services:
       kafka: {condition: service_healthy}
   graphql-api:
     image: eclipse-temurin:17-jre
+    restart: unless-stopped
     profiles: [full]
     working_dir: /app
-    command: ["java", "-Xmx192m", "-jar", "/app/app.jar"]
+    command: ["java", "-Xmx192m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=64m", "-XX:ReservedCodeCacheSize=96m", "-Xss512k", "-jar", "/app/app.jar"]
     volumes: ["./graphql-api/target/graphql-api-1.0.0.jar:/app/app.jar:ro"]
     ports: ["127.0.0.1:8180:8080"]
     environment:

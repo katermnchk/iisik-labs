@@ -1,0 +1,976 @@
+{
+  "info": {
+    "_postman_id": "bf3f6f94-6249-4d72-bc84-5a01252e6d42",
+    "name": "ИИСиК ЛР7 - Защита - Ременчик",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Подготовлено для локальной защиты ЛР7. Сначала Run только папки00. Папки01-03 показываются вручную вместе с кнопками в Desktop/ЛР7-защита. Вся коллекция целиком не запускается Runner: папка02 содержит ожидаемый отказ после остановки Tour. JWT живёт30минут, при необходимости повтори первые3входа. Подробнее в памятке."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8180"
+    },
+    {
+      "key": "password",
+      "value": "Lab567-Travel!"
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+          "if (!pm.info.requestName.includes('[СБОЙ]')) pm.test('GraphQL без ошибок',()=>pm.expect(pm.response.json().errors).to.be.undefined);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00. Подготовка и рабочий сценарий - RUN ЭТОЙ ПАПКИ",
+      "description": "Run этой папки создаёт новый тур, бронь и учебный платёж, сохраняет токены и ID. После успешного прогона переходи к папкам01-03.",
+      "item": [
+        {
+          "name": "01. Вход client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:AuthenticateInput!){authenticate(input:$i){accessToken user{id role{code}}}}\",\n  \"variables\": {\n    \"i\": {\n      \"email\": \"user1@example.test\",\n      \"password\": \"{{password}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const a=pm.response.json();pm.test('Вход успешен',()=>pm.expect(a.errors).to.be.undefined);pm.collectionVariables.set('clientToken',a.data.authenticate.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02. Вход staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:AuthenticateInput!){authenticate(input:$i){accessToken user{id role{code}}}}\",\n  \"variables\": {\n    \"i\": {\n      \"email\": \"user3@example.test\",\n      \"password\": \"{{password}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const a=pm.response.json();pm.test('Вход успешен',()=>pm.expect(a.errors).to.be.undefined);pm.collectionVariables.set('staffToken',a.data.authenticate.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03. Вход admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:AuthenticateInput!){authenticate(input:$i){accessToken user{id role{code}}}}\",\n  \"variables\": {\n    \"i\": {\n      \"email\": \"user4@example.test\",\n      \"password\": \"{{password}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const a=pm.response.json();pm.test('Вход успешен',()=>pm.expect(a.errors).to.be.undefined);pm.collectionVariables.set('adminToken',a.data.authenticate.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04. Продажи до текущего платежа",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{salesAnalytics(filter:{from:\\\"2026-01-01T00:00:00Z\\\",to:\\\"2031-01-01T00:00:00Z\\\"}){grossSales{amountMinor}}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('salesBefore',pm.response.json().data.salesAnalytics.grossSales.amountMinor);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05. Направления",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{directions{id country city}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('directionId',pm.response.json().data.directions[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06. Создать тур",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{staffToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:CreateTourInput!){createTour(input:$i){id version}}\",\n  \"variables\": {\n    \"i\": {\n      \"directionId\": \"{{directionId}}\",\n      \"title\": \"{{tourTitle}}\",\n      \"description\": \"Проверка интеграции\",\n      \"durationDays\": 3\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tourTitle','Защита '+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tourId',pm.response.json().data.createTour.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07. Создать выезд",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{staffToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:CreateScheduleInput!){createSchedule(input:$i){id priceVersion}}\",\n  \"variables\": {\n    \"i\": {\n      \"tourId\": \"{{tourId}}\",\n      \"startsAt\": \"2030-06-01T10:00:00Z\",\n      \"endsAt\": \"2030-06-04T10:00:00Z\",\n      \"capacity\": 20,\n      \"basePriceMinor\": \"120000\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const a=pm.response.json().data.createSchedule;pm.collectionVariables.set('scheduleId',a.id);pm.collectionVariables.set('priceVersion',a.priceVersion);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08. Прочитать версию тура",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{staffToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($id:ID!){tour(id:$id){id version status}}\",\n  \"variables\": {\n    \"id\": \"{{tourId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tourVersion',pm.response.json().data.tour.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09. Опубликовать тур",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{staffToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:UpdateTourInput!){updateTour(input:$i){id status}}\",\n  \"variables\": {\n    \"i\": {\n      \"id\": \"{{tourId}}\",\n      \"status\": \"PUBLISHED\",\n      \"expectedVersion\": \"{{tourVersion}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Тур опубликован',()=>pm.expect(pm.response.json().data.updateTour.status).to.equal('PUBLISHED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10. Создать бронь",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status total{amountMinor}}}\",\n  \"variables\": {\n    \"i\": {\n      \"scheduleId\": \"{{scheduleId}}\",\n      \"travelerCount\": 2,\n      \"expectedPriceVersion\": \"{{priceVersion}}\"\n    },\n    \"key\": \"defense-{{scheduleId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('bookingId',pm.response.json().data.createBooking.id);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Бронь ожидает оплаты',()=>pm.expect(pm.response.json().data.createBooking.status).to.equal('PENDING_PAYMENT'));pm.collectionVariables.set('expectedAmount',pm.response.json().data.createBooking.total.amountMinor);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11. Повторить бронь с тем же ключом",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status}}\",\n  \"variables\": {\n    \"i\": {\n      \"scheduleId\": \"{{scheduleId}}\",\n      \"travelerCount\": 2,\n      \"expectedPriceVersion\": \"{{priceVersion}}\"\n    },\n    \"key\": \"defense-{{scheduleId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Та же бронь',()=>pm.expect(pm.response.json().data.createBooking.id).to.equal(pm.collectionVariables.get('bookingId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12. Создать платёж",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:CreatePaymentInput!,$key:String!){createPayment(input:$i,idempotencyKey:$key){id status}}\",\n  \"variables\": {\n    \"i\": {\n      \"bookingId\": \"{{bookingId}}\"\n    },\n    \"key\": \"payment-{{bookingId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('paymentId',pm.response.json().data.createPayment.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13. Подтвердить учебный платёж",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{staffToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($id:ID!){confirmPayment(paymentId:$id){id status}}\",\n  \"variables\": {\n    \"id\": \"{{paymentId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Платёж подтверждён',()=>pm.expect(pm.response.json().data.confirmPayment.status).to.equal('SUCCEEDED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14. Kafka: дождаться CONFIRMED",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($id:ID!){booking(id:$id){id status payments{id status}}}\",\n  \"variables\": {\n    \"id\": \"{{bookingId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const started = Date.now();",
+                  "const ready = a => !a.errors && (a.data.booking.status==='CONFIRMED' && a.data.booking.payments.some(p=>p.id===pm.collectionVariables.get('paymentId') && p.status==='SUCCEEDED'));",
+                  "const projectionRequest = {url: pm.variables.replaceIn(pm.request.url.toString()), method:'POST', header:pm.request.headers.all().map(h=>({key:h.key,value:pm.variables.replaceIn(h.value)})), body:{mode:'raw',raw:pm.variables.replaceIn(pm.request.body.raw)}};",
+                  "function inspect(a) {",
+                  " if (ready(a)) { pm.test('Бронь подтверждена Kafka',()=>pm.expect(ready(a)).to.equal(true)); return; }",
+                  " if (Date.now()-started >= 20000) { pm.test('Бронь подтверждена Kafka за 20 секунд',()=>pm.expect(JSON.stringify(a),'Асинхронная проекция не обновилась').to.equal('READY')); return; }",
+                  " setTimeout(()=>pm.sendRequest(projectionRequest,(error,response)=> { if(error) {pm.test('Повторный запрос доступен',()=>pm.expect(error).to.equal(null));return;} inspect(response.json());}),500);",
+                  "}",
+                  "inspect(pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15. Уведомления",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{notifications(page:{page:0,size:100}){totalCount items{id title body}}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const started = Date.now();",
+                  "const ready = a => !a.errors && (a.data.notifications.items.some(n=>n.body===pm.collectionVariables.get('tourTitle') && n.title.includes('CONFIRMED')));",
+                  "const projectionRequest = {url: pm.variables.replaceIn(pm.request.url.toString()), method:'POST', header:pm.request.headers.all().map(h=>({key:h.key,value:pm.variables.replaceIn(h.value)})), body:{mode:'raw',raw:pm.variables.replaceIn(pm.request.body.raw)}};",
+                  "function inspect(a) {",
+                  " if (ready(a)) { pm.test('Уведомление текущей брони создано',()=>pm.expect(ready(a)).to.equal(true)); return; }",
+                  " if (Date.now()-started >= 20000) { pm.test('Уведомление текущей брони создано за 20 секунд',()=>pm.expect(JSON.stringify(a),'Асинхронная проекция не обновилась').to.equal('READY')); return; }",
+                  " setTimeout(()=>pm.sendRequest(projectionRequest,(error,response)=> { if(error) {pm.test('Повторный запрос доступен',()=>pm.expect(error).to.equal(null));return;} inspect(response.json());}),500);",
+                  "}",
+                  "inspect(pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "16. Аналитика администратора",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{salesAnalytics(filter:{from:\\\"2026-01-01T00:00:00Z\\\",to:\\\"2031-01-01T00:00:00Z\\\"}){grossSales{amountMinor}occupancy}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const started = Date.now();",
+                  "const ready = a => !a.errors && (BigInt(a.data.salesAnalytics.grossSales.amountMinor)>=BigInt(pm.collectionVariables.get('salesBefore'))+BigInt(pm.collectionVariables.get('expectedAmount')));",
+                  "const projectionRequest = {url: pm.variables.replaceIn(pm.request.url.toString()), method:'POST', header:pm.request.headers.all().map(h=>({key:h.key,value:pm.variables.replaceIn(h.value)})), body:{mode:'raw',raw:pm.variables.replaceIn(pm.request.body.raw)}};",
+                  "function inspect(a) {",
+                  " if (ready(a)) { pm.test('Оплата включена в продажи',()=>pm.expect(ready(a)).to.equal(true)); return; }",
+                  " if (Date.now()-started >= 20000) { pm.test('Оплата включена в продажи за 20 секунд',()=>pm.expect(JSON.stringify(a),'Асинхронная проекция не обновилась').to.equal('READY')); return; }",
+                  " setTimeout(()=>pm.sendRequest(projectionRequest,(error,response)=> { if(error) {pm.test('Повторный запрос доступен',()=>pm.expect(error).to.equal(null));return;} inspect(response.json());}),500);",
+                  "}",
+                  "inspect(pm.response.json());"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01. Redis-кеш - вручную",
+      "item": [
+        {
+          "name": "01. Направления - первое чтение",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "Сначала открой 02-Очистить-кеш.command. В логах будет cache miss.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{directions(activeOnly:true){id country city}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "02. Направления - повторное чтение",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "Нажми в течение 30 секунд после первого. В логах будет cache hit. Проверь TTL кнопкой 03.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{directions(activeOnly:true){id country city}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "03. Направления - после истечения TTL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "Подожди 31 секунду после записи кеша. Новый cache miss и RPC к Tour.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{directions(activeOnly:true){id country city}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Timeout и retry - вручную",
+      "item": [
+        {
+          "name": "01. Каталог - Tour работает",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{tours(page:{page:0,size:5}){totalCount items{id title}}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "02. [СБОЙ] Каталог - SERVICE_UNAVAILABLE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "Сначала открой 04-Остановить-Tour.command. Отказ ожидаем, HTTP200 допустим. В логах attempt=1,2,3.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{tours(page:{page:0,size:5}){totalCount}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Контролируемый отказ SERVICE_UNAVAILABLE',()=>pm.expect(pm.response.json().errors.some(e=>e.extensions.code==='SERVICE_UNAVAILABLE')).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03. me - работает при остановленном Tour",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{me{id email role{code}}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "04. Каталог - после восстановления",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "Сначала открой 05-Восстановить-Tour.command и дождись UP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{tours(page:{page:0,size:5}){totalCount items{id title}}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Kafka outbox - вручную",
+      "item": [
+        {
+          "name": "01. Новая бронь при остановленной Kafka",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status total{amountMinor}}}\",\n  \"variables\": {\n    \"i\": {\n      \"scheduleId\": \"{{scheduleId}}\",\n      \"travelerCount\": 2,\n      \"expectedPriceVersion\": \"{{priceVersion}}\"\n    },\n    \"key\": \"{{outboxKey}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "После папки00 останови Kafka кнопкой06. Создай бронь один раз и покажи outbox кнопкой07. Восстанови Kafka кнопкой08 и снова покажи outbox."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('outboxKey','outbox-'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json().data.createBooking;pm.collectionVariables.set('outboxBookingId',b.id);pm.test('Бронь сохранена',()=>pm.expect(b.status).to.equal('PENDING_PAYMENT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02. Прочитать сохранённую бронь",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($id:ID!){booking(id:$id){id status total{amountMinor}}}\",\n  \"variables\": {\n    \"id\": \"{{outboxBookingId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "03. Уведомления после восстановления Kafka",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{notifications(page:{page:0,size:30}){totalCount items{id title body}}}\",\n  \"variables\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
