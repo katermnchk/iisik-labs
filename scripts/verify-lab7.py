@@ -111,6 +111,10 @@ def publication():
 refused('publication without services rejected', 'INVALID_STATE', PUBLISH, publication(), staff)
 refused('admin cannot add accommodation', 'FORBIDDEN', ADD_ACCOMMODATION, {'i': accommodation(sid)}, admin)
 ok('employee adds accommodation', ADD_ACCOMMODATION, {'i': accommodation(sid)}, staff)
+refused('accommodation outside the departure dates rejected', 'BAD_REQUEST', ADD_ACCOMMODATION,
+        {'i': accommodation(sid, '2030-07-10', '2030-07-12')}, staff)
+refused('transport outside the departure dates rejected', 'BAD_REQUEST', ADD_TRANSPORT,
+        {'i': transport(sid, '2030-05-20')}, staff)
 refused('publication without transport rejected', 'INVALID_STATE', PUBLISH, publication(), staff)
 ok('employee adds transport', ADD_TRANSPORT, {'i': transport(sid)}, staff)
 ok('complete tour is published', PUBLISH, publication(), staff)
@@ -127,6 +131,7 @@ refused('departure without services cannot be booked', 'INVALID_STATE', BOOK,
         {'i': {'scheduleId': bare, 'travelerCount': 1, 'expectedPriceVersion': '1'}, 'k': uuid.uuid4().hex}, client)
 ok('complete departure is booked', BOOK,
    {'i': {'scheduleId': sid, 'travelerCount': 1, 'expectedPriceVersion': '1'}, 'k': uuid.uuid4().hex}, client)
+refused('package of a sold departure is frozen', 'CONFLICT', ADD_ACCOMMODATION, {'i': accommodation(sid)}, staff)
 
 def sql(db, query, user=None):
     return compose('exec', '-T', 'postgres', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', user or db + '_app',
@@ -306,8 +311,8 @@ excerpt['departure cancellation'] = matching(log_lines('booking-service'), trace
 other = ok('departure for lock check', 'mutation($i:CreateScheduleInput!){createSchedule(input:$i){id}}',
            {'i': {'tourId': tid, 'startsAt': '2030-10-01T10:00:00Z', 'endsAt': '2030-10-04T10:00:00Z',
                   'capacity': 5, 'basePriceMinor': '50000'}}, staff)['createSchedule']['id']
-ok('lock check accommodation', ADD_ACCOMMODATION, {'i': accommodation(other)}, staff)
-ok('lock check transport', ADD_TRANSPORT, {'i': transport(other)}, staff)
+ok('lock check accommodation', ADD_ACCOMMODATION, {'i': accommodation(other, '2030-10-01', '2030-10-04')}, staff)
+ok('lock check transport', ADD_TRANSPORT, {'i': transport(other, '2030-10-01')}, staff)
 
 
 def book_other():
@@ -361,6 +366,7 @@ for name, needles in {
     'business operation committed': ['business operation=BookingStatusChanged', 'outcome=committed'],
     'business refusal with reason': ['rejected code=INVALID_STATE', 'reason='],
     'third gRPC attempt': ['grpc failure', 'attempt=3'],
+    'refund retried while Payment is stopped': ['grpc failure', 'method=requestRefund', 'attempt=3'],
     'third Auth attempt': ['http failure target=auth', 'attempt=3'],
     'successful Auth call': ['http client target=auth', '/auth/validate'],
     'cache eviction': ['cache evict'],

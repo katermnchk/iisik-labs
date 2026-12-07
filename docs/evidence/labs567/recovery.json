@@ -1,7 +1,7 @@
 {
   "check": "orphan reservation after Booking crash is compensated",
   "ok": true,
-  "reservationId": "30f4de2e-9d7a-4126-b2f9-58132a1cec3e",
+  "reservationId": "d9a304c4-006b-4e48-b5a2-7b5ceedb2902",
   "baselineSeats": 2,
   "injectedSeats": 3,
   "recoveredSeats": 2,

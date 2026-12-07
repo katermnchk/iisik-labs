@@ -768,4 +768,39 @@ class BusinessRulesTest {
         service.finishCancellation(b.id(), "Departure cancelled", null).status());
     assertEquals(1, money.refunds);
   }
+
+  @Test
+  void serviceDatesMustFitTheDeparture() {
+    var t = tours(0, 90000);
+    var s = t.schedule(sid);
+    var late =
+        new AccommodationInput(sid, "Отель", "Адрес", s.startsAt(), s.endsAt().plusDays(2), "STD");
+    code("BAD_REQUEST", () -> t.addAccommodation(late, staff));
+    var early =
+        new TransportInput(
+            sid, TransportKind.BUS, "Перевозчик", "1", s.startsAt().minusDays(2), s.startsAt());
+    code("BAD_REQUEST", () -> t.addTransport(early, staff));
+    code(
+        "BAD_REQUEST",
+        () ->
+            t.updateSchedule(
+                new UpdateScheduleInput(
+                    sid,
+                    s.startsAt().plusDays(10),
+                    s.endsAt().plusDays(10),
+                    null,
+                    null,
+                    null,
+                    s.version()),
+                staff));
+  }
+
+  @Test
+  void soldPackageAndDurationAreFrozen() {
+    var t = tours(3, 90000);
+    var s = t.schedule(sid);
+    code("CONFLICT", () -> t.addAccommodation(hotel(s), staff));
+    code("CONFLICT", () -> t.addTransport(bus(s), staff));
+    code("CONFLICT", () -> t.updateTour(new UpdateTourInput(tid, null, null, 5, null, 1), staff));
+  }
 }

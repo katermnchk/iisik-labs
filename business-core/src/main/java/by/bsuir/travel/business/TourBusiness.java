@@ -87,6 +87,13 @@ public final class TourBusiness implements TourCommands, SeatPort {
           if (i.title() != null) text(i.title(), 180);
           int days = i.durationDays() == null ? t.durationDays() : i.durationDays();
           require(days > 0 && days <= 365, "BAD_REQUEST", "Duration must be in 1..365");
+          if (days != t.durationDays())
+            require(
+                t.schedules().stream()
+                    .filter(s -> s.endsAt().isAfter(OffsetDateTime.now(clock)))
+                    .allMatch(s -> s.reservedSeats() == 0),
+                "CONFLICT",
+                "Duration of a sold tour cannot be changed");
           var status = i.status() == null ? t.status() : i.status();
           if (status == TourStatus.PUBLISHED && t.status() != TourStatus.PUBLISHED)
             require(
@@ -179,6 +186,12 @@ public final class TourBusiness implements TourCommands, SeatPort {
               "INVALID_STATE",
               "Cancelled schedule cannot be changed");
           validSchedule(start, end, cap, price);
+          if (!start.isEqual(s.startsAt()) || !end.isEqual(s.endsAt())) {
+            for (var a : s.accommodations())
+              requireWithin(a.checkInAt(), a.checkOutAt(), start, end, "Accommodation");
+            for (var x : s.transports())
+              requireWithin(x.departureAt(), x.arrivalAt(), start, end, "Transport");
+          }
           require(cap >= s.reservedSeats(), "CONFLICT", "Capacity is below reserved seats");
           if (s.reservedSeats() > 0) {
             require(
@@ -216,7 +229,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
     role(p, RoleCode.EMPLOYEE);
     return store.atomic(
         () -> {
-          var s = editable(i.scheduleId());
+          var s = unsold(i.scheduleId());
           text(i.name(), 180);
           text(i.address(), 255);
           text(i.roomType(), 80);
@@ -224,6 +237,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
               i.checkOutAt().isAfter(i.checkInAt()),
               "BAD_REQUEST",
               "Expected checkInAt < checkOutAt");
+          requireWithin(i.checkInAt(), i.checkOutAt(), s.startsAt(), s.endsAt(), "Accommodation");
           var added =
               new Accommodation(
                   UUID.randomUUID().toString(),
@@ -244,13 +258,14 @@ public final class TourBusiness implements TourCommands, SeatPort {
     role(p, RoleCode.EMPLOYEE);
     return store.atomic(
         () -> {
-          var s = editable(i.scheduleId());
+          var s = unsold(i.scheduleId());
           text(i.carrier(), 120);
           text(i.routeNumber(), 40);
           require(
               i.arrivalAt().isAfter(i.departureAt()),
               "BAD_REQUEST",
               "Expected departureAt < arrivalAt");
+          requireWithin(i.departureAt(), i.arrivalAt(), s.startsAt(), s.endsAt(), "Transport");
           var added =
               new Transport(
                   UUID.randomUUID().toString(),
@@ -310,6 +325,27 @@ public final class TourBusiness implements TourCommands, SeatPort {
                       t.schedules()));
           return result;
         });
+  }
+
+  /** A day of slack on both sides allows an overnight journey to or from the tour. */
+  private static void requireWithin(
+      OffsetDateTime from,
+      OffsetDateTime to,
+      OffsetDateTime startsAt,
+      OffsetDateTime endsAt,
+      String service) {
+    require(
+        !from.isBefore(startsAt.minusDays(1)) && !to.isAfter(endsAt.plusDays(1)),
+        "BAD_REQUEST",
+        service + " dates must fit the departure dates");
+  }
+
+  /** Buyers paid for a definite package, so it is frozen once seats are reserved. */
+  private TourSchedule unsold(String scheduleId) {
+    var s = editable(scheduleId);
+    require(
+        s.reservedSeats() == 0, "CONFLICT", "The package of a sold departure cannot be changed");
+    return s;
   }
 
   private TourSchedule editable(String scheduleId) {

@@ -126,7 +126,7 @@ PostgreSQL на хосте: localhost:6543. Логины `<service>_app`, пар
 - docs/corrections.md - исправления замечаний ЛР1/ЛР2.
 - docs/review-fixes.md - исправления строгого ревью и регрессионные тесты.
 - docs/http-contracts.md - реальные HTTP-контракты и Java интерфейсы.
-- docs/verification.md, docs/evidence - результаты проверок и ответы.
+- docs/evidence - результаты проверок и ответы.
 - docs/defense.md - порядок демонстрации и ответы на вопросы.
 - graphql-api/src/main/resources/graphql/schema.graphqls - реально исполняемая схема.
 - contracts/proto/travel/v1/travel.proto, docs/graphql-future.graphqls, docs/events.md - исправленная спецификация следующих работ.

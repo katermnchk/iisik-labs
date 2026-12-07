@@ -4,11 +4,11 @@ ADD_ACCOMMODATION = 'mutation($i:AccommodationInput!){addAccommodation(input:$i)
 ADD_TRANSPORT = 'mutation($i:TransportInput!){addTransport(input:$i){id kind}}'
 
 
-def accommodation(schedule_id):
+def accommodation(schedule_id, first='2030-06-01', last='2030-06-04'):
     return {'scheduleId': schedule_id, 'name': 'Учебный отель', 'address': 'Адрес учебного отеля, 1',
-            'checkInAt': '2030-06-01T14:00:00Z', 'checkOutAt': '2030-06-04T10:00:00Z', 'roomType': 'STANDARD'}
+            'checkInAt': first + 'T14:00:00Z', 'checkOutAt': last + 'T10:00:00Z', 'roomType': 'STANDARD'}
 
 
-def transport(schedule_id):
+def transport(schedule_id, first='2030-06-01'):
     return {'scheduleId': schedule_id, 'kind': 'BUS', 'carrier': 'Учебный перевозчик', 'routeNumber': 'DEMO-1',
-            'departureAt': '2030-06-01T08:00:00Z', 'arrivalAt': '2030-06-01T11:00:00Z'}
+            'departureAt': first + 'T08:00:00Z', 'arrivalAt': first + 'T11:00:00Z'}

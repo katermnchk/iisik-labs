@@ -3,6 +3,7 @@ package by.bsuir.travel.tour.service;
 import by.bsuir.travel.contracts.DomainException;
 import by.bsuir.travel.contracts.Model.*;
 import by.bsuir.travel.contracts.ReadSupport;
+import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
 import java.util.stream.*;
@@ -76,8 +77,9 @@ public final class TourSearch {
   }
 
   private static boolean matches(TourSchedule s, TourFilter f) {
-    if (s.status() != ScheduleStatus.OPEN || !by.bsuir.travel.business.Rules.serviced(s))
-      return false;
+    if (s.status() != ScheduleStatus.OPEN
+        || !s.startsAt().isAfter(OffsetDateTime.now())
+        || !by.bsuir.travel.business.Rules.serviced(s)) return false;
     if ((f == null || !Boolean.FALSE.equals(f.onlyAvailable())) && s.availableSeats() <= 0)
       return false;
     if (f == null) return true;

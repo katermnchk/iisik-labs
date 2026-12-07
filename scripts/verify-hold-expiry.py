@@ -54,8 +54,8 @@ tour = gql('mutation($i:CreateTourInput!){createTour(input:$i){id}}',
 schedule = gql('mutation($i:CreateScheduleInput!){createSchedule(input:$i){id}}',
                {'i': {'tourId': tour, 'startsAt': '2030-07-01T10:00:00Z', 'endsAt': '2030-07-03T10:00:00Z',
                       'capacity': 10, 'basePriceMinor': '10000'}}, staff)['createSchedule']['id']
-gql(ADD_ACCOMMODATION, {'i': accommodation(schedule)}, staff)
-gql(ADD_TRANSPORT, {'i': transport(schedule)}, staff)
+gql(ADD_ACCOMMODATION, {'i': accommodation(schedule, '2030-07-01', '2030-07-03')}, staff)
+gql(ADD_TRANSPORT, {'i': transport(schedule, '2030-07-01')}, staff)
 version = gql('query($id:ID!){tour(id:$id){version}}', {'id': tour}, staff)['tour']['version']
 gql('mutation($i:UpdateTourInput!){updateTour(input:$i){id}}',
     {'i': {'id': tour, 'status': 'PUBLISHED', 'expectedVersion': version}}, staff)

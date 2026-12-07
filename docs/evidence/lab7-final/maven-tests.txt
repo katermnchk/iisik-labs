@@ -1,6 +1,6 @@
 mvn clean verify, 2026-12-07
 contracts: tests=2 failures=0 errors=0 skipped=0
-business-core: tests=30 failures=0 errors=0 skipped=0
+business-core: tests=32 failures=0 errors=0 skipped=0
 transport: tests=24 failures=0 errors=0 skipped=0
 auth-service: tests=17 failures=0 errors=0 skipped=0
 graphql-api: tests=14 failures=0 errors=0 skipped=0
@@ -8,4 +8,4 @@ tour-service: tests=10 failures=0 errors=0 skipped=0
 booking-service: tests=6 failures=0 errors=0 skipped=0
 payment-service: tests=3 failures=0 errors=0 skipped=0
 notification-service: tests=1 failures=0 errors=0 skipped=0
-TOTAL: tests=107 failures=0 errors=0 skipped=0
+TOTAL: tests=109 failures=0 errors=0 skipped=0

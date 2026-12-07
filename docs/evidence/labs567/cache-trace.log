@@ -1,5 +1,5 @@
-graphql-api-1  | 2026-12-07T12:05:24.036Z  INFO 1 --- [graphql-api] [0.0-8080-exec-7] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
-graphql-api-1  | 2026-12-07T12:05:24.048Z  INFO 1 --- [graphql-api] [0.0-8080-exec-9] b.b.t.gateway.config.CachedTourClient    : cache hit key=travel:cache:directions:true
-graphql-api-1  | 2026-12-07T12:05:25.406Z  INFO 1 --- [graphql-api] [0.0-8080-exec-8] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
-tour-service-1  | 2026-12-07T12:05:24.034Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=ae7ae610-0885-4750-8408-74ea18c899f2 success
-tour-service-1  | 2026-12-07T12:05:25.404Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=bd34e941-d652-41a3-9d05-516e1dd2d03b success
+tour-service-1  | 2026-12-07T12:46:26.626Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=6bc61742-71e2-49c6-91e7-475969cb300e success
+tour-service-1  | 2026-12-07T12:46:27.966Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=1e18efc9-6d60-4bf1-9b23-9d3a0f0f4af0 success
+graphql-api-1   | 2026-12-07T12:46:26.629Z  INFO 1 --- [graphql-api] [0.0-8080-exec-7] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
+graphql-api-1   | 2026-12-07T12:46:26.648Z  INFO 1 --- [graphql-api] [0.0-8080-exec-9] b.b.t.gateway.config.CachedTourClient    : cache hit key=travel:cache:directions:true
+graphql-api-1   | 2026-12-07T12:46:27.970Z  INFO 1 --- [graphql-api] [0.0-8080-exec-8] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true

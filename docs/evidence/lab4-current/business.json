@@ -3,12 +3,12 @@
   "count": 65,
   "allPassed": true,
   "ids": {
-    "tourId": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
-    "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
-    "cancelledBookingId": "3f6611b4-0235-39c7-8767-3883ce720b23",
-    "completedBookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
-    "paymentId": "c054efbd-93c0-380b-8596-944b229b82d8",
-    "employeeId": "cdb65e2c-574e-4425-8f6e-c48edbd1b538"
+    "tourId": "68fcd71c-530c-487b-9302-6f874a4c7586",
+    "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
+    "cancelledBookingId": "9e1c9755-0794-3872-8083-decb3c67ce64",
+    "completedBookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
+    "paymentId": "938ec4b2-de06-36a0-a637-2253501d8ac6",
+    "employeeId": "0303f9cd-2095-4b28-9746-5412041f148e"
   },
   "results": [
     {
@@ -29,6 +29,9 @@
               "id": "00000000-0000-0000-0000-000000000102"
             },
             {
+              "id": "013ad0ea-182f-4399-bc89-39fb5fdd659f"
+            },
+            {
               "id": "141085c4-9221-4fd3-9d6e-4b53eeca7230"
             },
             {
@@ -38,6 +41,9 @@
               "id": "30845d48-0184-4433-b06f-64ec7651df4b"
             },
             {
+              "id": "57cc8f36-3f97-4250-9e9c-8cae27288e3e"
+            },
+            {
               "id": "a79d329e-f758-41b5-b107-21b380524fb3"
             },
             {
@@ -45,6 +51,9 @@
             },
             {
               "id": "ef2aac64-dc34-495d-98b2-f4556ca55904"
+            },
+            {
+              "id": "f91ffeb0-a361-4b80-bfa8-ac23327b2792"
             }
           ]
         }
@@ -68,6 +77,9 @@
               "id": "00000000-0000-0000-0000-000000000102"
             },
             {
+              "id": "013ad0ea-182f-4399-bc89-39fb5fdd659f"
+            },
+            {
               "id": "141085c4-9221-4fd3-9d6e-4b53eeca7230"
             },
             {
@@ -77,6 +89,9 @@
               "id": "30845d48-0184-4433-b06f-64ec7651df4b"
             },
             {
+              "id": "57cc8f36-3f97-4250-9e9c-8cae27288e3e"
+            },
+            {
               "id": "a79d329e-f758-41b5-b107-21b380524fb3"
             },
             {
@@ -84,6 +99,9 @@
             },
             {
               "id": "ef2aac64-dc34-495d-98b2-f4556ca55904"
+            },
+            {
+              "id": "f91ffeb0-a361-4b80-bfa8-ac23327b2792"
             }
           ]
         }
@@ -97,7 +115,7 @@
         "variables": {
           "i": {
             "directionId": "00000000-0000-0000-0000-000000000101",
-            "title": "ЛР4 a760651d",
+            "title": "ЛР4 69fdac66",
             "description": "Проверка бизнес-операций",
             "durationDays": 3
           }
@@ -134,7 +152,7 @@
         "variables": {
           "i": {
             "directionId": "00000000-0000-0000-0000-000000000101",
-            "title": "ЛР4 a760651d",
+            "title": "ЛР4 69fdac66",
             "description": "Проверка бизнес-операций",
             "durationDays": 3
           }
@@ -144,7 +162,7 @@
       "response": {
         "data": {
           "createTour": {
-            "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "id": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "status": "DRAFT",
             "version": "1"
           }
@@ -157,7 +175,7 @@
       "request": {
         "query": "query($id:ID!){tour(id:$id){id status version title schedules{id version priceVersion availableSeats price{amountMinor}}}}",
         "variables": {
-          "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2"
+          "id": "68fcd71c-530c-487b-9302-6f874a4c7586"
         },
         "role": "client"
       },
@@ -192,7 +210,7 @@
         "query": "mutation($i:UpdateTourInput!){updateTour(input:$i){id status version}}",
         "variables": {
           "i": {
-            "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "id": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "status": "PUBLISHED",
             "expectedVersion": "1"
           }
@@ -228,7 +246,7 @@
         "query": "mutation($i:CreateScheduleInput!){createSchedule(input:$i){id version priceVersion}}",
         "variables": {
           "i": {
-            "tourId": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "tourId": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "startsAt": "2030-06-01T10:00:00Z",
             "endsAt": "2030-06-04T10:00:00Z",
             "capacity": 6,
@@ -266,7 +284,7 @@
         "query": "mutation($i:CreateScheduleInput!){createSchedule(input:$i){id version priceVersion}}",
         "variables": {
           "i": {
-            "tourId": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "tourId": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "startsAt": "2030-06-01T10:00:00Z",
             "endsAt": "2030-06-04T10:00:00Z",
             "capacity": 6,
@@ -278,7 +296,7 @@
       "response": {
         "data": {
           "createSchedule": {
-            "id": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "id": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "version": "1",
             "priceVersion": "1"
           }
@@ -292,7 +310,7 @@
         "query": "mutation($i:AccommodationInput!){addAccommodation(input:$i){id name}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "name": "Учебный отель",
             "address": "Адрес учебного отеля, 1",
             "checkInAt": "2030-06-01T14:00:00Z",
@@ -305,7 +323,7 @@
       "response": {
         "data": {
           "addAccommodation": {
-            "id": "36ca9b04-a52d-41a4-aede-e3fa847ccb63",
+            "id": "a370fdcc-6c16-4353-99c4-e9576a05b962",
             "name": "Учебный отель"
           }
         }
@@ -318,7 +336,7 @@
         "query": "mutation($i:TransportInput!){addTransport(input:$i){id kind}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "kind": "BUS",
             "carrier": "Учебный перевозчик",
             "routeNumber": "DEMO-1",
@@ -331,7 +349,7 @@
       "response": {
         "data": {
           "addTransport": {
-            "id": "0ceacfea-fb5b-44b0-af9b-c8fe2050ac61",
+            "id": "798fec7e-985b-4cff-9766-f09f1909bb94",
             "kind": "BUS"
           }
         }
@@ -344,7 +362,7 @@
         "query": "mutation($i:UpdateScheduleInput!){updateSchedule(input:$i){id version priceVersion price{amountMinor}}}",
         "variables": {
           "i": {
-            "id": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "id": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "expectedVersion": "3",
             "basePriceMinor": "12000"
           }
@@ -354,7 +372,7 @@
       "response": {
         "data": {
           "updateSchedule": {
-            "id": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "id": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "version": "4",
             "priceVersion": "2",
             "price": {
@@ -375,7 +393,7 @@
         "query": "mutation($i:UpdateScheduleInput!){updateSchedule(input:$i){id version priceVersion price{amountMinor}}}",
         "variables": {
           "i": {
-            "id": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "id": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "expectedVersion": "1",
             "capacity": 8
           }
@@ -410,20 +428,20 @@
       "request": {
         "query": "query($id:ID!){tour(id:$id){id status version title schedules{id version priceVersion availableSeats price{amountMinor}}}}",
         "variables": {
-          "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2"
+          "id": "68fcd71c-530c-487b-9302-6f874a4c7586"
         },
         "role": "staff"
       },
       "response": {
         "data": {
           "tour": {
-            "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "id": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "status": "DRAFT",
             "version": "5",
-            "title": "ЛР4 a760651d",
+            "title": "ЛР4 69fdac66",
             "schedules": [
               {
-                "id": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+                "id": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
                 "version": "4",
                 "priceVersion": "2",
                 "availableSeats": 6,
@@ -443,7 +461,7 @@
         "query": "mutation($i:UpdateTourInput!){updateTour(input:$i){id status version}}",
         "variables": {
           "i": {
-            "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "id": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "expectedVersion": "1",
             "title": "stale"
           }
@@ -479,7 +497,7 @@
         "query": "mutation($i:UpdateTourInput!){updateTour(input:$i){id status version}}",
         "variables": {
           "i": {
-            "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "id": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "expectedVersion": "5",
             "status": "PUBLISHED"
           }
@@ -489,7 +507,7 @@
       "response": {
         "data": {
           "updateTour": {
-            "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "id": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "status": "PUBLISHED",
             "version": "6"
           }
@@ -503,11 +521,11 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 2,
             "expectedPriceVersion": "1"
           },
-          "key": "f3b0b8df-f33b-4436-b1a2-4212a725d8a4"
+          "key": "d18d6f3b-3363-4891-955e-b3085570dbea"
         },
         "role": "client"
       },
@@ -540,18 +558,18 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 2,
             "expectedPriceVersion": "2"
           },
-          "key": "10a8ec8d-16dc-46e9-bc92-473b39422f4a"
+          "key": "ce7b7c67-2308-45f6-85eb-20c5415421d4"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "createBooking": {
-            "id": "3f6611b4-0235-39c7-8767-3883ce720b23",
+            "id": "9e1c9755-0794-3872-8083-decb3c67ce64",
             "status": "PENDING_PAYMENT",
             "version": "1",
             "total": {
@@ -583,18 +601,18 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 2,
             "expectedPriceVersion": "2"
           },
-          "key": "10a8ec8d-16dc-46e9-bc92-473b39422f4a"
+          "key": "ce7b7c67-2308-45f6-85eb-20c5415421d4"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "createBooking": {
-            "id": "3f6611b4-0235-39c7-8767-3883ce720b23",
+            "id": "9e1c9755-0794-3872-8083-decb3c67ce64",
             "status": "PENDING_PAYMENT",
             "version": "1",
             "total": {
@@ -618,11 +636,11 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 1,
             "expectedPriceVersion": "2"
           },
-          "key": "10a8ec8d-16dc-46e9-bc92-473b39422f4a"
+          "key": "ce7b7c67-2308-45f6-85eb-20c5415421d4"
         },
         "role": "client"
       },
@@ -655,11 +673,11 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 5,
             "expectedPriceVersion": "2"
           },
-          "key": "848020ed-95ff-4e07-bdff-9e359db94043"
+          "key": "f287d9f8-ba8d-4c68-b0a3-1964ceb7a79f"
         },
         "role": "client"
       },
@@ -691,20 +709,20 @@
       "request": {
         "query": "query($id:ID!){tour(id:$id){id status version title schedules{id version priceVersion availableSeats price{amountMinor}}}}",
         "variables": {
-          "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2"
+          "id": "68fcd71c-530c-487b-9302-6f874a4c7586"
         },
         "role": "staff"
       },
       "response": {
         "data": {
           "tour": {
-            "id": "bb1c8b65-d9a5-45ff-bb51-6384f7ee0ad2",
+            "id": "68fcd71c-530c-487b-9302-6f874a4c7586",
             "status": "PUBLISHED",
             "version": "6",
-            "title": "ЛР4 a760651d",
+            "title": "ЛР4 69fdac66",
             "schedules": [
               {
-                "id": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+                "id": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
                 "version": "5",
                 "priceVersion": "2",
                 "availableSeats": 4,
@@ -724,7 +742,7 @@
         "query": "mutation($i:UpdateScheduleInput!){updateSchedule(input:$i){id version priceVersion price{amountMinor}}}",
         "variables": {
           "i": {
-            "id": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "id": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "expectedVersion": "5",
             "capacity": 1
           }
@@ -767,14 +785,14 @@
             "totalCount": 2,
             "items": [
               {
-                "id": "e8fb83bc-700b-3449-919a-936a7c9240cc",
+                "id": "0922759c-ac1a-3036-aa8d-f95f70e84470",
                 "status": "PENDING_PAYMENT",
                 "total": {
                   "amountMinor": "50000"
                 }
               },
               {
-                "id": "3f6611b4-0235-39c7-8767-3883ce720b23",
+                "id": "9e1c9755-0794-3872-8083-decb3c67ce64",
                 "status": "PENDING_PAYMENT",
                 "total": {
                   "amountMinor": "24000"
@@ -809,10 +827,10 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "3f6611b4-0235-39c7-8767-3883ce720b23",
+            "bookingId": "9e1c9755-0794-3872-8083-decb3c67ce64",
             "reason": "Отмена проверки"
           },
-          "key": "94d3ab24-0ac0-4840-9010-8096d43ad50d"
+          "key": "aadec432-475b-4be6-86f0-5a8712fd19de"
         },
         "role": "other"
       },
@@ -845,17 +863,17 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "3f6611b4-0235-39c7-8767-3883ce720b23",
+            "bookingId": "9e1c9755-0794-3872-8083-decb3c67ce64",
             "reason": "Отмена проверки"
           },
-          "key": "94d3ab24-0ac0-4840-9010-8096d43ad50d"
+          "key": "aadec432-475b-4be6-86f0-5a8712fd19de"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "cancelBooking": {
-            "id": "3f6611b4-0235-39c7-8767-3883ce720b23",
+            "id": "9e1c9755-0794-3872-8083-decb3c67ce64",
             "status": "CANCELLED",
             "version": "3"
           }
@@ -873,17 +891,17 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "3f6611b4-0235-39c7-8767-3883ce720b23",
+            "bookingId": "9e1c9755-0794-3872-8083-decb3c67ce64",
             "reason": "Отмена проверки"
           },
-          "key": "94d3ab24-0ac0-4840-9010-8096d43ad50d"
+          "key": "aadec432-475b-4be6-86f0-5a8712fd19de"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "cancelBooking": {
-            "id": "3f6611b4-0235-39c7-8767-3883ce720b23",
+            "id": "9e1c9755-0794-3872-8083-decb3c67ce64",
             "status": "CANCELLED",
             "version": "3"
           }
@@ -905,18 +923,18 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 2,
             "expectedPriceVersion": "2"
           },
-          "key": "94ce44ad-1d10-4921-8d70-2f22ed1f6598"
+          "key": "0a88212c-4bdc-4cca-b9a7-81984e5dcc59"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "createBooking": {
-            "id": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+            "id": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
             "status": "PENDING_PAYMENT",
             "version": "1",
             "total": {
@@ -936,9 +954,9 @@
         "query": "mutation($i:CreatePaymentInput!,$key:String!){createPayment(input:$i,idempotencyKey:$key){id status amount{amountMinor} paymentUrl}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5"
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45"
           },
-          "key": "75f19765-827e-4921-88c9-03929a8db63e"
+          "key": "ef8f1683-1a0d-426b-b607-ed042211a2a1"
         },
         "role": "other"
       },
@@ -971,21 +989,21 @@
         "query": "mutation($i:CreatePaymentInput!,$key:String!){createPayment(input:$i,idempotencyKey:$key){id status amount{amountMinor} paymentUrl}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5"
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45"
           },
-          "key": "75f19765-827e-4921-88c9-03929a8db63e"
+          "key": "ef8f1683-1a0d-426b-b607-ed042211a2a1"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "createPayment": {
-            "id": "c054efbd-93c0-380b-8596-944b229b82d8",
+            "id": "938ec4b2-de06-36a0-a637-2253501d8ac6",
             "status": "PENDING",
             "amount": {
               "amountMinor": "24000"
             },
-            "paymentUrl": "https://payments.example.invalid/demo/c054efbd-93c0-380b-8596-944b229b82d8"
+            "paymentUrl": "https://payments.example.invalid/demo/938ec4b2-de06-36a0-a637-2253501d8ac6"
           }
         }
       }
@@ -1001,21 +1019,21 @@
         "query": "mutation($i:CreatePaymentInput!,$key:String!){createPayment(input:$i,idempotencyKey:$key){id status amount{amountMinor} paymentUrl}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5"
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45"
           },
-          "key": "75f19765-827e-4921-88c9-03929a8db63e"
+          "key": "ef8f1683-1a0d-426b-b607-ed042211a2a1"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "createPayment": {
-            "id": "c054efbd-93c0-380b-8596-944b229b82d8",
+            "id": "938ec4b2-de06-36a0-a637-2253501d8ac6",
             "status": "PENDING",
             "amount": {
               "amountMinor": "24000"
             },
-            "paymentUrl": "https://payments.example.invalid/demo/c054efbd-93c0-380b-8596-944b229b82d8"
+            "paymentUrl": "https://payments.example.invalid/demo/938ec4b2-de06-36a0-a637-2253501d8ac6"
           }
         }
       }
@@ -1031,9 +1049,9 @@
         "query": "mutation($i:CreatePaymentInput!,$key:String!){createPayment(input:$i,idempotencyKey:$key){id status amount{amountMinor} paymentUrl}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5"
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45"
           },
-          "key": "42c05976-4569-4090-a40f-f471d5871fac"
+          "key": "1e46171d-24b9-4300-96bc-a228f33de82e"
         },
         "role": "client"
       },
@@ -1066,10 +1084,10 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
             "reason": "Cannot cancel"
           },
-          "key": "413f00d3-8621-4695-9716-a4aff505124c"
+          "key": "4d23780c-f5ef-4638-ba59-3c84d440b94f"
         },
         "role": "client"
       },
@@ -1101,14 +1119,14 @@
       "request": {
         "query": "mutation($id:ID!){confirmPayment(paymentId:$id){id status}}",
         "variables": {
-          "id": "c054efbd-93c0-380b-8596-944b229b82d8"
+          "id": "938ec4b2-de06-36a0-a637-2253501d8ac6"
         },
         "role": "staff"
       },
       "response": {
         "data": {
           "confirmPayment": {
-            "id": "c054efbd-93c0-380b-8596-944b229b82d8",
+            "id": "938ec4b2-de06-36a0-a637-2253501d8ac6",
             "status": "SUCCEEDED"
           }
         }
@@ -1120,14 +1138,14 @@
       "request": {
         "query": "query($id:ID!){booking(id:$id){id status version}}",
         "variables": {
-          "id": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5"
+          "id": "4dd826cc-3b57-3d6a-996c-f056938a5d45"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "booking": {
-            "id": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+            "id": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
             "status": "CONFIRMED",
             "version": "2"
           }
@@ -1141,7 +1159,7 @@
         "query": "mutation($i:ChangeBookingStatusInput!){changeBookingStatus(input:$i){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
             "targetStatus": "COMPLETED",
             "reason": "Завершение поездки",
             "expectedVersion": "2"
@@ -1174,7 +1192,7 @@
     {
       "name": "time fixture for started trip",
       "ok": true,
-      "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+      "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
       "fixture": "starts_at_snapshot=now()-2 days; isolated booking only"
     },
     {
@@ -1184,7 +1202,7 @@
         "query": "mutation($i:ChangeBookingStatusInput!){changeBookingStatus(input:$i){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
             "targetStatus": "COMPLETED",
             "reason": "Завершение поездки",
             "expectedVersion": "2"
@@ -1195,7 +1213,7 @@
       "response": {
         "data": {
           "changeBookingStatus": {
-            "id": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+            "id": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
             "status": "COMPLETED",
             "version": "3"
           }
@@ -1213,7 +1231,7 @@
         "query": "mutation($i:ChangeBookingStatusInput!){changeBookingStatus(input:$i){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "8ad11ffe-8e4d-3e55-a1af-66a38c5552c5",
+            "bookingId": "4dd826cc-3b57-3d6a-996c-f056938a5d45",
             "targetStatus": "COMPLETED",
             "reason": "Завершение поездки",
             "expectedVersion": "2"
@@ -1250,7 +1268,7 @@
         "query": "mutation($i:UpdateUserInput!){updateUser(input:$i){id role{code} employeeProfile{userId position}}}",
         "variables": {
           "i": {
-            "userId": "cdb65e2c-574e-4425-8f6e-c48edbd1b538",
+            "userId": "0303f9cd-2095-4b28-9746-5412041f148e",
             "role": "EMPLOYEE"
           }
         },
@@ -1285,7 +1303,7 @@
         "query": "mutation($i:UpdateUserInput!){updateUser(input:$i){id role{code} employeeProfile{userId position}}}",
         "variables": {
           "i": {
-            "userId": "cdb65e2c-574e-4425-8f6e-c48edbd1b538",
+            "userId": "0303f9cd-2095-4b28-9746-5412041f148e",
             "role": "EMPLOYEE",
             "position": "Менеджер проверки"
           }
@@ -1295,12 +1313,12 @@
       "response": {
         "data": {
           "updateUser": {
-            "id": "cdb65e2c-574e-4425-8f6e-c48edbd1b538",
+            "id": "0303f9cd-2095-4b28-9746-5412041f148e",
             "role": {
               "code": "EMPLOYEE"
             },
             "employeeProfile": {
-              "userId": "cdb65e2c-574e-4425-8f6e-c48edbd1b538",
+              "userId": "0303f9cd-2095-4b28-9746-5412041f148e",
               "position": "Менеджер проверки"
             }
           }
@@ -1318,7 +1336,7 @@
         "query": "mutation($i:UpdateUserInput!){updateUser(input:$i){id role{code} employeeProfile{userId position}}}",
         "variables": {
           "i": {
-            "userId": "cdb65e2c-574e-4425-8f6e-c48edbd1b538",
+            "userId": "0303f9cd-2095-4b28-9746-5412041f148e",
             "firstName": "Forbidden"
           }
         },
@@ -1388,18 +1406,18 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 1,
             "expectedPriceVersion": "2"
           },
-          "key": "1a67de93-2f1d-4083-b61b-e9d31ae17b97"
+          "key": "4fae35a9-5cd3-4ef7-9100-b0ead67bc178"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "createBooking": {
-            "id": "265d6159-ded1-3c93-8aeb-9ccf1d7a242f",
+            "id": "770fddf9-0836-3b3b-a6a2-1e84b0515ada",
             "status": "PENDING_PAYMENT",
             "version": "1",
             "total": {
@@ -1419,18 +1437,18 @@
         "query": "mutation($i:CreateBookingInput!,$key:String!){createBooking(input:$i,idempotencyKey:$key){id status version total{amountMinor} unitPrice{amountMinor}}}",
         "variables": {
           "i": {
-            "scheduleId": "fe37784c-a8ee-4e56-ab19-b8630e317b60",
+            "scheduleId": "b914c9ca-b7a0-41b8-bb5a-03af4cb69557",
             "travelerCount": 1,
             "expectedPriceVersion": "2"
           },
-          "key": "01cdf3b4-242b-45a8-8383-dcfadca1e667"
+          "key": "41a5da06-e8b9-4dbd-b03b-0d49713cb5b0"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "createBooking": {
-            "id": "f7a1f370-ec54-380c-bfa6-5d2c0f5097ee",
+            "id": "a15967e8-6dad-3bb7-bed5-daf008429ca0",
             "status": "PENDING_PAYMENT",
             "version": "1",
             "total": {
@@ -1450,10 +1468,10 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "265d6159-ded1-3c93-8aeb-9ccf1d7a242f",
+            "bookingId": "770fddf9-0836-3b3b-a6a2-1e84b0515ada",
             "reason": "Original"
           },
-          "key": "b5f2b2fe-4395-43fb-83c0-2b1b7e071f4d"
+          "key": "11658e65-4873-4278-a9c6-65bbc5ab0bf0"
         },
         "role": "client"
       },
@@ -1486,10 +1504,10 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "f7a1f370-ec54-380c-bfa6-5d2c0f5097ee",
+            "bookingId": "a15967e8-6dad-3bb7-bed5-daf008429ca0",
             "reason": "Original"
           },
-          "key": "b5f2b2fe-4395-43fb-83c0-2b1b7e071f4d"
+          "key": "11658e65-4873-4278-a9c6-65bbc5ab0bf0"
         },
         "role": "client"
       },
@@ -1522,10 +1540,10 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "265d6159-ded1-3c93-8aeb-9ccf1d7a242f",
+            "bookingId": "770fddf9-0836-3b3b-a6a2-1e84b0515ada",
             "reason": "Changed"
           },
-          "key": "b5f2b2fe-4395-43fb-83c0-2b1b7e071f4d"
+          "key": "11658e65-4873-4278-a9c6-65bbc5ab0bf0"
         },
         "role": "client"
       },
@@ -1558,17 +1576,17 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "265d6159-ded1-3c93-8aeb-9ccf1d7a242f",
+            "bookingId": "770fddf9-0836-3b3b-a6a2-1e84b0515ada",
             "reason": "Original"
           },
-          "key": "b5f2b2fe-4395-43fb-83c0-2b1b7e071f4d"
+          "key": "11658e65-4873-4278-a9c6-65bbc5ab0bf0"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "cancelBooking": {
-            "id": "265d6159-ded1-3c93-8aeb-9ccf1d7a242f",
+            "id": "770fddf9-0836-3b3b-a6a2-1e84b0515ada",
             "status": "CANCELLED",
             "version": "3"
           }
@@ -1590,17 +1608,17 @@
         "query": "mutation($i:CancelBookingInput!,$key:String!){cancelBooking(input:$i,idempotencyKey:$key){id status version}}",
         "variables": {
           "i": {
-            "bookingId": "f7a1f370-ec54-380c-bfa6-5d2c0f5097ee",
+            "bookingId": "a15967e8-6dad-3bb7-bed5-daf008429ca0",
             "reason": "Cleanup"
           },
-          "key": "1e339034-0094-47d3-9d9c-f624fbf43582"
+          "key": "ad82d531-f999-4ace-a90c-e0000dc32a3e"
         },
         "role": "client"
       },
       "response": {
         "data": {
           "cancelBooking": {
-            "id": "f7a1f370-ec54-380c-bfa6-5d2c0f5097ee",
+            "id": "a15967e8-6dad-3bb7-bed5-daf008429ca0",
             "status": "CANCELLED",
             "version": "3"
           }
