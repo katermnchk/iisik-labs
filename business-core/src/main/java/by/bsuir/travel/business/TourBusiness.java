@@ -88,7 +88,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
           int days = i.durationDays() == null ? t.durationDays() : i.durationDays();
           require(days > 0 && days <= 365, "BAD_REQUEST", "Duration must be in 1..365");
           var status = i.status() == null ? t.status() : i.status();
-          if (status == TourStatus.PUBLISHED)
+          if (status == TourStatus.PUBLISHED && t.status() != TourStatus.PUBLISHED)
             require(
                 t.direction().isActive()
                     && t.schedules().stream()
@@ -101,7 +101,9 @@ public final class TourBusiness implements TourCommands, SeatPort {
                 "Publication requires an open future schedule with accommodation and transport");
           if (status == TourStatus.ARCHIVED || status == TourStatus.DRAFT)
             require(
-                t.schedules().stream().allMatch(s -> s.reservedSeats() == 0),
+                t.schedules().stream()
+                    .filter(s -> s.endsAt().isAfter(OffsetDateTime.now(clock)))
+                    .allMatch(s -> s.reservedSeats() == 0),
                 "CONFLICT",
                 "Tour has reserved seats");
           var result =

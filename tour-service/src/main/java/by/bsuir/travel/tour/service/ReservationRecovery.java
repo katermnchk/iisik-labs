@@ -37,6 +37,11 @@ public class ReservationRecovery {
       try {
         var b = bookings.booking(new GetBookingRequest(id));
         if (b.status() == BookingStatus.CANCELLED) reservations.release(id);
+        else if (b.status() == BookingStatus.CONFIRMED || b.status() == BookingStatus.COMPLETED)
+          j.update(
+              "update rpc_reservations set status='CONFIRMED'"
+                  + " where booking_id=?::uuid and status='HELD'",
+              id);
       } catch (DomainException e) {
         if ("NOT_FOUND".equals(e.getCode())) {
           try {

@@ -12,8 +12,8 @@ public final class EventJournal {
 
   private EventJournal() {}
 
-  /** Every business change records an event, so this is the one place that sees all of them. */
-  private static void logCommitted(String type, String id, String status, String cid) {
+  /** Writes the outcome of a business change once its transaction has finished. */
+  public static void logCommitted(String type, String id, String status, String cid) {
     if (!TransactionSynchronizationManager.isSynchronizationActive()) return;
     TransactionSynchronizationManager.registerSynchronization(
         new TransactionSynchronization() {

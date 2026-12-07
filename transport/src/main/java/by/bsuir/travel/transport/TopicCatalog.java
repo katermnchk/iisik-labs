@@ -27,7 +27,7 @@ public final class TopicCatalog {
           "analytics",
           Set.of(PAYMENT, TOUR),
           "notification",
-          Set.of(USER, BOOKING, PAYMENT));
+          Set.of(USER, TOUR, BOOKING, PAYMENT));
 
   private TopicCatalog() {}
 

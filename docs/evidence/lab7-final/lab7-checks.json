@@ -101,6 +101,71 @@
     "ok": true
   },
   {
+    "check": "register new client",
+    "ok": true
+  },
+  {
+    "check": "registration trace: gateway to Auth",
+    "ok": true,
+    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+  },
+  {
+    "check": "registration trace: Auth operation",
+    "ok": true,
+    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+  },
+  {
+    "check": "registration trace: User gRPC",
+    "ok": true,
+    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+  },
+  {
+    "check": "registration trace: UserRegistered consumed",
+    "ok": true,
+    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+  },
+  {
+    "check": "booking for notification",
+    "ok": true
+  },
+  {
+    "check": "employee renames published tour",
+    "ok": true
+  },
+  {
+    "check": "client received TOUR_CHANGE notification",
+    "ok": true
+  },
+  {
+    "check": "create payment",
+    "ok": true
+  },
+  {
+    "check": "confirm payment while Kafka is down",
+    "ok": true
+  },
+  {
+    "check": "payment event is still retried on the fifth delivery",
+    "ok": true,
+    "eventId": "acfa0e6c-e88d-4b17-8381-b56eb8997078"
+  },
+  {
+    "check": "booking confirmed after the database returned",
+    "ok": true
+  },
+  {
+    "check": "payment event never reached the DLT",
+    "ok": true
+  },
+  {
+    "check": "confirmed hold is no longer polled",
+    "ok": true
+  },
+  {
+    "check": "malformed event reached the DLT",
+    "ok": true
+  },
+  {
     "check": "Tour outage gives a bounded controlled error",
     "ok": true,
     "codes": [
@@ -140,6 +205,10 @@
   },
   {
     "check": "log contains cache eviction",
+    "ok": true
+  },
+  {
+    "check": "log contains payment creation",
     "ok": true
   }
 ]

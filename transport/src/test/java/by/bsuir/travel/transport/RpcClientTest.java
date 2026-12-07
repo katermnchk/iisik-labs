@@ -9,6 +9,7 @@ import by.bsuir.travel.contracts.Model;
 import by.bsuir.travel.proto.v1.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.grpc.*;
+import io.grpc.Context;
 import io.grpc.stub.StreamObserver;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
@@ -80,6 +81,38 @@ class RpcClientTest {
   }
 
   @Test
+  void nestedCallStillGetsThreeAttempts() throws Exception {
+    var calls = new AtomicInteger();
+    var server =
+        ServerBuilder.forPort(0)
+            .addService(
+                new UserServiceGrpc.UserServiceImplBase() {
+                  public void getUser(
+                      GetUserRequest request, StreamObserver<GetUserResponse> observer) {
+                    calls.incrementAndGet();
+                  }
+                })
+            .build()
+            .start();
+    var scheduler = java.util.concurrent.Executors.newSingleThreadScheduledExecutor();
+    var incoming =
+        Context.current()
+            .withDeadlineAfter(
+                RpcClient.OUTER_ATTEMPT_MS, java.util.concurrent.TimeUnit.MILLISECONDS, scheduler);
+    var previous = incoming.attach();
+    try (var client = new RpcClient(new ObjectMapper(), KEY)) {
+      var users = client.proxy("localhost:" + server.getPort(), UserClient.class);
+      assertThrows(DomainException.class, () -> users.user(new Model.GetUserRequest("a")));
+      assertEquals(3, calls.get());
+    } finally {
+      incoming.detach(previous);
+      incoming.cancel(null);
+      scheduler.shutdownNow();
+      server.shutdownNow();
+    }
+  }
+
+  @Test
   void unresponsiveReadHasFiniteDeadlines() throws Exception {
     var calls = new AtomicInteger();
     var server =
@@ -103,7 +136,7 @@ class RpcClientTest {
                   .user(new Model.GetUserRequest("a")));
       assertEquals(3, calls.get());
       long elapsed = (System.nanoTime() - start) / 1000000;
-      assertTrue(elapsed >= 5900 && elapsed < 10000, "bounded deadline duration: " + elapsed);
+      assertTrue(elapsed >= 8600 && elapsed < 12000, "bounded deadline duration: " + elapsed);
     } finally {
       server.shutdownNow();
     }

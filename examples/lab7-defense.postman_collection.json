@@ -1,9 +1,9 @@
 {
   "info": {
     "_postman_id": "bf3f6f94-6249-4d72-bc84-5a01252e6d42",
-    "name": "ИИСиК ЛР7 - Защита - Ременчик",
+    "name": "ИИСиК ЛР7 - Ременчик",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Подготовлено для локальной защиты ЛР7. Сначала Run только папки00. Папки01-03 показываются вручную вместе с кнопками в Desktop/ЛР7-защита. Вся коллекция целиком не запускается Runner: папка02 содержит ожидаемый отказ после остановки Tour. JWT живёт30минут, при необходимости повтори первые3входа. Подробнее в памятке."
+    "description": "Сценарии ЛР7. Сначала выполните папку 00. Папки 01-03 выполняются вручную: перед отказом остановите нужный контейнер (docker compose stop), затем запустите его снова."
   },
   "variable": [
     {
@@ -726,7 +726,7 @@
               }
             ],
             "url": "{{baseUrl}}/graphql",
-            "description": "Сначала открой 02-Очистить-кеш.command. В логах будет cache miss.",
+            "description": "Сначала удалите ключ: docker compose exec redis redis-cli DEL travel:cache:directions:true. В логах будет cache miss.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"query\": \"{directions(activeOnly:true){id country city}}\",\n  \"variables\": {}\n}",
@@ -753,7 +753,7 @@
               }
             ],
             "url": "{{baseUrl}}/graphql",
-            "description": "Нажми в течение 30 секунд после первого. В логах будет cache hit. Проверь TTL кнопкой 03.",
+            "description": "Нажми в течение 30 секунд после первого. В логах будет cache hit. Проверьте TTL: redis-cli TTL travel:cache:directions:true.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"query\": \"{directions(activeOnly:true){id country city}}\",\n  \"variables\": {}\n}",
@@ -839,7 +839,7 @@
               }
             ],
             "url": "{{baseUrl}}/graphql",
-            "description": "Сначала открой 04-Остановить-Tour.command. Отказ ожидаем, HTTP200 допустим. В логах attempt=1,2,3.",
+            "description": "Сначала: docker compose stop tour-service. Отказ ожидаем, HTTP200 допустим. В логах attempt=1,2,3.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"query\": \"{tours(page:{page:0,size:5}){totalCount}}\",\n  \"variables\": {}\n}",
@@ -904,7 +904,7 @@
               }
             ],
             "url": "{{baseUrl}}/graphql",
-            "description": "Сначала открой 05-Восстановить-Tour.command и дождись UP.",
+            "description": "Сначала: docker compose start tour-service, дождитесь UP.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"query\": \"{tours(page:{page:0,size:5}){totalCount items{id title}}}\",\n  \"variables\": {}\n}",
@@ -945,7 +945,7 @@
                 }
               }
             },
-            "description": "После папки00 останови Kafka кнопкой06. Создай бронь один раз и покажи outbox кнопкой07. Восстанови Kafka кнопкой08 и снова покажи outbox."
+            "description": "После папки00 остановите Kafka (docker compose stop kafka). Создай бронь один раз и посмотрите integration_outbox в booking_db. Запустите Kafka и проверьте outbox ещё раз."
           },
           "event": [
             {

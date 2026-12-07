@@ -23,7 +23,7 @@ public class BusinessEvents {
   }
 
   @KafkaListener(
-      topics = {TopicCatalog.USER, TopicCatalog.BOOKING, TopicCatalog.PAYMENT},
+      topics = {TopicCatalog.USER, TopicCatalog.TOUR, TopicCatalog.BOOKING, TopicCatalog.PAYMENT},
       groupId = "travel-notification-v1")
   @Transactional(rollbackFor = Exception.class)
   public void consume(ConsumerRecord<String, String> record) throws Exception {
@@ -36,6 +36,14 @@ public class BusinessEvents {
       }
       if (!EventInbox.first(j, "notification", event)) {
         log.info("kafka duplicate eventId={}", event.eventId());
+        return;
+      }
+      if (event.eventType().equals("TourChanged")) {
+        var tour = mapper.treeToValue(event.payload(), Tour.class);
+        if (!event.aggregateId().equals(tour.id()))
+          throw new IllegalArgumentException("Tour identity");
+        if (EventInbox.latest(j, "notification-tour", event)) tourChanged(tour, event);
+        consumed(record, event);
         return;
       }
       String uid, bid = null, kind, title, body;
@@ -55,6 +63,14 @@ public class BusinessEvents {
             throw new IllegalArgumentException("Booking identity");
           uid = b.clientId();
           bid = b.id();
+          j.update(
+              "insert into booking_recipients(booking_id,user_id,schedule_id,active)"
+                  + " values (?::uuid,?::uuid,?::uuid,?) on conflict(booking_id) do update"
+                  + " set active=excluded.active",
+              b.id(),
+              b.clientId(),
+              b.scheduleId(),
+              b.status() == BookingStatus.PENDING_PAYMENT || b.status() == BookingStatus.CONFIRMED);
           kind = "BOOKING_STATUS";
           title = "Бронирование " + b.status().name();
           body = b.tourTitle();
@@ -71,32 +87,85 @@ public class BusinessEvents {
         }
         default -> throw new IllegalArgumentException("Unsupported notification event");
       }
-      j.update(
-          "insert into notifications(id,user_id,booking_id,kind,title,body,status,created_at)"
-              + " values (?::uuid,?::uuid,?::uuid,?,?,?,'SENT',?)",
-          event.eventId(),
-          uid,
-          bid,
-          kind,
-          title,
-          body,
-          event.occurredAt());
-      j.update(
-          "insert into"
-              + " notification_deliveries(id,notification_id,channel,status,attempt_no,sent_at)"
-              + " values (?::uuid,?::uuid,'IN_APP','SENT',1,now())",
-          java.util.UUID.randomUUID().toString(),
-          event.eventId());
-      log.info(
-          "kafka consumed service=notification topic={} partition={} offset={} eventId={}"
-              + " correlationId={}",
-          record.topic(),
-          record.partition(),
-          record.offset(),
-          event.eventId(),
-          event.correlationId());
+      notify(event.eventId(), uid, bid, kind, title, body, event.occurredAt());
+      consumed(record, event);
     } finally {
       MDC.remove("correlationId");
     }
+  }
+
+  /** Participants are told only about what they would notice; the booked price never changes. */
+  private void tourChanged(Tour tour, Outbox.Event event) throws Exception {
+    for (var schedule : tour.schedules()) {
+      String signature = TourSignature.of(mapper, tour, schedule);
+      var old =
+          j.queryForList(
+              "select signature from schedule_snapshots where schedule_id=?::uuid",
+              String.class,
+              schedule.id());
+      j.update(
+          "insert into schedule_snapshots(schedule_id,signature) values (?::uuid,?)"
+              + " on conflict(schedule_id) do update set signature=excluded.signature",
+          schedule.id(),
+          signature);
+      if (old.isEmpty() || old.get(0).equals(signature)) continue;
+      for (var row :
+          j.queryForList(
+              "select booking_id,user_id from booking_recipients"
+                  + " where schedule_id=?::uuid and active",
+              schedule.id())) {
+        String bookingId = row.get("booking_id").toString();
+        notify(
+            java.util
+                .UUID
+                .nameUUIDFromBytes(
+                    (event.eventId() + ":" + bookingId)
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8))
+                .toString(),
+            row.get("user_id").toString(),
+            bookingId,
+            "TOUR_CHANGE",
+            "Изменение тура",
+            tour.title(),
+            event.occurredAt());
+      }
+    }
+  }
+
+  private void notify(
+      String id,
+      String userId,
+      String bookingId,
+      String kind,
+      String title,
+      String body,
+      java.time.OffsetDateTime at) {
+    j.update(
+        "insert into notifications(id,user_id,booking_id,kind,title,body,status,created_at)"
+            + " values (?::uuid,?::uuid,?::uuid,?,?,?,'SENT',?)",
+        id,
+        userId,
+        bookingId,
+        kind,
+        title,
+        body,
+        at);
+    j.update(
+        "insert into"
+            + " notification_deliveries(id,notification_id,channel,status,attempt_no,sent_at)"
+            + " values (?::uuid,?::uuid,'IN_APP','SENT',1,now())",
+        java.util.UUID.randomUUID().toString(),
+        id);
+  }
+
+  private void consumed(ConsumerRecord<String, String> record, Outbox.Event event) {
+    log.info(
+        "kafka consumed service=notification topic={} partition={} offset={} eventId={}"
+            + " correlationId={}",
+        record.topic(),
+        record.partition(),
+        record.offset(),
+        event.eventId(),
+        event.correlationId());
   }
 }

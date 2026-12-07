@@ -53,6 +53,10 @@ public final class JdbcStore<T> implements Store<T> {
       EventJournal.append(jdbc, EVENTS, "BookingStatusChanged", "booking.events.v1", b.id(), b);
     else if (value instanceof by.bsuir.travel.contracts.Model.Tour t)
       EventJournal.append(jdbc, EVENTS, "TourChanged", "tour.events.v1", t.id(), t);
+    else if (value instanceof by.bsuir.travel.contracts.Model.Payment p)
+      // Payment creation publishes no event, but it is a step of the scenario.
+      EventJournal.logCommitted(
+          "PaymentCreated", p.id(), p.status().name(), org.slf4j.MDC.get("correlationId"));
     else if (value instanceof by.bsuir.travel.contracts.Model.User u)
       EventJournal.append(jdbc, EVENTS, "UserUpdated", "user.events.v1", u.id(), u);
   }

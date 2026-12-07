@@ -1,9 +1,8 @@
 """Run the actual Postman scripts with Newman, retaining a token-free summary."""
 import os,pathlib,shutil,subprocess
 root=pathlib.Path(__file__).resolve().parents[1]
-bundled=pathlib.Path('/Users/katar/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node')
-node=os.environ.get('NODE_BINARY') or (str(bundled) if bundled.exists() else shutil.which('node'))
-module=os.environ.get('NEWMAN_MODULE',str(pathlib.Path('/Users/katar/outputs/iisik-labs567/newman/node_modules/newman')))
+node=os.environ.get('NODE_BINARY') or shutil.which('node')
+module=os.environ.get('NEWMAN_MODULE',str(root/'tools/node_modules/newman'))
 if not node or not pathlib.Path(module).exists():
  raise SystemExit('Newman is required. Install it into a temporary tools directory with npm install --prefix <tools> newman, then set NEWMAN_MODULE=<tools>/node_modules/newman (and NODE_BINARY if needed).')
 js=r'''

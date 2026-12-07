@@ -19,6 +19,13 @@ public final class RpcClient implements AutoCloseable {
       Metadata.Key.of("domain-code", Metadata.ASCII_STRING_MARSHALLER);
   static final Metadata.Key<String> CORRELATION =
       Metadata.Key.of("x-correlation-id", Metadata.ASCII_STRING_MARSHALLER);
+
+  /** One attempt of a call that starts a chain (gateway or scheduled job). */
+  static final long OUTER_ATTEMPT_MS = 2800;
+
+  /** One attempt made while serving a request: three of them and the pauses fit the outer one. */
+  static final long NESTED_ATTEMPT_MS = 750;
+
   private final String key;
   private final Map<String, ManagedChannel> channels = new ConcurrentHashMap<>();
 
@@ -67,6 +74,8 @@ public final class RpcClient implements AutoCloseable {
               }
               boolean safe = binding.retryable();
               int attempts = safe ? 3 : 1;
+              long attemptMs =
+                  Context.current().getDeadline() == null ? OUTER_ATTEMPT_MS : NESTED_ATTEMPT_MS;
               for (int n = 1; ; n++) {
                 long start = System.nanoTime();
                 try {
@@ -77,7 +86,7 @@ public final class RpcClient implements AutoCloseable {
                       ClientCalls.blockingUnaryCall(
                           authenticated,
                           binding.rpc(),
-                          CallOptions.DEFAULT.withDeadlineAfter(2000, TimeUnit.MILLISECONDS),
+                          CallOptions.DEFAULT.withDeadlineAfter(attemptMs, TimeUnit.MILLISECONDS),
                           request);
                   log.info(
                       "grpc client target={} method={} correlationId={} attempt={} durationMs={}",

@@ -1,13 +1,13 @@
 [
   {
     "collection": "labs567.postman_collection.json",
-    "requests": 27,
+    "requests": 29,
     "assertions": 68,
     "failures": []
   },
   {
     "collection": "lab7-defense.postman_collection.json",
-    "requests": 19,
+    "requests": 21,
     "assertions": 46,
     "failures": []
   }

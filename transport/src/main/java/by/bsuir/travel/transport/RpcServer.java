@@ -79,10 +79,12 @@ public final class RpcServer implements SmartLifecycle {
       String code =
           error instanceof DomainException d
               ? d.getCode()
-              : error instanceof IllegalArgumentException ? "BAD_REQUEST" : "INTERNAL_ERROR";
+              : error instanceof IllegalArgumentException
+                  ? "BAD_REQUEST"
+                  : TemporaryFailure.is(error) ? "SERVICE_UNAVAILABLE" : "INTERNAL_ERROR";
       var trailers = new Metadata();
       trailers.put(RpcClient.CODE, code);
-      if (code.equals("INTERNAL_ERROR"))
+      if (code.equals("INTERNAL_ERROR") || !(error instanceof DomainException))
         log.error(
             "grpc server method={} correlationId={} code={}",
             binding.rpc().getFullMethodName(),

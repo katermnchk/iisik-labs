@@ -5,7 +5,7 @@
 | Топик | Владелец | События | Подписчики и группы |
 |---|---|---|---|
 | user.events.v1 | User Service | UserRegistered, UserUpdated | Notification / travel-notification-v1 (UserUpdated фильтруется) |
-| tour.events.v1 | Tour Service | TourChanged | Analytics / travel-analytics-v1 |
+| tour.events.v1 | Tour Service | TourChanged | Analytics / travel-analytics-v1, Notification / travel-notification-v1 (уведомления TOUR_CHANGE участникам брони) |
 | booking.events.v1 | Booking Service | BookingStatusChanged | Notification / travel-notification-v1 |
 | payment.events.v1 | Payment Service | PaymentSucceeded | Booking / travel-booking-v1, Analytics / travel-analytics-v1, Notification / travel-notification-v1 |
 
@@ -43,11 +43,12 @@ Inbox и изменение проекции — одна PostgreSQL-транз�
 | user.events.v1 | Notification | user.events.v1.notification.dlt |
 | booking.events.v1 | Notification | booking.events.v1.notification.dlt |
 | payment.events.v1 | Notification | payment.events.v1.notification.dlt |
+| tour.events.v1 | Notification | tour.events.v1.notification.dlt |
 | payment.events.v1 | Booking | payment.events.v1.booking.dlt |
 | payment.events.v1 | Analytics | payment.events.v1.analytics.dlt |
 | tour.events.v1 | Analytics | tour.events.v1.analytics.dlt |
 
-Каждый DLT также имеет 3 партиции; сообщение сохраняет исходную партицию и ключ. Два повтора с интервалом 500 мс, затем DLT. Заголовки содержат исходный топик/партицию/offset, consumer group, исключение и delivery attempt. Ошибка отправки в DLT не считается успешной обработкой. DLT по подписке позволяет отдельно расследовать сбой Analytics, не смешивая его со сбоем Booking при одном исходном событии. Retention: 7 суток основной поток, 14 суток DLT. Репликация 1 — осознанное ограничение одноброкерного учебного стенда.
+Каждый DLT также имеет 3 партиции; сообщение сохраняет исходную партицию и ключ. Временный отказ RPC-зависимости или БД повторяется раз в секунду до восстановления; для ошибки данных - два повтора с интервалом 500 мс, затем DLT. Заголовки содержат исходный топик/партицию/offset, consumer group, исключение и delivery attempt. Ошибка отправки в DLT не считается успешной обработкой. DLT по подписке позволяет отдельно расследовать сбой Analytics, не смешивая его со сбоем Booking при одном исходном событии. Retention: 7 суток основной поток, 14 суток DLT. Репликация 1 — осознанное ограничение одноброкерного учебного стенда.
 
 Исправление/повтор DLT выполняется осознанно после устранения причины с сохранением eventId; повтор на исходный топик безопасен для уже обработавших групп благодаря inbox. Нельзя менять валидный payload с прежним eventId после успешной обработки; новую бизнес-операцию оформляют новым событием.
 

@@ -42,7 +42,7 @@ public class PersistentReservations implements Reservations {
           || old.seats() != i.input().travelerCount()
           || old.schedule().priceVersion() != i.input().expectedPriceVersion())
         throw new DomainException("CONFLICT", "Reservation input differs");
-      if (!"HELD".equals(row.get("status")))
+      if ("RELEASED".equals(row.get("status")))
         throw new DomainException("CONFLICT", "Reservation already released");
       return old;
     }

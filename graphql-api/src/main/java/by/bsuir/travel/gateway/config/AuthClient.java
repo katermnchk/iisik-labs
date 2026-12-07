@@ -34,7 +34,7 @@ public class AuthClient {
     for (int n = 1; ; n++) {
       long start = System.nanoTime();
       try {
-        var result = send(path, input, token, type);
+        var result = send(path, input, token, type, correlationId);
         log.info(
             "http client target=auth path={} correlationId={} attempt={} durationMs={}",
             path,
@@ -60,12 +60,14 @@ public class AuthClient {
     }
   }
 
-  private <T> T send(String path, Object input, String token, Class<T> type) {
+  private <T> T send(String path, Object input, String token, Class<T> type, String correlationId) {
     try {
       var b =
           HttpRequest.newBuilder(URI.create(base + path))
-              .timeout(Duration.ofSeconds(path.equals("/auth/validate") ? 2 : 4))
+              // Auth spends at most 2.7 s on its own calls, so an attempt here outlives it.
+              .timeout(Duration.ofMillis(path.equals("/auth/validate") ? 3000 : 4000))
               .header("Content-Type", "application/json");
+      if (correlationId != null) b.header("X-Correlation-Id", correlationId);
       if (token != null) b.header("Authorization", "Bearer " + token);
       var response =
           http.send(

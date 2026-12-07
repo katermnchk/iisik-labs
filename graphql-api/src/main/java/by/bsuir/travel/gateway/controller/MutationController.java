@@ -1,6 +1,7 @@
 package by.bsuir.travel.gateway.controller;
 
 import by.bsuir.travel.contracts.Commands.*;
+import by.bsuir.travel.contracts.DomainException;
 import by.bsuir.travel.contracts.Model.*;
 import by.bsuir.travel.gateway.config.DirectionCache;
 import org.springframework.graphql.data.method.annotation.*;
@@ -61,10 +62,13 @@ public class MutationController {
   public Direction upsertDirection(
       @Argument DirectionInput input, @ContextValue Principal principal) {
     try {
-      return tours.upsertDirection(input, principal);
-    } finally {
-      // Also after a lost response: the write may have been applied.
+      var saved = tours.upsertDirection(input, principal);
       cache.evictDirections();
+      return saved;
+    } catch (DomainException e) {
+      // A lost response does not prove that nothing was written; a rejection does.
+      if ("SERVICE_UNAVAILABLE".equals(e.getCode())) cache.evictDirections();
+      throw e;
     }
   }
 

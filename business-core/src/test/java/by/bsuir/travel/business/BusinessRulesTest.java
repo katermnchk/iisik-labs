@@ -274,6 +274,53 @@ class BusinessRulesTest {
   }
 
   @Test
+  void publishedTourWithPastDeparturesCanBeRenamedAndArchived() {
+    var old = tour(3, 90000);
+    var s = old.schedules().get(0);
+    var past =
+        new TourSchedule(
+            s.id(),
+            s.tourId(),
+            now.minusDays(9),
+            now.minusDays(7),
+            10,
+            3,
+            7,
+            s.price(),
+            1,
+            1,
+            s.status(),
+            s.accommodations(),
+            s.transports());
+    var t =
+        new TourBusiness(
+            new MemoryStore<>(
+                new ArrayList<>(
+                    List.of(
+                        new Tour(
+                            tid,
+                            direction(),
+                            "Тур",
+                            "Описание",
+                            2,
+                            TourStatus.PUBLISHED,
+                            1,
+                            id(3),
+                            List.of(past)))),
+                Tour::id),
+            () -> List.of(direction()),
+            d -> {},
+            clock);
+    assertEquals(
+        "Новое",
+        t.updateTour(new UpdateTourInput(tid, "Новое", null, null, null, 1), staff).title());
+    assertEquals(
+        TourStatus.ARCHIVED,
+        t.updateTour(new UpdateTourInput(tid, null, null, null, TourStatus.ARCHIVED, 2), staff)
+            .status());
+  }
+
+  @Test
   void departureWithoutServicesCannotBeBooked() {
     var t = tours(0, 90000);
     var s =

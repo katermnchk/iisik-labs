@@ -109,17 +109,23 @@ public class BusinessConfiguration {
           em.clear();
           return read.directions(new ListDirectionsRequest(false));
         },
-        d ->
-            j.update(
-                "insert into directions(id,country,city,description,is_active)"
-                    + " values (?::uuid,?,?,?,?) on conflict(id) do update set"
-                    + " country=excluded.country,city=excluded.city,"
-                    + "description=excluded.description,is_active=excluded.is_active",
-                d.id(),
-                d.country(),
-                d.city(),
-                d.description(),
-                d.isActive()),
+        d -> {
+          by.bsuir.travel.persistence.EventJournal.logCommitted(
+              "DirectionSaved",
+              d.id(),
+              d.isActive() ? "ACTIVE" : "INACTIVE",
+              org.slf4j.MDC.get("correlationId"));
+          j.update(
+              "insert into directions(id,country,city,description,is_active)"
+                  + " values (?::uuid,?,?,?,?) on conflict(id) do update set"
+                  + " country=excluded.country,city=excluded.city,"
+                  + "description=excluded.description,is_active=excluded.is_active",
+              d.id(),
+              d.country(),
+              d.city(),
+              d.description(),
+              d.isActive());
+        },
         clock());
   }
 }

@@ -2,6 +2,11 @@ server:
   port: ${PORT:8094}
   address: ${SERVER_ADDRESS:127.0.0.1}
 spring:
+  # Outbox relay and recovery jobs must not wait for each other.
+  task:
+    scheduling:
+      pool:
+        size: 4
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -15,7 +20,8 @@ spring:
     username: ${DB_USER:payment_app}
     password: ${DB_PASSWORD:payment_demo}
     hikari:
-      maximum-pool-size: 3
+      maximum-pool-size: 6
+      connection-timeout: 5000
   jpa:
     open-in-view: false
     hibernate:

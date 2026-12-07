@@ -89,6 +89,8 @@ public class PaymentSettlement implements Settlement {
         "update payments set status='FAILED',updated_at=now()"
             + " where booking_id=?::uuid and status='PENDING'",
         bookingId);
+    by.bsuir.travel.persistence.EventJournal.logCommitted(
+        "PaymentExpired", bookingId, "FAILED", org.slf4j.MDC.get("correlationId"));
     return true;
   }
 }

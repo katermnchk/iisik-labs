@@ -15,17 +15,18 @@ public class AuthController {
   }
 
   @MutationMapping
-  public AuthPayload register(@Argument RegisterInput input) {
-    return auth.call("/auth/register", input, null, AuthPayload.class);
+  public AuthPayload register(@Argument RegisterInput input, @ContextValue String correlationId) {
+    return auth.call("/auth/register", input, null, AuthPayload.class, correlationId);
   }
 
   @MutationMapping
-  public AuthPayload authenticate(@Argument AuthenticateInput input) {
-    return auth.call("/auth/login", input, null, AuthPayload.class);
+  public AuthPayload authenticate(
+      @Argument AuthenticateInput input, @ContextValue String correlationId) {
+    return auth.call("/auth/login", input, null, AuthPayload.class, correlationId);
   }
 
   @MutationMapping
-  public Boolean logout(@ContextValue String token) {
-    return auth.call("/auth/logout", Map.of(), token, Boolean.class);
+  public Boolean logout(@ContextValue String token, @ContextValue String correlationId) {
+    return auth.call("/auth/logout", Map.of(), token, Boolean.class, correlationId);
   }
 }

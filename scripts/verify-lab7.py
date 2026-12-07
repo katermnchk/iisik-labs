@@ -127,6 +127,95 @@ refused('departure without services cannot be booked', 'INVALID_STATE', BOOK,
 ok('complete departure is booked', BOOK,
    {'i': {'scheduleId': sid, 'travelerCount': 1, 'expectedPriceVersion': '1'}, 'k': uuid.uuid4().hex}, client)
 
+def sql(db, query, user=None):
+    return compose('exec', '-T', 'postgres', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', user or db + '_app',
+                   '-d', db if user else db + '_db', '-Atc', query).strip()
+
+
+def log_lines(*services):
+    return compose('logs', '--since', started, '--no-color', *services).splitlines()
+
+
+def matching(lines, *needles):
+    return [line for line in lines if all(n in line for n in needles)]
+
+
+def correlation(line):
+    return line.split('correlationId=')[1].split()[0]
+
+
+excerpt = {}
+
+# Registration is traced from the gateway through Auth and User to Notification.
+email = f'trace-{uuid.uuid4().hex[:10]}@example.test'
+ok('register new client', 'mutation($i:RegisterInput!){register(input:$i){user{id}}}',
+   {'i': {'email': email, 'password': 'Lab567-Travel!', 'firstName': 'Проверка', 'lastName': 'Трассировки',
+          'phone': '+375291112233'}})
+cid = correlation(matching(log_lines('graphql-api'), 'graphql field=register')[-1])
+wait(lambda: matching(log_lines('notification-service'), 'kafka consumed', cid), 60)
+for title, service, needles in [
+        ('gateway to Auth', 'graphql-api', ['http client target=auth', '/auth/register']),
+        ('Auth operation', 'auth-service', ['auth operation=register status=200']),
+        ('User gRPC', 'user-service', ['RegisterProfile']),
+        ('UserRegistered consumed', 'notification-service', ['kafka consumed'])]:
+    found = matching(log_lines(service), cid, *needles)
+    check('registration trace: ' + title, bool(found), correlationId=cid)
+    excerpt['trace ' + title] = found[-1]
+
+# Participants learn about a change of their tour.
+MINE = '{notifications(page:{page:0,size:100}){items{title body}}}'
+booked = ok('booking for notification', BOOK,
+            {'i': {'scheduleId': sid, 'travelerCount': 1, 'expectedPriceVersion': '1'}, 'k': uuid.uuid4().hex},
+            client)['createBooking']['id']
+wait(lambda: sql('notification', f"select count(*) from booking_recipients where booking_id='{booked}'") == '1', 60)
+renamed = 'Переименованный тур ' + uuid.uuid4().hex[:8]
+version = gql('query($id:ID!){tour(id:$id){version}}', {'id': tid}, staff)['data']['tour']['version']
+ok('employee renames published tour', PUBLISH,
+   {'i': {'id': tid, 'title': renamed, 'expectedVersion': version}}, staff)
+wait(lambda: {'title': 'Изменение тура', 'body': renamed}
+     in gql(MINE, token=client)['data']['notifications']['items'], 60)
+check('client received TOUR_CHANGE notification', True)
+
+# A database outage after payment must not send the event to a dead-letter topic.
+payment = ok('create payment', 'mutation($i:CreatePaymentInput!,$k:String!){createPayment(input:$i,idempotencyKey:$k){id}}',
+             {'i': {'bookingId': booked}, 'k': uuid.uuid4().hex}, client)['createPayment']['id']
+compose('stop', 'kafka')
+try:
+    ok('confirm payment while Kafka is down', 'mutation($id:ID!){confirmPayment(paymentId:$id){status}}',
+       {'id': payment}, staff)
+    event = sql('payment', f"select id from integration_outbox where aggregate_id='{payment}'")
+    sql('postgres', 'alter database booking_db allow_connections false', 'postgres')
+    sql('postgres', "select pg_terminate_backend(pid) from pg_stat_activity where datname='booking_db'", 'postgres')
+    compose('start', 'kafka')
+    # Before the fix the third failed delivery moved the record to the DLT.
+    wait(lambda: matching(log_lines('booking-service'), 'kafka failed', event, 'attempt=5 '), 150)
+    check('payment event is still retried on the fifth delivery', True, eventId=event)
+    excerpt['database outage retry'] = matching(log_lines('booking-service'), 'kafka failed', event)[-1]
+finally:
+    sql('postgres', 'alter database booking_db allow_connections true', 'postgres')
+    compose('start', 'kafka')
+wait(lambda: gql('query($id:ID!){booking(id:$id){status}}', {'id': booked}, client)
+     .get('data', {}).get('booking', {}).get('status') == 'CONFIRMED', 150)
+check('booking confirmed after the database returned', True)
+check('payment event never reached the DLT', not matching(log_lines('booking-service'), 'kafka dead-letter', event))
+
+# A confirmed hold leaves the reconciliation queue.
+sql('tour', f"update rpc_reservations set created_at=now()-interval '3 minutes' where booking_id='{booked}'")
+wait(lambda: sql('tour', f"select status from rpc_reservations where booking_id='{booked}'") == 'CONFIRMED', 60)
+check('confirmed hold is no longer polled', True)
+
+# A malformed event still goes to its DLT; keep the log line as evidence.
+bad = {'eventId': str(uuid.uuid4()), 'eventType': 'BookingStatusChanged', 'schemaVersion': 1,
+       'occurredAt': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'aggregateId': str(uuid.uuid4()),
+       'aggregateVersion': 1, 'correlationId': str(uuid.uuid4()), 'payload': {'malformed': True}}
+subprocess.run(['docker', 'compose', 'exec', '-T', 'kafka', '/opt/kafka/bin/kafka-console-producer.sh',
+                '--bootstrap-server', 'localhost:9092', '--topic', 'booking.events.v1', '--property', 'parse.key=true',
+                '--property', 'key.separator=\t'], cwd=ROOT, input=bad['aggregateId'] + '\t' + json.dumps(bad) + '\n',
+               text=True, check=True, capture_output=True, timeout=60)
+wait(lambda: matching(log_lines('notification-service'), 'kafka dead-letter', bad['eventId']), 60)
+excerpt['dead letter'] = matching(log_lines('notification-service'), 'kafka dead-letter', bad['eventId'])[-1]
+check('malformed event reached the DLT', True)
+
 # Both retry paths against stopped dependencies.
 compose('stop', 'tour-service')
 try:
@@ -140,11 +229,11 @@ try:
 finally:
     compose('start', 'auth-service')
 wait(ready)
+# The gateway may keep a restarted container's old address for a few seconds.
+wait(lambda: not gql('{me{id}}', token=client).get('errors'), 60)
 ok('system works after recovery', '{me{id}}', token=client)
 
-logs = compose('logs', '--since', started, '--no-color', 'graphql-api', 'tour-service', 'booking-service')
-lines = logs.splitlines()
-excerpt = {}
+lines = log_lines('graphql-api', 'tour-service', 'booking-service', 'payment-service')
 for name, needles in {
     'business operation committed': ['business operation=BookingStatusChanged', 'outcome=committed'],
     'business refusal with reason': ['rejected code=INVALID_STATE', 'reason='],
@@ -152,6 +241,7 @@ for name, needles in {
     'third Auth attempt': ['http failure target=auth', 'attempt=3'],
     'successful Auth call': ['http client target=auth', '/auth/validate'],
     'cache eviction': ['cache evict'],
+    'payment creation': ['business operation=PaymentCreated'],
 }.items():
     found = [line for line in lines if all(n in line for n in needles)]
     check('log contains ' + name, bool(found))

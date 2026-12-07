@@ -120,14 +120,11 @@ public class EventConfig {
     var errors = new DefaultErrorHandler(recoverer, new FixedBackOff(500, 2));
     errors.setBackOffFunction(
         (record, error) -> {
-          // A valid event must not be abandoned because its RPC dependency is temporarily down.
+          // A valid event must not be abandoned while an RPC dependency or the database is down.
           // Keep the offset pending; malformed data still has a finite retry budget and a DLT.
-          for (Throwable cause = error; cause != null; cause = cause.getCause()) {
-            if (cause instanceof by.bsuir.travel.contracts.DomainException domain
-                && "SERVICE_UNAVAILABLE".equals(domain.getCode()))
-              return new FixedBackOff(1000, FixedBackOff.UNLIMITED_ATTEMPTS);
-          }
-          return new FixedBackOff(500, 2);
+          return TemporaryFailure.is(error)
+              ? new FixedBackOff(1000, FixedBackOff.UNLIMITED_ATTEMPTS)
+              : new FixedBackOff(500, 2);
         });
     errors.setRetryListeners(new KafkaFailureLog(mapper));
     f.setCommonErrorHandler(errors);
