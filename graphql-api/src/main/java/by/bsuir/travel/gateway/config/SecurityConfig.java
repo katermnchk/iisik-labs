@@ -25,7 +25,7 @@ public class SecurityConfig {
           if (!h.startsWith("Bearer "))
             throw new DomainException("UNAUTHENTICATED", "Bearer token required");
           String t = h.substring(7);
-          context.put("principal", auth.call("/auth/validate", Map.of(), t, Principal.class));
+          context.put("principal", auth.call("/auth/validate", Map.of(), t, Principal.class, cid));
           context.put("token", t);
         } catch (DomainException e) {
           context.put("authError", e);

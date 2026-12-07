@@ -43,4 +43,9 @@ public final class Rules {
     text(key, 100);
     return p.userId() + ":" + operation + ":" + key;
   }
+
+  /** A departure can be offered only together with accommodation and transport (Lab 1-2). */
+  public static boolean serviced(by.bsuir.travel.contracts.Model.TourSchedule s) {
+    return !s.accommodations().isEmpty() && !s.transports().isEmpty();
+  }
 }

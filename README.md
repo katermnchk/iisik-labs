@@ -72,13 +72,19 @@ python3 scripts/verify-collection.py
 
 `python3 scripts/verify-lab6-payment-recovery.py` проверяет обработку действительного PaymentSucceeded при временном отказе Tour и автоматическое восстановление Analytics. Топология и ошибочные сообщения проверяются `verify-kafka-topology.py` и `verify-kafka-errors.py`; общий сценарий проверяется `verify-integration.py`. Итоговые протоколы: `docs/evidence/lab6-current`, детали: `docs/review-lab6-current.md`. Fault-проверки не следует запускать параллельно с ручной демонстрацией.
 
+## Формирование предложения и права
+
+EMPLOYEE создаёт и изменяет туры и расписания, добавляет услуги (`addAccommodation`, `addTransport`). ADMIN управляет справочником направлений (`upsertDirection`) и после изменения сбрасывает кеш справочника. Тур публикуется только при наличии открытого будущего выезда с размещением и транспортом; выезд без услуг не показывается в каталоге и не бронируется.
+
+Проверка на запущенном стенде: `python3 scripts/verify-lab7.py` (кратковременно останавливает Tour и Auth). Протокол: `docs/evidence/lab7-final`.
+
 ## Реализация по лабораторным
 
 | Работа | Основные файлы |
 |---|---|
 | 5 | auth-service, SecurityConfig, AuthClient, AuthController, Rules |
 | 6 | contracts/proto/travel/v1/travel.proto, RpcClient/RpcServer, RpcConfiguration сервисов, RemoteSeats, PersistentReservations, BusinessEvents |
-| 7 | EventConfig.Relay, integration_outbox/inbox, Recovery, ReservationRecovery, CachedTourClient, логи correlationId |
+| 7 | EventConfig.Relay, KafkaFailureLog, integration_outbox/inbox, Recovery, ReservationRecovery, AuthClient, CachedTourClient, DirectionCache, EventJournal, логи correlationId |
 
 gRPC использует типизированные protobuf request/response и сгенерированные дескрипторы RPC. Актуальная карта методов приведена в `docs/grpc-methods.md`; доменная логика остаётся в сервисах. Внутренний контур защищён SERVICE_KEY; ключ подписи JWT - другой JWT_SECRET. Значения генерирует prepare-env.py. `.env` не включается в архив исходников.
 

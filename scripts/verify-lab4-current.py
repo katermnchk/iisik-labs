@@ -6,6 +6,7 @@ import json, os, pathlib, subprocess, time, urllib.request, urllib.error, uuid
 root=pathlib.Path(__file__).resolve().parents[1]
 out=root/'docs/evidence/lab4-current';out.mkdir(parents=True,exist_ok=True)
 url=os.getenv('GRAPHQL_URL','http://127.0.0.1:8180/graphql');results=[];tokens={}
+from tour_services import ADD_ACCOMMODATION, ADD_TRANSPORT, accommodation, transport
 def raw(q,v=None,t=None):
  h={'Content-Type':'application/json'}
  if t:h['Authorization']='Bearer '+t
@@ -55,6 +56,9 @@ cs='mutation($i:CreateScheduleInput!){createSchedule(input:$i){id version priceV
 si={'tourId':tid,'startsAt':'2030-06-01T10:00:00Z','endsAt':'2030-06-04T10:00:00Z','capacity':6,'basePriceMinor':'10000'}
 check('negative schedule price rejected',cs,{'i':dict(si,basePriceMinor='-1')},'staff','BAD_REQUEST')
 s=check('create schedule',cs,{'i':si},'staff')['createSchedule'];sid=s['id']
+check('add accommodation',ADD_ACCOMMODATION,{'i':accommodation(sid)},'staff')
+check('add transport',ADD_TRANSPORT,{'i':transport(sid)},'staff')
+s=dict(s,version=str(int(s['version'])+2))
 us='mutation($i:UpdateScheduleInput!){updateSchedule(input:$i){id version priceVersion price{amountMinor}}}'
 s=check('update schedule price and version',us,{'i':{'id':sid,'expectedVersion':s['version'],'basePriceMinor':'12000'}},'staff')['updateSchedule']
 assertcheck('priceVersion incremented',s['priceVersion']=='2')

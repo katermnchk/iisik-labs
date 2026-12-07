@@ -2,12 +2,33 @@ package by.bsuir.travel.persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.*;
-import org.slf4j.MDC;
+import org.slf4j.*;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 public final class EventJournal {
+  private static final Logger log = LoggerFactory.getLogger(EventJournal.class);
+
   private EventJournal() {}
+
+  /** Every business change records an event, so this is the one place that sees all of them. */
+  private static void logCommitted(String type, String id, String status, String cid) {
+    if (!TransactionSynchronizationManager.isSynchronizationActive()) return;
+    TransactionSynchronizationManager.registerSynchronization(
+        new TransactionSynchronization() {
+          @Override
+          public void afterCompletion(int outcome) {
+            log.info(
+                "business operation={} aggregateId={} status={} outcome={} correlationId={}",
+                type,
+                id,
+                status,
+                outcome == STATUS_COMMITTED ? "committed" : "rolled_back",
+                cid);
+          }
+        });
+  }
 
   public static void append(
       JdbcTemplate j, ObjectMapper m, String type, String topic, String id, Object payload) {
@@ -39,6 +60,7 @@ public final class EventJournal {
           version,
           m.writeValueAsString(json),
           cid);
+      logCommitted(type, id, json.path("status").asText("-"), cid);
     } catch (Exception e) {
       throw new IllegalStateException("Cannot record event " + type, e);
     }

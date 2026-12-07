@@ -52,7 +52,11 @@ public class EventConfig {
 
   @Bean
   KafkaTemplate<String, String> kafkaTemplate(ProducerFactory<String, String> p) {
-    return new KafkaTemplate<>(p);
+    var template = new KafkaTemplate<>(p);
+    // The default listener logs the whole payload (personal data) when a send fails.
+    // The relay and the consumer error handler already log the failure with identifiers.
+    template.setProducerListener(new org.springframework.kafka.support.ProducerListener<>() {});
+    return template;
   }
 
   @Bean
@@ -87,7 +91,7 @@ public class EventConfig {
 
   @Bean
   ConcurrentKafkaListenerContainerFactory<String, String> kafkaListenerContainerFactory(
-      Environment e, KafkaTemplate<String, String> k) {
+      Environment e, KafkaTemplate<String, String> k, ObjectMapper mapper) {
     var f = new ConcurrentKafkaListenerContainerFactory<String, String>();
     f.setConsumerFactory(
         new DefaultKafkaConsumerFactory<>(
@@ -125,6 +129,7 @@ public class EventConfig {
           }
           return new FixedBackOff(500, 2);
         });
+    errors.setRetryListeners(new KafkaFailureLog(mapper));
     f.setCommonErrorHandler(errors);
     f.setConcurrency(3);
     f.getContainerProperties().setDeliveryAttemptHeader(true);

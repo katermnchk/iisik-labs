@@ -7,17 +7,24 @@ import by.bsuir.travel.contracts.Commands.*;
 import by.bsuir.travel.contracts.Model.*;
 import java.time.*;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public final class TourBusiness implements TourCommands, SeatPort {
   private final Store<Tour> store;
   private final Supplier<List<Direction>> directions;
+  private final Consumer<Direction> saveDirection;
   private final Clock clock;
   private final Map<String, Reservation> holds = new HashMap<>();
 
-  public TourBusiness(Store<Tour> store, Supplier<List<Direction>> directions, Clock clock) {
+  public TourBusiness(
+      Store<Tour> store,
+      Supplier<List<Direction>> directions,
+      Consumer<Direction> saveDirection,
+      Clock clock) {
     this.store = store;
     this.directions = directions;
+    this.saveDirection = saveDirection;
     this.clock = clock;
   }
 
@@ -37,7 +44,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
   }
 
   public Tour createTour(CreateTourInput i, Principal p) {
-    role(p, RoleCode.EMPLOYEE, RoleCode.ADMIN);
+    role(p, RoleCode.EMPLOYEE);
     return store.atomic(
         () -> {
           text(i.title(), 180);
@@ -68,7 +75,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
   }
 
   public Tour updateTour(UpdateTourInput i, Principal p) {
-    role(p, RoleCode.EMPLOYEE, RoleCode.ADMIN);
+    role(p, RoleCode.EMPLOYEE);
     return store.atomic(
         () -> {
           var t = get(i.id());
@@ -88,9 +95,10 @@ public final class TourBusiness implements TourCommands, SeatPort {
                         .anyMatch(
                             s ->
                                 s.status() == ScheduleStatus.OPEN
-                                    && s.startsAt().isAfter(OffsetDateTime.now(clock))),
+                                    && s.startsAt().isAfter(OffsetDateTime.now(clock))
+                                    && serviced(s)),
                 "INVALID_STATE",
-                "Publication requires an open future schedule");
+                "Publication requires an open future schedule with accommodation and transport");
           if (status == TourStatus.ARCHIVED || status == TourStatus.DRAFT)
             require(
                 t.schedules().stream().allMatch(s -> s.reservedSeats() == 0),
@@ -125,7 +133,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
   }
 
   public TourSchedule createSchedule(CreateScheduleInput i, Principal p) {
-    role(p, RoleCode.EMPLOYEE, RoleCode.ADMIN);
+    role(p, RoleCode.EMPLOYEE);
     return store.atomic(
         () -> {
           var t = get(i.tourId());
@@ -152,7 +160,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
   }
 
   public TourSchedule updateSchedule(UpdateScheduleInput i, Principal p) {
-    role(p, RoleCode.EMPLOYEE, RoleCode.ADMIN);
+    role(p, RoleCode.EMPLOYEE);
     return store.atomic(
         () -> {
           var s = schedule(i.id());
@@ -197,6 +205,131 @@ public final class TourBusiness implements TourCommands, SeatPort {
         });
   }
 
+  public Accommodation addAccommodation(AccommodationInput i, Principal p) {
+    role(p, RoleCode.EMPLOYEE);
+    return store.atomic(
+        () -> {
+          var s = editable(i.scheduleId());
+          text(i.name(), 180);
+          text(i.address(), 255);
+          text(i.roomType(), 80);
+          require(
+              i.checkOutAt().isAfter(i.checkInAt()),
+              "BAD_REQUEST",
+              "Expected checkInAt < checkOutAt");
+          var added =
+              new Accommodation(
+                  UUID.randomUUID().toString(),
+                  s.id(),
+                  i.name().trim(),
+                  i.address().trim(),
+                  i.checkInAt(),
+                  i.checkOutAt(),
+                  i.roomType().trim());
+          var list = new ArrayList<>(s.accommodations());
+          list.add(added);
+          replace(get(s.tourId()), withServices(s, list, s.transports()));
+          return added;
+        });
+  }
+
+  public Transport addTransport(TransportInput i, Principal p) {
+    role(p, RoleCode.EMPLOYEE);
+    return store.atomic(
+        () -> {
+          var s = editable(i.scheduleId());
+          text(i.carrier(), 120);
+          text(i.routeNumber(), 40);
+          require(
+              i.arrivalAt().isAfter(i.departureAt()),
+              "BAD_REQUEST",
+              "Expected departureAt < arrivalAt");
+          var added =
+              new Transport(
+                  UUID.randomUUID().toString(),
+                  s.id(),
+                  i.kind(),
+                  i.carrier().trim(),
+                  i.routeNumber().trim(),
+                  i.departureAt(),
+                  i.arrivalAt());
+          var list = new ArrayList<>(s.transports());
+          list.add(added);
+          replace(get(s.tourId()), withServices(s, s.accommodations(), list));
+          return added;
+        });
+  }
+
+  public Direction upsertDirection(DirectionInput i, Principal p) {
+    role(p, RoleCode.ADMIN);
+    return store.atomic(
+        () -> {
+          text(i.country(), 100);
+          text(i.city(), 100);
+          text(i.description(), 5000);
+          var all = directions.get();
+          String did =
+              i.id() == null
+                  ? UUID.randomUUID().toString()
+                  : ReadSupport.found(
+                          all.stream().filter(d -> d.id().equalsIgnoreCase(id(i.id()))).findFirst())
+                      .id();
+          require(
+              all.stream()
+                  .noneMatch(
+                      d ->
+                          !d.id().equalsIgnoreCase(did)
+                              && d.country().equalsIgnoreCase(i.country().trim())
+                              && d.city().equalsIgnoreCase(i.city().trim())),
+              "CONFLICT",
+              "Direction with this country and city already exists");
+          var result =
+              new Direction(
+                  did, i.country().trim(), i.city().trim(), i.description().trim(), i.isActive());
+          saveDirection.accept(result);
+          // Republish affected tours so that read models learn about the new direction state.
+          for (var t : store.all())
+            if (t.direction().id().equalsIgnoreCase(did))
+              store.save(
+                  new Tour(
+                      t.id(),
+                      result,
+                      t.title(),
+                      t.description(),
+                      t.durationDays(),
+                      t.status(),
+                      t.version(),
+                      t.createdByEmployeeId(),
+                      t.schedules()));
+          return result;
+        });
+  }
+
+  private TourSchedule editable(String scheduleId) {
+    var s = schedule(scheduleId);
+    require(get(s.tourId()).status() != TourStatus.ARCHIVED, "INVALID_STATE", "Tour is archived");
+    require(s.status() != ScheduleStatus.CANCELLED, "INVALID_STATE", "Schedule is cancelled");
+    return s;
+  }
+
+  private static TourSchedule withServices(
+      TourSchedule s, List<Accommodation> accommodations, List<Transport> transports) {
+    return new TourSchedule(
+        s.id(),
+        s.tourId(),
+        s.startsAt(),
+        s.endsAt(),
+        s.capacity(),
+        s.reservedSeats(),
+        s.availableSeats(),
+        s.price(),
+        s.priceVersion(),
+        s.version() + 1,
+        s.status(),
+        List.copyOf(accommodations),
+        List.copyOf(transports));
+  }
+
   private void replace(Tour t, TourSchedule s) {
     var list = new ArrayList<>(t.schedules());
     list.removeIf(x -> x.id().equals(s.id()));
@@ -233,6 +366,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
                   && s.startsAt().isAfter(OffsetDateTime.now(clock)),
               "INVALID_STATE",
               "Schedule is not bookable");
+          require(serviced(s), "INVALID_STATE", "Schedule has no accommodation or transport");
           require(
               s.priceVersion() == i.expectedPriceVersion(), "PRICE_CHANGED", "Price has changed");
           require(

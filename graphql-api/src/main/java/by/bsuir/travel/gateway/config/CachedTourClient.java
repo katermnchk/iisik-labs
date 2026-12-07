@@ -29,7 +29,7 @@ public final class CachedTourClient implements TourClient {
   }
 
   public List<Direction> directions(ListDirectionsRequest r) {
-    String key = "travel:cache:directions:" + r.activeOnly();
+    String key = DirectionCache.key(r.activeOnly());
     try {
       String hit = redis.opsForValue().get(key);
       if (hit != null) {

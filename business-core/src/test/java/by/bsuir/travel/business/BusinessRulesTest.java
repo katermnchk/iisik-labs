@@ -81,14 +81,25 @@ class BusinessRulesTest {
                 1,
                 1,
                 ScheduleStatus.OPEN,
-                List.of(),
-                List.of())));
+                List.of(
+                    new Accommodation(
+                        id(401), sid, "Отель", "Адрес", now.plusDays(60), now.plusDays(62), "STD")),
+                List.of(
+                    new Transport(
+                        id(501),
+                        sid,
+                        TransportKind.BUS,
+                        "Перевозчик",
+                        "1",
+                        now.plusDays(60),
+                        now.plusDays(60).plusHours(3))))));
   }
 
   TourBusiness tours(int reserved, long price) {
     return new TourBusiness(
         new MemoryStore<>(new ArrayList<>(List.of(tour(reserved, price))), Tour::id),
         () -> List.of(direction()),
+        d -> {},
         clock);
   }
 
@@ -238,10 +249,94 @@ class BusinessRulesTest {
         t.createSchedule(
             new CreateScheduleInput(d.id(), now.plusDays(50), now.plusDays(52), 5, 10000L), staff);
     assertEquals(5, s.availableSeats());
+    var publish = new UpdateTourInput(d.id(), null, null, null, TourStatus.PUBLISHED, 2);
+    code("INVALID_STATE", () -> t.updateTour(publish, staff));
+    t.addAccommodation(hotel(s), staff);
+    code(
+        "INVALID_STATE",
+        () ->
+            t.updateTour(
+                new UpdateTourInput(d.id(), null, null, null, TourStatus.PUBLISHED, 3), staff));
+    t.addTransport(bus(s), staff);
     assertEquals(
         TourStatus.PUBLISHED,
-        t.updateTour(new UpdateTourInput(d.id(), null, null, null, TourStatus.PUBLISHED, 2), staff)
+        t.updateTour(new UpdateTourInput(d.id(), null, null, null, TourStatus.PUBLISHED, 4), staff)
             .status());
+  }
+
+  AccommodationInput hotel(TourSchedule s) {
+    return new AccommodationInput(s.id(), "Отель", "Адрес", s.startsAt(), s.endsAt(), "STD");
+  }
+
+  TransportInput bus(TourSchedule s) {
+    return new TransportInput(
+        s.id(), TransportKind.BUS, "Перевозчик", "1", s.startsAt(), s.startsAt().plusHours(3));
+  }
+
+  @Test
+  void departureWithoutServicesCannotBeBooked() {
+    var t = tours(0, 90000);
+    var s =
+        t.createSchedule(
+            new CreateScheduleInput(tid, now.plusDays(70), now.plusDays(72), 5, 10000L), staff);
+    var booking = new CreateBookingInput(s.id(), 1, 1);
+    code("INVALID_STATE", () -> bookings(t, store()).createBooking(booking, "empty", client));
+    t.addAccommodation(hotel(s), staff);
+    code("INVALID_STATE", () -> bookings(t, store()).createBooking(booking, "hotel", client));
+    t.addTransport(bus(s), staff);
+    assertEquals(1, bookings(t, store()).createBooking(booking, "full", client).travelerCount());
+    assertEquals(1, t.schedule(s.id()).accommodations().size());
+    assertEquals(1, t.schedule(s.id()).transports().size());
+  }
+
+  @Test
+  void onlyEmployeeManagesToursSchedulesAndServices() {
+    var t = tours(0, 90000);
+    var s = t.schedule(sid);
+    for (var actor : List.of(admin, client)) {
+      code("FORBIDDEN", () -> t.createTour(new CreateTourInput(did, "Тур", "Описание", 2), actor));
+      code(
+          "FORBIDDEN",
+          () -> t.updateTour(new UpdateTourInput(tid, "Другое", null, null, null, 1), actor));
+      code(
+          "FORBIDDEN",
+          () ->
+              t.createSchedule(
+                  new CreateScheduleInput(tid, now.plusDays(70), now.plusDays(72), 5, 1L), actor));
+      code(
+          "FORBIDDEN",
+          () ->
+              t.updateSchedule(new UpdateScheduleInput(sid, null, null, 9, null, null, 1), actor));
+      code("FORBIDDEN", () -> t.addAccommodation(hotel(s), actor));
+      code("FORBIDDEN", () -> t.addTransport(bus(s), actor));
+    }
+  }
+
+  @Test
+  void onlyAdminCreatesAndChangesDirections() {
+    var saved = new ArrayList<>(List.of(direction()));
+    var t =
+        new TourBusiness(
+            new MemoryStore<>(new ArrayList<>(List.of(tour(0, 90000))), Tour::id),
+            () -> List.copyOf(saved),
+            d -> {
+              saved.removeIf(x -> x.id().equals(d.id()));
+              saved.add(d);
+            },
+            clock);
+    var input = new DirectionInput(null, "Грузия", "Батуми", "Море", true);
+    code("FORBIDDEN", () -> t.upsertDirection(input, staff));
+    code("FORBIDDEN", () -> t.upsertDirection(input, client));
+    var created = t.upsertDirection(input, admin);
+    assertEquals(2, saved.size());
+    code("CONFLICT", () -> t.upsertDirection(input, admin));
+    t.upsertDirection(new DirectionInput(created.id(), "Грузия", "Кутаиси", "Горы", true), admin);
+    assertEquals(2, saved.size());
+    code(
+        "NOT_FOUND",
+        () -> t.upsertDirection(new DirectionInput(id(999), "A", "B", "C", true), admin));
+    t.upsertDirection(new DirectionInput(did, "Беларусь", "Брест", "Крепость", false), admin);
+    assertFalse(t.get(tid).direction().isActive());
   }
 
   @Test
@@ -395,8 +490,8 @@ class BusinessRulesTest {
             1,
             1,
             ScheduleStatus.OPEN,
-            List.of(),
-            List.of());
+            old.schedules().get(0).accommodations(),
+            old.schedules().get(0).transports());
     var t =
         new Tour(
             old.id(),
@@ -412,6 +507,7 @@ class BusinessRulesTest {
         new TourBusiness(
             new MemoryStore<>(new ArrayList<>(List.of(t)), Tour::id),
             () -> List.of(direction()),
+            d -> {},
             clock);
     var b =
         bookings(service, store()).createBooking(new CreateBookingInput(sid, 1, 1), "soon", client);

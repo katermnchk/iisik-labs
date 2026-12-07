@@ -438,6 +438,58 @@
       ]
     },
     {
+      "name": "Добавить размещение",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staffToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($i:AccommodationInput!){addAccommodation(input:$i){id name}}\",\n  \"variables\": {\n    \"i\": {\n      \"scheduleId\": \"{{scheduleId}}\",\n      \"name\": \"Учебный отель\",\n      \"address\": \"Адрес учебного отеля, 1\",\n      \"checkInAt\": \"2030-06-01T14:00:00Z\",\n      \"checkOutAt\": \"2030-06-04T10:00:00Z\",\n      \"roomType\": \"STANDARD\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Добавить транспорт",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staffToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($i:TransportInput!){addTransport(input:$i){id kind}}\",\n  \"variables\": {\n    \"i\": {\n      \"scheduleId\": \"{{scheduleId}}\",\n      \"kind\": \"BUS\",\n      \"carrier\": \"Учебный перевозчик\",\n      \"routeNumber\": \"DEMO-1\",\n      \"departureAt\": \"2030-06-01T08:00:00Z\",\n      \"arrivalAt\": \"2030-06-01T11:00:00Z\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "Прочитать версию тура",
       "request": {
         "method": "POST",

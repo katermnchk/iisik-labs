@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Payment projection must survive a temporary Tour RPC outage; local stack only."""
 import datetime,json,os,pathlib,subprocess,sys,time,urllib.request,uuid
+from tour_services import ADD_ACCOMMODATION, ADD_TRANSPORT, accommodation, transport
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BEFORE='--record-before' in sys.argv
 results=[]
@@ -36,6 +37,7 @@ c,staff=login(1),login(3)
 did=gql('{directions{id}}',t=c)['directions'][0]['id']
 tour=gql('mutation($i:CreateTourInput!){createTour(input:$i){id version}}',{'i':{'directionId':did,'title':'ЛР6 восстановление '+uuid.uuid4().hex[:8],'description':'Временный отказ Tour при обработке PaymentSucceeded','durationDays':3}},staff)['createTour'];tid=tour['id']
 s=gql('mutation($i:CreateScheduleInput!){createSchedule(input:$i){id}}',{'i':{'tourId':tid,'startsAt':'2030-06-01T10:00:00Z','endsAt':'2030-06-04T10:00:00Z','capacity':10,'basePriceMinor':'120000'}},staff)['createSchedule'];sid=s['id']
+gql(ADD_ACCOMMODATION,{'i':accommodation(sid)},staff);gql(ADD_TRANSPORT,{'i':transport(sid)},staff)
 v=gql('query($id:ID!){tour(id:$id){version}}',{'id':tid},staff)['tour']['version']
 gql('mutation($i:UpdateTourInput!){updateTour(input:$i){id}}',{'i':{'id':tid,'status':'PUBLISHED','expectedVersion':v}},staff)
 wait(lambda:sql('analytics',"select count(*) from schedule_load_facts where schedule_id='"+sid+"' and included")=='1')

@@ -11,6 +11,9 @@ public final class LocalDependencies {
 
   public static TourBusiness tours(List<Tour> tours, List<Direction> directions, Clock clock) {
     return new TourBusiness(
-        new MemoryStore<>(new CopyOnWriteArrayList<>(tours), Tour::id), () -> directions, clock);
+        new MemoryStore<>(new CopyOnWriteArrayList<>(tours), Tour::id),
+        () -> directions,
+        d -> {},
+        clock);
   }
 }

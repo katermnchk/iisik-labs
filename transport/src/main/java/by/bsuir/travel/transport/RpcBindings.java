@@ -157,6 +157,30 @@ final class RpcBindings {
         "schedule");
     command(
         bindings,
+        TourCommands.class,
+        "addAccommodation",
+        TourServiceGrpc.getAddAccommodationMethod(),
+        AddAccommodationRequest.getDefaultInstance(),
+        AccommodationResponse.getDefaultInstance(),
+        "accommodation");
+    command(
+        bindings,
+        TourCommands.class,
+        "addTransport",
+        TourServiceGrpc.getAddTransportMethod(),
+        AddTransportRequest.getDefaultInstance(),
+        TransportResponse.getDefaultInstance(),
+        "transport");
+    command(
+        bindings,
+        TourCommands.class,
+        "upsertDirection",
+        TourServiceGrpc.getUpsertDirectionMethod(),
+        UpsertDirectionRequest.getDefaultInstance(),
+        DirectionResponse.getDefaultInstance(),
+        "direction");
+    command(
+        bindings,
         BookingCommands.class,
         "createBooking",
         BookingServiceGrpc.getCreateBookingMethod(),

@@ -33,8 +33,24 @@ class ReservationAmountTest {
             1,
             1,
             ScheduleStatus.OPEN,
-            List.of(),
-            List.of());
+            List.of(
+                new Accommodation(
+                    id,
+                    id,
+                    "Hotel",
+                    "Address",
+                    OffsetDateTime.now().plusDays(1),
+                    OffsetDateTime.now().plusDays(2),
+                    "STD")),
+            List.of(
+                new Transport(
+                    id,
+                    id,
+                    TransportKind.BUS,
+                    "Carrier",
+                    "1",
+                    OffsetDateTime.now().plusDays(1),
+                    OffsetDateTime.now().plusDays(2))));
     var tour =
         new Tour(
             id,
@@ -53,7 +69,7 @@ class ReservationAmountTest {
     var reservations =
         new PersistentReservations(
             jdbc,
-            new TourBusiness(store, List::of, Clock.systemUTC()),
+            new TourBusiness(store, List::of, d -> {}, Clock.systemUTC()),
             new ObjectMapper().findAndRegisterModules());
     var error =
         assertThrows(

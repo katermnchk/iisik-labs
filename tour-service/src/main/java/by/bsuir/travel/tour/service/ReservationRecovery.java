@@ -48,6 +48,8 @@ public class ReservationRecovery {
           }
         } else
           log.warn("reservation reconciliation deferred bookingId={} code={}", id, e.getCode());
+      } catch (Exception e) {
+        log.warn("reservation reconciliation deferred bookingId={} error={}", id, e.toString());
       }
     }
   }

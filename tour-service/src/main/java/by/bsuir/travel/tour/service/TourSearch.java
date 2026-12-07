@@ -76,7 +76,8 @@ public final class TourSearch {
   }
 
   private static boolean matches(TourSchedule s, TourFilter f) {
-    if (s.status() != ScheduleStatus.OPEN) return false;
+    if (s.status() != ScheduleStatus.OPEN || !by.bsuir.travel.business.Rules.serviced(s))
+      return false;
     if ((f == null || !Boolean.FALSE.equals(f.onlyAvailable())) && s.availableSeats() <= 0)
       return false;
     if (f == null) return true;

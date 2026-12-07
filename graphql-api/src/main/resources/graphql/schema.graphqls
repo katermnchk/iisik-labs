@@ -58,6 +58,9 @@ input CreateTourInput { directionId: ID!, title: String!, description: String!, 
 input UpdateTourInput { id: ID!, title: String, description: String, durationDays: Int, status: TourStatus, expectedVersion: Long! }
 input CreateScheduleInput { tourId: ID!, startsAt: DateTime!, endsAt: DateTime!, capacity: Int!, basePriceMinor: Long! }
 input UpdateScheduleInput { id: ID!, startsAt: DateTime, endsAt: DateTime, capacity: Int, basePriceMinor: Long, status: ScheduleStatus, expectedVersion: Long! }
+input AccommodationInput { scheduleId: ID!, name: String!, address: String!, checkInAt: DateTime!, checkOutAt: DateTime!, roomType: String! }
+input TransportInput { scheduleId: ID!, kind: TransportKind!, carrier: String!, routeNumber: String!, departureAt: DateTime!, arrivalAt: DateTime! }
+input DirectionInput { id: ID, country: String!, city: String!, description: String!, isActive: Boolean! = true }
 input CreateBookingInput { scheduleId: ID!, travelerCount: Int!, expectedPriceVersion: Long! }
 input CancelBookingInput { bookingId: ID!, reason: String! }
 input CreatePaymentInput { bookingId: ID! }
@@ -71,6 +74,9 @@ type Mutation {
  updateTour(input: UpdateTourInput!): Tour!
  createSchedule(input: CreateScheduleInput!): TourSchedule!
  updateSchedule(input: UpdateScheduleInput!): TourSchedule!
+ addAccommodation(input: AccommodationInput!): Accommodation!
+ addTransport(input: TransportInput!): Transport!
+ upsertDirection(input: DirectionInput!): Direction!
  createBooking(input: CreateBookingInput!, idempotencyKey: String!): Booking!
  cancelBooking(input: CancelBookingInput!, idempotencyKey: String!): Booking!
  createPayment(input: CreatePaymentInput!, idempotencyKey: String!): Payment!

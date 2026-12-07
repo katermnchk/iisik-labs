@@ -195,6 +195,7 @@ final class ProtoMapper {
   private static String fieldName(String name, String message) {
     if (name.equals("id") && message.equals("UpdateTourRequest")) return "tour_id";
     if (name.equals("id") && message.equals("UpdateScheduleRequest")) return "schedule_id";
+    if (name.equals("id") && message.equals("UpsertDirectionRequest")) return "direction_id";
     if (name.equals("basePriceMinor")) return "price";
     if (message.equals("UpdateUserRequest")) {
       if (name.equals("position")) return "employee_profile";

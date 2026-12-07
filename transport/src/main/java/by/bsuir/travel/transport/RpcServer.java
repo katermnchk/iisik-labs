@@ -82,12 +82,20 @@ public final class RpcServer implements SmartLifecycle {
               : error instanceof IllegalArgumentException ? "BAD_REQUEST" : "INTERNAL_ERROR";
       var trailers = new Metadata();
       trailers.put(RpcClient.CODE, code);
-      log.error(
-          "grpc server method={} correlationId={} code={}",
-          binding.rpc().getFullMethodName(),
-          cid,
-          code,
-          error);
+      if (code.equals("INTERNAL_ERROR"))
+        log.error(
+            "grpc server method={} correlationId={} code={}",
+            binding.rpc().getFullMethodName(),
+            cid,
+            code,
+            error);
+      else
+        log.warn(
+            "grpc server method={} correlationId={} rejected code={} reason={}",
+            binding.rpc().getFullMethodName(),
+            cid,
+            code,
+            error.getMessage());
       observer.onError(
           status(code)
               .withDescription(

@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 *.docx
 *.pdf
+!docs/evidence/labs567/cache-trace.log
+!docs/evidence/labs567/runtime-excerpt.log
+!docs/evidence/lab6-current/runtime-excerpt.log
+!docs/evidence/lab7-final/log-excerpt.log

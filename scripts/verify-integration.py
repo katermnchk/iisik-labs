@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import urllib.request,urllib.error,json,uuid,pathlib,subprocess,time,os,base64,concurrent.futures
+from tour_services import ADD_ACCOMMODATION, ADD_TRANSPORT, accommodation, transport
 root=pathlib.Path(__file__).resolve().parents[1]
 url=os.environ.get('GRAPHQL_URL','http://127.0.0.1:8180/graphql')
 results=[]
@@ -48,6 +49,8 @@ did=ok('directions gRPC and Redis',gql('{directions{id}}',token=c1))['directions
 title='ЛР567 '+uuid.uuid4().hex[:8]
 tour=ok('employee creates tour in PostgreSQL',gql('mutation($i:CreateTourInput!){createTour(input:$i){id version}}',{'i':{'directionId':did,'title':title,'description':'Интеграционная проверка','durationDays':3}},staff))['createTour'];tid=tour['id']
 s=ok('employee creates schedule',gql('mutation($i:CreateScheduleInput!){createSchedule(input:$i){id priceVersion}}',{'i':{'tourId':tid,'startsAt':'2030-06-01T10:00:00Z','endsAt':'2030-06-04T10:00:00Z','capacity':100,'basePriceMinor':'120000'}},staff))['createSchedule'];sid=s['id']
+ok('employee adds accommodation',gql(ADD_ACCOMMODATION,{'i':accommodation(sid)},staff))
+ok('employee adds transport',gql(ADD_TRANSPORT,{'i':transport(sid)},staff))
 v=ok('read updated tour version',gql('query($id:ID!){tour(id:$id){version}}',{'id':tid},staff))['tour']['version']
 ok('publish tour',gql('mutation($i:UpdateTourInput!){updateTour(input:$i){id status}}',{'i':{'id':tid,'status':'PUBLISHED','expectedVersion':v}},staff))
 error('client cannot create tour',gql('mutation($i:CreateTourInput!){createTour(input:$i){id}}',{'i':{'directionId':did,'title':'Forbidden','description':'','durationDays':1}},c1),'FORBIDDEN')

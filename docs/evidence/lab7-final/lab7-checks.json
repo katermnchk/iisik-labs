@@ -1,0 +1,145 @@
+[
+  {
+    "check": "employee cannot manage directions",
+    "ok": true,
+    "codes": [
+      "FORBIDDEN"
+    ]
+  },
+  {
+    "check": "warm direction cache",
+    "ok": true
+  },
+  {
+    "check": "admin creates direction",
+    "ok": true
+  },
+  {
+    "check": "read directions right after change",
+    "ok": true
+  },
+  {
+    "check": "cache was evicted: new direction is visible at once",
+    "ok": true
+  },
+  {
+    "check": "duplicate direction rejected",
+    "ok": true,
+    "codes": [
+      "CONFLICT"
+    ]
+  },
+  {
+    "check": "admin cannot create tour",
+    "ok": true,
+    "codes": [
+      "FORBIDDEN"
+    ]
+  },
+  {
+    "check": "employee creates tour",
+    "ok": true
+  },
+  {
+    "check": "employee creates schedule",
+    "ok": true
+  },
+  {
+    "check": "publication without services rejected",
+    "ok": true,
+    "codes": [
+      "INVALID_STATE"
+    ]
+  },
+  {
+    "check": "admin cannot add accommodation",
+    "ok": true,
+    "codes": [
+      "FORBIDDEN"
+    ]
+  },
+  {
+    "check": "employee adds accommodation",
+    "ok": true
+  },
+  {
+    "check": "publication without transport rejected",
+    "ok": true,
+    "codes": [
+      "INVALID_STATE"
+    ]
+  },
+  {
+    "check": "employee adds transport",
+    "ok": true
+  },
+  {
+    "check": "complete tour is published",
+    "ok": true
+  },
+  {
+    "check": "client reads services of the departure",
+    "ok": true
+  },
+  {
+    "check": "services are stored in PostgreSQL",
+    "ok": true
+  },
+  {
+    "check": "second departure without services",
+    "ok": true
+  },
+  {
+    "check": "departure without services cannot be booked",
+    "ok": true,
+    "codes": [
+      "INVALID_STATE"
+    ]
+  },
+  {
+    "check": "complete departure is booked",
+    "ok": true
+  },
+  {
+    "check": "Tour outage gives a bounded controlled error",
+    "ok": true,
+    "codes": [
+      "SERVICE_UNAVAILABLE"
+    ]
+  },
+  {
+    "check": "Auth outage gives a bounded controlled error",
+    "ok": true,
+    "codes": [
+      "SERVICE_UNAVAILABLE"
+    ]
+  },
+  {
+    "check": "system works after recovery",
+    "ok": true
+  },
+  {
+    "check": "log contains business operation committed",
+    "ok": true
+  },
+  {
+    "check": "log contains business refusal with reason",
+    "ok": true
+  },
+  {
+    "check": "log contains third gRPC attempt",
+    "ok": true
+  },
+  {
+    "check": "log contains third Auth attempt",
+    "ok": true
+  },
+  {
+    "check": "log contains successful Auth call",
+    "ok": true
+  },
+  {
+    "check": "log contains cache eviction",
+    "ok": true
+  }
+]

@@ -173,8 +173,8 @@
           "register": {
             "accessToken": "<redacted>",
             "user": {
-              "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
-              "email": "review5-4fdb2df3cbf144dbad0a3b4bc9032ee6@example.test",
+              "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
+              "email": "review5-f5c9200eab3b43819bf8d7d06d9ed99d@example.test",
               "role": {
                 "code": "CLIENT"
               }
@@ -202,7 +202,7 @@
     {
       "check": "Redis session has finite TTL",
       "ok": true,
-      "ttlSeconds": 1799
+      "ttlSeconds": 1800
     },
     {
       "check": "BCrypt hash and completed intent persisted",
@@ -220,8 +220,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
-            "email": "review5-4fdb2df3cbf144dbad0a3b4bc9032ee6@example.test",
+            "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
+            "email": "review5-f5c9200eab3b43819bf8d7d06d9ed99d@example.test",
             "role": {
               "code": "CLIENT"
             },
@@ -380,7 +380,7 @@
           "authenticate": {
             "accessToken": "<redacted>",
             "user": {
-              "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
+              "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
               "role": {
                 "code": "CLIENT"
               }
@@ -610,7 +610,7 @@
       "response": {
         "data": {
           "salesAnalytics": {
-            "occupancy": 0.07172131147540983
+            "occupancy": 0.06398537477148081
           }
         }
       }
@@ -623,7 +623,7 @@
       "response": {
         "data": {
           "updateUser": {
-            "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
+            "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
             "status": "ACTIVE",
             "role": {
               "code": "EMPLOYEE"
@@ -640,8 +640,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
-            "email": "review5-4fdb2df3cbf144dbad0a3b4bc9032ee6@example.test",
+            "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
+            "email": "review5-f5c9200eab3b43819bf8d7d06d9ed99d@example.test",
             "role": {
               "code": "EMPLOYEE"
             },
@@ -716,7 +716,7 @@
       "response": {
         "data": {
           "updateUser": {
-            "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
+            "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
             "status": "BLOCKED",
             "role": {
               "code": "EMPLOYEE"
@@ -787,7 +787,7 @@
       "response": {
         "data": {
           "updateUser": {
-            "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
+            "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
             "status": "ACTIVE",
             "role": {
               "code": "CLIENT"
@@ -804,8 +804,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
-            "email": "review5-4fdb2df3cbf144dbad0a3b4bc9032ee6@example.test",
+            "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
+            "email": "review5-f5c9200eab3b43819bf8d7d06d9ed99d@example.test",
             "role": {
               "code": "CLIENT"
             },
@@ -864,8 +864,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
-            "email": "review5-4fdb2df3cbf144dbad0a3b4bc9032ee6@example.test",
+            "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
+            "email": "review5-f5c9200eab3b43819bf8d7d06d9ed99d@example.test",
             "role": {
               "code": "CLIENT"
             },
@@ -943,7 +943,7 @@
           "authenticate": {
             "accessToken": "<redacted>",
             "user": {
-              "id": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
+              "id": "1a14eb4d-a265-45ea-8909-1645324067f6",
               "role": {
                 "code": "CLIENT"
               }
@@ -1153,6 +1153,6 @@
       }
     }
   ],
-  "userId": "1b879d84-6364-4bc2-b0e9-1ca2f17481b4",
+  "userId": "1a14eb4d-a265-45ea-8909-1645324067f6",
   "scope": "Real local services, PostgreSQL, Redis. One test-session TTL explicitly shortened; Redis briefly stopped and restored."
 }

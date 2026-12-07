@@ -134,15 +134,15 @@ message ScheduleResponse { TourSchedule schedule = 1; }
 
 message UpdateScheduleRequest { optional string schedule_id = 1; google.protobuf.Timestamp starts_at = 2; google.protobuf.Timestamp ends_at = 3; optional int32 capacity = 4; Money price = 5; optional ScheduleStatus status = 6; int64 expected_version = 7; Principal actor = 8; }
 
-message AddAccommodationRequest { optional string schedule_id = 1; optional string name = 2; optional string address = 3; google.protobuf.Timestamp check_in_at = 4; google.protobuf.Timestamp check_out_at = 5; optional string room_type = 6; }
+message AddAccommodationRequest { optional string schedule_id = 1; optional string name = 2; optional string address = 3; google.protobuf.Timestamp check_in_at = 4; google.protobuf.Timestamp check_out_at = 5; optional string room_type = 6; Principal actor = 7; }
 
 message AccommodationResponse { Accommodation accommodation = 1; }
 
-message AddTransportRequest { optional string schedule_id = 1; optional TransportKind kind = 2; optional string carrier = 3; optional string route_number = 4; google.protobuf.Timestamp departure_at = 5; google.protobuf.Timestamp arrival_at = 6; }
+message AddTransportRequest { optional string schedule_id = 1; optional TransportKind kind = 2; optional string carrier = 3; optional string route_number = 4; google.protobuf.Timestamp departure_at = 5; google.protobuf.Timestamp arrival_at = 6; Principal actor = 7; }
 
 message TransportResponse { Transport transport = 1; }
 
-message UpsertDirectionRequest { optional string direction_id = 1; optional string country = 2; optional string city = 3; optional string description = 4; bool is_active = 5; }
+message UpsertDirectionRequest { optional string direction_id = 1; optional string country = 2; optional string city = 3; optional string description = 4; bool is_active = 5; Principal actor = 6; }
 
 message DirectionResponse { Direction direction = 1; }
 

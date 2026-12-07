@@ -75,8 +75,51 @@ public class BusinessConfiguration {
                     s.priceVersion(),
                     s.version(),
                     s.status().name());
+              // Services are append-only, so existing rows are left untouched.
+              for (var s : t.schedules()) {
+                for (var a : s.accommodations())
+                  j.update(
+                      "insert into accommodations"
+                          + "(id,schedule_id,name,address,check_in_at,check_out_at,room_type)"
+                          + " values (?::uuid,?::uuid,?,?,?,?,?) on conflict(id) do nothing",
+                      a.id(),
+                      s.id(),
+                      a.name(),
+                      a.address(),
+                      a.checkInAt(),
+                      a.checkOutAt(),
+                      a.roomType());
+                for (var x : s.transports())
+                  j.update(
+                      "insert into transports"
+                          + "(id,schedule_id,kind,carrier,route_number,departure_at,arrival_at)"
+                          + " values (?::uuid,?::uuid,?,?,?,?,?) on conflict(id) do nothing",
+                      x.id(),
+                      s.id(),
+                      x.kind().name(),
+                      x.carrier(),
+                      x.routeNumber(),
+                      x.departureAt(),
+                      x.arrivalAt());
+              }
             });
     return new TourBusiness(
-        store, () -> read.directions(new ListDirectionsRequest(false)), clock());
+        store,
+        () -> {
+          em.clear();
+          return read.directions(new ListDirectionsRequest(false));
+        },
+        d ->
+            j.update(
+                "insert into directions(id,country,city,description,is_active)"
+                    + " values (?::uuid,?,?,?,?) on conflict(id) do update set"
+                    + " country=excluded.country,city=excluded.city,"
+                    + "description=excluded.description,is_active=excluded.is_active",
+                d.id(),
+                d.country(),
+                d.city(),
+                d.description(),
+                d.isActive()),
+        clock());
   }
 }

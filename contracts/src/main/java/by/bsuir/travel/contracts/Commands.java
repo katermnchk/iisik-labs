@@ -66,6 +66,49 @@ public final class Commands {
     }
   }
 
+  public record AccommodationInput(
+      String scheduleId,
+      String name,
+      String address,
+      OffsetDateTime checkInAt,
+      OffsetDateTime checkOutAt,
+      String roomType) {
+    public AccommodationInput {
+      required(scheduleId, "scheduleId");
+      required(name, "name");
+      required(address, "address");
+      required(checkInAt, "checkInAt");
+      required(checkOutAt, "checkOutAt");
+      required(roomType, "roomType");
+    }
+  }
+
+  public record TransportInput(
+      String scheduleId,
+      TransportKind kind,
+      String carrier,
+      String routeNumber,
+      OffsetDateTime departureAt,
+      OffsetDateTime arrivalAt) {
+    public TransportInput {
+      required(scheduleId, "scheduleId");
+      required(kind, "kind");
+      required(carrier, "carrier");
+      required(routeNumber, "routeNumber");
+      required(departureAt, "departureAt");
+      required(arrivalAt, "arrivalAt");
+    }
+  }
+
+  public record DirectionInput(
+      String id, String country, String city, String description, boolean isActive) {
+    public DirectionInput {
+      required(country, "country");
+      required(city, "city");
+      required(description, "description");
+    }
+  }
+
   public record CreateBookingInput(
       String scheduleId, int travelerCount, long expectedPriceVersion) {
     public CreateBookingInput {
@@ -133,6 +176,12 @@ public final class Commands {
     TourSchedule createSchedule(CreateScheduleInput input, Principal actor);
 
     TourSchedule updateSchedule(UpdateScheduleInput input, Principal actor);
+
+    Accommodation addAccommodation(AccommodationInput input, Principal actor);
+
+    Transport addTransport(TransportInput input, Principal actor);
+
+    Direction upsertDirection(DirectionInput input, Principal actor);
   }
 
   public interface BookingCommands {

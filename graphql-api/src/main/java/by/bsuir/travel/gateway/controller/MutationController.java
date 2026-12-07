@@ -2,6 +2,7 @@ package by.bsuir.travel.gateway.controller;
 
 import by.bsuir.travel.contracts.Commands.*;
 import by.bsuir.travel.contracts.Model.*;
+import by.bsuir.travel.gateway.config.DirectionCache;
 import org.springframework.graphql.data.method.annotation.*;
 import org.springframework.stereotype.Controller;
 
@@ -12,7 +13,11 @@ public class MutationController {
   private final PaymentCommands payments;
   private final UserCommands users;
 
-  public MutationController(TourCommands t, BookingCommands b, PaymentCommands p, UserCommands u) {
+  private final DirectionCache cache;
+
+  public MutationController(
+      TourCommands t, BookingCommands b, PaymentCommands p, UserCommands u, DirectionCache c) {
+    cache = c;
     tours = t;
     bookings = b;
     payments = p;
@@ -39,6 +44,28 @@ public class MutationController {
   public TourSchedule updateSchedule(
       @Argument UpdateScheduleInput input, @ContextValue Principal principal) {
     return tours.updateSchedule(input, principal);
+  }
+
+  @MutationMapping
+  public Accommodation addAccommodation(
+      @Argument AccommodationInput input, @ContextValue Principal principal) {
+    return tours.addAccommodation(input, principal);
+  }
+
+  @MutationMapping
+  public Transport addTransport(@Argument TransportInput input, @ContextValue Principal principal) {
+    return tours.addTransport(input, principal);
+  }
+
+  @MutationMapping
+  public Direction upsertDirection(
+      @Argument DirectionInput input, @ContextValue Principal principal) {
+    try {
+      return tours.upsertDirection(input, principal);
+    } finally {
+      // Also after a lost response: the write may have been applied.
+      cache.evictDirections();
+    }
   }
 
   @MutationMapping

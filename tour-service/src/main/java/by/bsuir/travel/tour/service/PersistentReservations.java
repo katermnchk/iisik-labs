@@ -56,6 +56,8 @@ public class PersistentReservations implements Reservations {
         || schedule.status() != by.bsuir.travel.contracts.Model.ScheduleStatus.OPEN
         || !schedule.startsAt().isAfter(java.time.OffsetDateTime.now()))
       throw new DomainException("INVALID_STATE", "Schedule is not bookable");
+    if (!by.bsuir.travel.business.Rules.serviced(schedule))
+      throw new DomainException("INVALID_STATE", "Schedule has no accommodation or transport");
     if (schedule.priceVersion() != input.expectedPriceVersion())
       throw new DomainException("PRICE_CHANGED", "Price has changed");
     try {

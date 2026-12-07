@@ -39,7 +39,7 @@ Auth DB содержит credentials с BCrypt; User DB — профили, ро
 
 ## ЛР6 — пройти один сценарий от запроса до проекции
 
-1. EMPLOYEE создаёт тур, выезд и публикует тур. Показать запись в tour_db и чтение через GraphQL.
+1. EMPLOYEE создаёт тур и выезд, добавляет размещение и транспорт, затем публикует тур. Показать запись в tour_db и чтение через GraphQL.
 2. CLIENT создаёт бронь. Показать Booking → Tour gRPC, удержание в `rpc_reservations`, увеличение `reserved_seats` и запись в booking_db. Повтор idempotencyKey возвращает тот же bookingId.
 3. CLIENT создаёт платёж; EMPLOYEE вызывает confirmPayment. Это учебное подтверждение: банк не подключён.
 4. Payment сохраняет SUCCEEDED и outbox одной транзакцией. Relay публикует PaymentSucceeded; Booking получает событие и сохраняет CONFIRMED, Analytics — факт продажи.
