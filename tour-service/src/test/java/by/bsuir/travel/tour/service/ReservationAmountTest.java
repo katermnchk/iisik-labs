@@ -63,7 +63,7 @@ class ReservationAmountTest {
             id,
             List.of(schedule));
     Store<Tour> store = mock(Store.class);
-    when(store.all()).thenReturn(List.of(tour));
+    when(store.matching(id)).thenReturn(List.of(tour));
     var jdbc = mock(JdbcTemplate.class);
     when(jdbc.update(anyString(), any(Object[].class))).thenReturn(1);
     var reservations =

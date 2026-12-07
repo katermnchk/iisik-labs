@@ -35,16 +35,16 @@
     }
   ],
   "event": {
-    "eventId": "b4240fdc-c2db-4aa0-8470-30874c4cd3d9",
+    "eventId": "90c76b01-fc65-4516-8496-1a70604fbdb7",
     "eventType": "PaymentSucceeded",
     "schemaVersion": 1,
-    "occurredAt": "2026-12-07T12:47:29.901323+00:00",
-    "aggregateId": "9c754e8c-9656-3f06-ba20-06d0a1185636",
+    "occurredAt": "2026-12-07T14:29:52.248226+00:00",
+    "aggregateId": "40d664a8-aaed-31a7-ab83-0391be25060d",
     "aggregateVersion": 1,
-    "correlationId": "39a17d58-7da3-462b-af12-21ced9f18bb8",
+    "correlationId": "9f4d0895-c859-491d-b61f-27f1d8f4fabc",
     "payload": {
       "booking": {
-        "id": "ec31ba20-09fa-3e81-95b4-be521ec221a9",
+        "id": "a77e016e-8f85-34db-aef7-f4c3cd0d6214",
         "total": {
           "currency": "BYN",
           "amountMinor": 240000
@@ -54,33 +54,33 @@
         "clientId": "00000000-0000-0000-0000-000000000001",
         "payments": [],
         "startsAt": "2030-06-01T10:00:00Z",
-        "createdAt": "2026-12-07T12:47:28.985355Z",
-        "tourTitle": "ЛР6 восстановление 80efeb62",
+        "createdAt": "2026-12-07T14:29:51.403482Z",
+        "tourTitle": "ЛР6 восстановление 5fee13a7",
         "unitPrice": {
           "currency": "BYN",
           "amountMinor": 120000
         },
-        "scheduleId": "7b87c6b5-ffd1-4b0f-b999-7fa22567cc0f",
+        "scheduleId": "31285462-8131-43bb-94ba-d68ef06c92d7",
         "directionId": "00000000-0000-0000-0000-000000000101",
         "directionName": "Беларусь, Брест",
-        "holdExpiresAt": "2026-12-07T13:02:28.985355Z",
+        "holdExpiresAt": "2026-12-07T14:44:51.403482Z",
         "travelerCount": 2
       },
       "payment": {
-        "id": "9c754e8c-9656-3f06-ba20-06d0a1185636",
+        "id": "40d664a8-aaed-31a7-ab83-0391be25060d",
         "amount": {
           "currency": "BYN",
           "amountMinor": 240000
         },
         "status": "SUCCEEDED",
-        "bookingId": "ec31ba20-09fa-3e81-95b4-be521ec221a9",
-        "createdAt": "2026-12-07T12:47:29.015648Z",
-        "paymentUrl": "https://payments.example.invalid/demo/9c754e8c-9656-3f06-ba20-06d0a1185636"
+        "bookingId": "a77e016e-8f85-34db-aef7-f4c3cd0d6214",
+        "createdAt": "2026-12-07T14:29:51.431839Z",
+        "paymentUrl": "https://payments.example.invalid/demo/40d664a8-aaed-31a7-ab83-0391be25060d"
       }
     }
   },
-  "bookingId": "ec31ba20-09fa-3e81-95b4-be521ec221a9",
-  "tourId": "14a59c33-0a8e-4141-bc55-687233d2eb24",
-  "scheduleId": "7b87c6b5-ffd1-4b0f-b999-7fa22567cc0f",
+  "bookingId": "a77e016e-8f85-34db-aef7-f4c3cd0d6214",
+  "tourId": "666d8c0b-54e0-46ea-90c4-416d236e975b",
+  "scheduleId": "31285462-8131-43bb-94ba-d68ef06c92d7",
   "observedBeforeFix": false
 }

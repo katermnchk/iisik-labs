@@ -63,7 +63,7 @@ public class PaymentSettlement implements Settlement {
                 .queryForList("select booking_id from payments where id=?::uuid", String.class, id)
                 .stream()
                 .findFirst()));
-    var p = ReadSupport.found(read.all().stream().filter(x -> x.id().equals(id)).findFirst());
+    var p = ReadSupport.found(read.matching(id).stream().filter(x -> x.id().equals(id)).findFirst());
     if (p.status() == PaymentStatus.SUCCEEDED) return p;
     if (p.status() != PaymentStatus.PENDING)
       throw new DomainException("INVALID_STATE", "Payment is not pending");
@@ -90,7 +90,7 @@ public class PaymentSettlement implements Settlement {
   public Boolean expirePayment(String bookingId) {
     ReadSupport.id(bookingId);
     BookingLock.acquire(j, bookingId);
-    if (read.all().stream()
+    if (read.matching(bookingId).stream()
         .anyMatch(
             p ->
                 ReadSupport.sameId(p.bookingId(), bookingId)
@@ -122,7 +122,7 @@ public class PaymentSettlement implements Settlement {
         "update payments set status='FAILED',updated_at=now()"
             + " where booking_id=?::uuid and status='PENDING'",
         bookingId);
-    for (var p : read.all()) {
+    for (var p : read.matching(bookingId)) {
       if (!ReadSupport.sameId(p.bookingId(), bookingId)) continue;
       if (p.status() == PaymentStatus.REFUNDED) return refund(p, OffsetDateTime.now());
       if (p.status() != PaymentStatus.SUCCEEDED && p.status() != PaymentStatus.REFUND_PENDING)

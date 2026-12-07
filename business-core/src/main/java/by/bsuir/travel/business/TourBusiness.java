@@ -31,13 +31,13 @@ public final class TourBusiness implements TourCommands, SeatPort {
   public Tour get(String id) {
     String key = id(id);
     return ReadSupport.found(
-        store.all().stream().filter(t -> t.id().equalsIgnoreCase(key)).findFirst());
+        store.matching(key).stream().filter(t -> t.id().equalsIgnoreCase(key)).findFirst());
   }
 
   public TourSchedule schedule(String id) {
     String key = id(id);
     return ReadSupport.found(
-        store.all().stream()
+        store.matching(key).stream()
             .flatMap(t -> t.schedules().stream())
             .filter(s -> s.id().equalsIgnoreCase(key))
             .findFirst());
@@ -310,7 +310,7 @@ public final class TourBusiness implements TourCommands, SeatPort {
                   did, i.country().trim(), i.city().trim(), i.description().trim(), i.isActive());
           saveDirection.accept(result);
           // Republish affected tours so that read models learn about the new direction state.
-          for (var t : store.all())
+          for (var t : store.matching(did))
             if (t.direction().id().equalsIgnoreCase(did))
               store.save(
                   new Tour(

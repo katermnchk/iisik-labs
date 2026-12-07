@@ -66,6 +66,10 @@ public class BusinessConfiguration {
                         + " update set phone=excluded.phone",
                     u.id(),
                     u.clientProfile().phone());
+            }).lookup(
+            id -> {
+              em.clear();
+              return read.matching(id);
             }));
   }
 }

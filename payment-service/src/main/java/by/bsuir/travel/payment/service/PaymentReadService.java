@@ -20,17 +20,26 @@ public class PaymentReadService implements PaymentClient {
   }
 
   public List<Payment> all() {
-    return payments.findAll().stream()
-        .map(
-            p ->
-                new Payment(
-                    p.getId().toString(),
-                    p.getBookingId().toString(),
-                    new Money(p.getAmountMinor(), p.getCurrency()),
-                    PaymentStatus.valueOf(p.getStatus()),
-                    p.getPaymentUrl(),
-                    p.getCreatedAt()))
-        .toList();
+    return payments.findAll().stream().map(this::map).toList();
+  }
+
+  public List<Payment> matching(String id) {
+    UUID key = UUID.fromString(id);
+    return payments.findByIdOrBookingId(key, key).stream().map(this::map).toList();
+  }
+
+  public List<Payment> pending() {
+    return payments.findByStatus(PaymentStatus.PENDING.name()).stream().map(this::map).toList();
+  }
+
+  private Payment map(PaymentsEntity p) {
+    return new Payment(
+        p.getId().toString(),
+        p.getBookingId().toString(),
+        new Money(p.getAmountMinor(), p.getCurrency()),
+        PaymentStatus.valueOf(p.getStatus()),
+        p.getPaymentUrl(),
+        p.getCreatedAt());
   }
 
   public List<Payment> payments(ListPaymentsRequest r) {
@@ -38,15 +47,7 @@ public class PaymentReadService implements PaymentClient {
     return payments
         .findByBookingIdIn(r.bookingIds().stream().map(UUID::fromString).toList())
         .stream()
-        .map(
-            p ->
-                new Payment(
-                    p.getId().toString(),
-                    p.getBookingId().toString(),
-                    new Money(p.getAmountMinor(), p.getCurrency()),
-                    PaymentStatus.valueOf(p.getStatus()),
-                    p.getPaymentUrl(),
-                    p.getCreatedAt()))
+        .map(this::map)
         .sorted(Comparator.comparing(Payment::createdAt).thenComparing(Payment::id))
         .toList();
   }

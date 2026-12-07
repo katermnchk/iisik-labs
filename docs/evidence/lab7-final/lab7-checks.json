@@ -128,22 +128,22 @@
   {
     "check": "registration trace: gateway to Auth",
     "ok": true,
-    "correlationId": "6a714436-2511-41f4-a7e9-f423ef9d7ec1"
+    "correlationId": "ec11e9be-3fda-4d52-8973-d35d7c7ce7a8"
   },
   {
     "check": "registration trace: Auth operation",
     "ok": true,
-    "correlationId": "6a714436-2511-41f4-a7e9-f423ef9d7ec1"
+    "correlationId": "ec11e9be-3fda-4d52-8973-d35d7c7ce7a8"
   },
   {
     "check": "registration trace: User gRPC",
     "ok": true,
-    "correlationId": "6a714436-2511-41f4-a7e9-f423ef9d7ec1"
+    "correlationId": "ec11e9be-3fda-4d52-8973-d35d7c7ce7a8"
   },
   {
     "check": "registration trace: UserRegistered consumed",
     "ok": true,
-    "correlationId": "6a714436-2511-41f4-a7e9-f423ef9d7ec1"
+    "correlationId": "ec11e9be-3fda-4d52-8973-d35d7c7ce7a8"
   },
   {
     "check": "booking for notification",
@@ -168,7 +168,7 @@
   {
     "check": "payment event is still retried on the fifth delivery",
     "ok": true,
-    "eventId": "c59ec0ad-0606-4cb3-a1ba-ef5e64b6470f"
+    "eventId": "789018a6-9aaa-47bc-87a2-f2738e18d85e"
   },
   {
     "check": "booking confirmed after the database returned",
@@ -304,7 +304,7 @@
   {
     "check": "departure cancellation is traced in Booking",
     "ok": true,
-    "correlationId": "ab6970cc-0fe8-4fb6-8f7c-c7d2c45c348a"
+    "correlationId": "953e6a76-475c-449d-9ac3-bf118641d216"
   },
   {
     "check": "departure for lock check",
@@ -329,7 +329,7 @@
   {
     "check": "it did not wait for the stuck request",
     "ok": true,
-    "seconds": 0.09
+    "seconds": 0.05
   },
   {
     "check": "tours sorted by popularity without Analytics",

@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface BookingsEntityRepository extends JpaRepository<BookingsEntity, UUID> {
   List<BookingsEntity> findByClientId(UUID id);
+
+  List<BookingsEntity> findByIdOrClientId(UUID id, UUID clientId);
 }

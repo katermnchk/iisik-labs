@@ -102,6 +102,10 @@ public class BusinessConfiguration {
                     change == null ? "Business operation" : change.reason(),
                     change == null ? null : change.actorId(),
                     OffsetDateTime.now(clock()));
+            }).lookup(
+            id -> {
+              em.clear();
+              return read.matching(id);
             });
     return new BookingBusiness(
         store,

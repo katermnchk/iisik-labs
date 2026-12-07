@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-07",
+  "dataset": {
+    "tours": 83,
+    "schedules": 107,
+    "found": 56
+  },
+  "method": "SQL selects counted from the PostgreSQL log for one GraphQL call; median of 30 calls after warm-up",
+  "tourSearch": {
+    "before": {
+      "sqlSelects": 311,
+      "medianMs": 38.9
+    },
+    "after": {
+      "sqlSelects": 5,
+      "medianMs": 17.1,
+      "medianMsBothRuns": [
+        19.5,
+        17.1
+      ]
+    }
+  },
+  "singleTour": {
+    "before": {
+      "sqlSelects": 7,
+      "medianMs": 12.8
+    },
+    "after": {
+      "sqlSelects": 5,
+      "medianMs": 14.0
+    }
+  },
+  "searchResultsIdentical": "9 filter and sort variants compared before and after"
+}

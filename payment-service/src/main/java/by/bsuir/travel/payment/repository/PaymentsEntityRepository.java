@@ -9,4 +9,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PaymentsEntityRepository extends JpaRepository<PaymentsEntity, UUID> {
   List<PaymentsEntity> findByBookingIdIn(Collection<UUID> ids);
+
+  List<PaymentsEntity> findByIdOrBookingId(UUID id, UUID bookingId);
+
+  List<PaymentsEntity> findByStatus(String status);
 }

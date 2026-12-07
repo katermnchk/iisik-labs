@@ -38,6 +38,10 @@ public class UserReadService implements UserClient {
     return users.findAll().stream().map(this::map).sorted(Comparator.comparing(User::id)).toList();
   }
 
+  public List<User> matching(String id) {
+    return users.findById(UUID.fromString(id)).stream().map(this::map).toList();
+  }
+
   private User map(UsersEntity x) {
     var role = roles.findById(x.getRoleId()).orElseThrow();
     return new User(

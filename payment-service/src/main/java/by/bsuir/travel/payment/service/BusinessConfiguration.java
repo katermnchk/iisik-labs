@@ -76,6 +76,10 @@ public class BusinessConfiguration {
                   p.id(),
                   p.createdAt(),
                   p.createdAt());
+            }).lookup(
+            id -> {
+              em.clear();
+              return read.matching(id);
             });
     var admission =
         rpc.proxy(

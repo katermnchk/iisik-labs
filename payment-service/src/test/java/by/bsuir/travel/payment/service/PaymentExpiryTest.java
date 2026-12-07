@@ -24,7 +24,7 @@ class PaymentExpiryTest {
 
   @Test
   void settledPaymentPreventsExpiryEvenBeforeBookingConsumerCatchesUp() {
-    when(read.all())
+    when(read.matching(bid))
         .thenReturn(
             List.of(
                 new Payment(
@@ -40,14 +40,14 @@ class PaymentExpiryTest {
 
   @Test
   void absentPaymentStillExpiresBookingThroughItsAuthority() {
-    when(read.all()).thenReturn(List.of());
+    when(read.matching(bid)).thenReturn(List.of());
     when(admission.expireBooking(bid)).thenReturn(true);
     assertTrue(service().expirePayment(bid));
   }
 
   @Test
   void unexpiredBookingRemainsPayable() {
-    when(read.all()).thenReturn(List.of());
+    when(read.matching(bid)).thenReturn(List.of());
     when(admission.expireBooking(bid)).thenReturn(false);
     assertFalse(service().expirePayment(bid));
     verify(j, never()).update(anyString(), any(Object[].class));

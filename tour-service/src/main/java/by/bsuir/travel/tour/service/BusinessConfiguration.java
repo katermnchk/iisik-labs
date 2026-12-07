@@ -102,6 +102,10 @@ public class BusinessConfiguration {
                       x.departureAt(),
                       x.arrivalAt());
               }
+            }).lookup(
+            id -> {
+              em.clear();
+              return read.matching(id);
             });
     return new TourBusiness(
         store,

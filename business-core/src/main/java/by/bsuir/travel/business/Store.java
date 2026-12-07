@@ -6,6 +6,14 @@ import java.util.function.Supplier;
 public interface Store<T> {
   List<T> all();
 
+  /**
+   * Records that carry the identifier as their own, a parent's or a child's, so callers do not load
+   * the whole table. The result may be wider than needed: callers still check the exact field.
+   */
+  default List<T> matching(String id) {
+    return all();
+  }
+
   void save(T value);
 
   record Change(String reason, String actorId) {}

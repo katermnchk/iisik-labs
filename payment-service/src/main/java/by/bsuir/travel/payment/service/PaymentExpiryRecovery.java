@@ -1,6 +1,5 @@
 package by.bsuir.travel.payment.service;
 
-import by.bsuir.travel.contracts.Model.PaymentStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -20,8 +19,7 @@ public class PaymentExpiryRecovery {
 
   @Scheduled(fixedDelay = 10000)
   public void recover() {
-    for (var p : read.all()) {
-      if (p.status() != PaymentStatus.PENDING) continue;
+    for (var p : read.pending()) {
       try {
         settlement.expirePayment(p.bookingId());
       } catch (Exception e) {

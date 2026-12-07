@@ -2,7 +2,7 @@
   {
     "check": "new empty schedule is included in occupancy denominator",
     "ok": true,
-    "scheduleId": "8ddb1dbb-dc75-4141-bd71-db0f9cec8263",
+    "scheduleId": "24a4a585-60c6-467e-96aa-6377d83f553f",
     "capacity": 10,
     "confirmedSeats": 0
   },
@@ -18,8 +18,8 @@
     "fixture": "controlled outbox occurred_at before UTC midnight",
     "eventOccurredAt": "2026-12-06T23:59:59.876544+00:00",
     "saleDate": "2026-12-06",
-    "projectionAsOf": "2026-12-07T12:46:25.814Z",
-    "paymentId": "5c54855d-6c4d-3079-8692-d6a41cfd76a7"
+    "projectionAsOf": "2026-12-07T14:28:48.787Z",
+    "paymentId": "5373f8c0-f5f5-364d-90f6-6776a13a8d96"
   },
   {
     "check": "cache miss-hit-expiry-refresh avoids redundant Tour RPC",

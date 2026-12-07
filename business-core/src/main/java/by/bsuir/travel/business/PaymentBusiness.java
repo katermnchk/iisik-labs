@@ -43,7 +43,7 @@ public final class PaymentBusiness implements PaymentCommands {
           String old = store.receipt(k, f);
           if (old != null)
             return ReadSupport.found(
-                store.all().stream().filter(x -> x.id().equals(old)).findFirst());
+                store.matching(old).stream().filter(x -> x.id().equals(old)).findFirst());
           require(
               b.status() == BookingStatus.PENDING_PAYMENT
                   && b.holdExpiresAt() != null
@@ -51,7 +51,7 @@ public final class PaymentBusiness implements PaymentCommands {
               "INVALID_STATE",
               "Booking is not payable or hold expired");
           require(
-              store.all().stream()
+              store.matching(b.id()).stream()
                   .noneMatch(
                       x ->
                           ReadSupport.sameId(x.bookingId(), b.id())

@@ -20,7 +20,7 @@ public final class UserBusiness implements UserCommands {
           String uid = id(i.userId());
           var u =
               ReadSupport.found(
-                  store.all().stream().filter(x -> x.id().equalsIgnoreCase(uid)).findFirst());
+                  store.matching(uid).stream().filter(x -> x.id().equalsIgnoreCase(uid)).findFirst());
           if (i.firstName() != null) text(i.firstName(), 80);
           if (i.lastName() != null) text(i.lastName(), 80);
           if (i.position() != null) text(i.position(), 120);

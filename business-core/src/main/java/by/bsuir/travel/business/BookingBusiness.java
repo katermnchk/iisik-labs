@@ -38,7 +38,7 @@ public final class BookingBusiness
   public Booking get(String id) {
     String key = id(id);
     return ReadSupport.found(
-        store.all().stream().filter(b -> b.id().equalsIgnoreCase(key)).findFirst());
+        store.matching(key).stream().filter(b -> b.id().equalsIgnoreCase(key)).findFirst());
   }
 
   public Booking createBooking(CreateBookingInput i, String key, Principal p) {
@@ -244,7 +244,7 @@ public final class BookingBusiness
     if (filter != null && filter.from() != null && filter.to() != null)
       require(!filter.from().isAfter(filter.to()), "BAD_REQUEST", "Expected from <= to");
     var list =
-        store.all().stream()
+        store.matching(p.clientId()).stream()
             .filter(b -> ReadSupport.sameId(b.clientId(), p.clientId()))
             .filter(
                 b ->

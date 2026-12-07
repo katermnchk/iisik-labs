@@ -1,8 +1,8 @@
 {
   "check": "settled payment fences hold expiry while Kafka is down",
   "ok": true,
-  "bookingId": "630b8461-c147-343c-aacb-b77c627ff400",
-  "paymentId": "e3e0a445-f620-3cf3-8f97-e2aebc61fc72",
+  "bookingId": "f780ec54-5f94-392a-9234-15fbb9f97d4d",
+  "paymentId": "df6c7ef7-da5b-381e-91b3-6326b0f3e0e3",
   "observedStateDuringOutage": "PENDING_PAYMENT + SUCCEEDED + HELD",
   "finalBookingState": "CONFIRMED",
   "cancellationHistoryRows": 0,

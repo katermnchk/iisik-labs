@@ -13,6 +13,19 @@ public final class JdbcStore<T> implements Store<T> {
   private final Supplier<List<T>> read;
   private final BiConsumer<T, Change> write;
 
+  private Function<String, List<T>> lookup;
+
+  /** Reads by identifier through indexed queries instead of the whole table. */
+  public JdbcStore<T> lookup(Function<String, List<T>> lookup) {
+    this.lookup = lookup;
+    return this;
+  }
+
+  @Override
+  public List<T> matching(String id) {
+    return lookup == null ? read.get() : lookup.apply(id);
+  }
+
   public JdbcStore(
       JdbcTemplate jdbc, TransactionTemplate tx, Supplier<List<T>> read, Consumer<T> write) {
     this(jdbc, tx, read, (value, change) -> write.accept(value));

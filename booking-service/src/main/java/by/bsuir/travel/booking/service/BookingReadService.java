@@ -23,6 +23,11 @@ public class BookingReadService implements BookingClient {
     return bookings.findAll().stream().map(this::map).toList();
   }
 
+  public List<Booking> matching(String id) {
+    UUID key = UUID.fromString(id);
+    return bookings.findByIdOrClientId(key, key).stream().map(this::map).toList();
+  }
+
   private Booking map(BookingsEntity b) {
     return new Booking(
         b.getId().toString(),

@@ -40,6 +40,9 @@
             "id": "a79d329e-f758-41b5-b107-21b380524fb3"
           },
           {
+            "id": "b12ac53b-55b2-4419-b40d-49fb0eea6214"
+          },
+          {
             "id": "ed16c5c7-4819-4f10-9709-c7147fea03a0"
           },
           {
@@ -58,7 +61,7 @@
     "response": {
       "data": {
         "createTour": {
-          "id": "265a1961-0e1d-4f76-9caa-04e601d18ecb",
+          "id": "3a011211-9a46-49de-ba0a-28d02755a9a3",
           "version": "1"
         }
       }
@@ -70,7 +73,7 @@
     "response": {
       "data": {
         "createSchedule": {
-          "id": "574a9c92-2b05-43fc-8743-999f708eb7d7",
+          "id": "cab75e6d-ca16-4493-8f9e-7fde231857d4",
           "priceVersion": "1"
         }
       }
@@ -82,7 +85,7 @@
     "response": {
       "data": {
         "addAccommodation": {
-          "id": "b2e13bb5-6bce-4eb4-88f9-da3203d0d064",
+          "id": "e6f1d81f-a143-4520-97d5-215d9b5ecaae",
           "name": "Учебный отель"
         }
       }
@@ -94,7 +97,7 @@
     "response": {
       "data": {
         "addTransport": {
-          "id": "c65aa38c-64a2-441b-acbe-252a0edd9236",
+          "id": "83eb2eb0-f7c9-48a8-adab-10e4790966b4",
           "kind": "BUS"
         }
       }
@@ -117,7 +120,7 @@
     "response": {
       "data": {
         "updateTour": {
-          "id": "265a1961-0e1d-4f76-9caa-04e601d18ecb",
+          "id": "3a011211-9a46-49de-ba0a-28d02755a9a3",
           "status": "PUBLISHED"
         }
       }
@@ -134,7 +137,7 @@
     "response": {
       "data": {
         "createBooking": {
-          "id": "7a37e59a-67d5-3b16-83d0-0ff645580aca",
+          "id": "6314077a-09f1-30ae-833d-b91a1f3687d3",
           "status": "PENDING_PAYMENT",
           "total": {
             "amountMinor": "120000"
@@ -150,7 +153,7 @@
     "response": {
       "data": {
         "createBooking": {
-          "id": "7a37e59a-67d5-3b16-83d0-0ff645580aca",
+          "id": "6314077a-09f1-30ae-833d-b91a1f3687d3",
           "status": "PENDING_PAYMENT",
           "total": {
             "amountMinor": "120000"
@@ -176,7 +179,7 @@
     "response": {
       "data": {
         "cancelBooking": {
-          "id": "7a37e59a-67d5-3b16-83d0-0ff645580aca",
+          "id": "6314077a-09f1-30ae-833d-b91a1f3687d3",
           "status": "CANCELLED"
         }
       }
@@ -188,7 +191,7 @@
     "response": {
       "data": {
         "createBooking": {
-          "id": "4c50490e-ed42-3f84-bd7c-6102b2edd602",
+          "id": "da655e8e-d77e-3b7d-8dd4-406b610b5e93",
           "status": "PENDING_PAYMENT",
           "total": {
             "amountMinor": "120000"
@@ -204,7 +207,7 @@
     "response": {
       "data": {
         "createPayment": {
-          "id": "bcd2afdc-660a-3da4-b4db-d26854649e1e",
+          "id": "a36d3167-f28f-337f-9736-3a537f6baad3",
           "status": "PENDING"
         }
       }
@@ -226,7 +229,7 @@
     "response": {
       "data": {
         "confirmPayment": {
-          "id": "bcd2afdc-660a-3da4-b4db-d26854649e1e",
+          "id": "a36d3167-f28f-337f-9736-3a537f6baad3",
           "status": "SUCCEEDED"
         }
       }
@@ -238,11 +241,11 @@
     "response": {
       "data": {
         "booking": {
-          "id": "4c50490e-ed42-3f84-bd7c-6102b2edd602",
+          "id": "da655e8e-d77e-3b7d-8dd4-406b610b5e93",
           "status": "CONFIRMED",
           "payments": [
             {
-              "id": "bcd2afdc-660a-3da4-b4db-d26854649e1e",
+              "id": "a36d3167-f28f-337f-9736-3a537f6baad3",
               "status": "SUCCEEDED"
             }
           ]
@@ -256,507 +259,507 @@
     "response": {
       "data": {
         "notifications": {
-          "totalCount": 749,
+          "totalCount": 881,
           "items": [
             {
-              "id": "036f43c5-cd04-46b4-b1b5-32daf80e2945",
+              "id": "3ae72418-7d04-4754-bc0f-3c8376e117dd",
               "title": "Бронирование CONFIRMED",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "da0ad895-a0df-47c5-aa28-0e03bb139dc0",
+              "id": "5823e4de-126d-4408-9089-82b6e7704770",
               "title": "Платёж SUCCEEDED",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "ce575c4c-91c2-46cd-933a-f2082d35641d",
+              "id": "e0d5c6c6-1fc9-4407-8a3e-a519241af8f9",
               "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "d162fb7f-19fd-4248-8097-c843fecdfe84",
+              "id": "054238c4-be47-4559-90b3-fa723febd8b9",
               "title": "Бронирование CANCELLED",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "0c4e4d00-e911-4818-adc2-e4f18946b2af",
+              "id": "27eb12e9-770b-4e5e-aee5-8ac774bb6eb4",
               "title": "Бронирование CANCELLING",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "6910b0fe-9229-47b4-be4e-d381e8363d03",
+              "id": "dc2cd617-a5ad-407a-bfc8-7b2eefd676de",
               "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "d2d54c16-a8b5-3a0b-8214-71de6cd5d410",
+              "id": "5f7e7054-bc22-3f8f-8cac-a13d22bb5b3f",
               "title": "Изменение тура",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "2d669a2a-f1bd-38af-aea5-545533bb3a52",
+              "id": "89d44b45-aa7a-38f9-9865-185b6b58c888",
               "title": "Изменение тура",
-              "body": "ЛР567 05b87222"
+              "body": "ЛР567 ca64fae0"
             },
             {
-              "id": "0c5d44dc-cd81-4274-9214-5fd2f9a5bc20",
+              "id": "5c8d2203-6a87-4531-9b69-12365e35c943",
               "title": "Бронирование CANCELLED",
-              "body": "Защита c50b039f-2c0b-4475-9c84-3ac5b7e0f12e"
+              "body": "Переименованный тур ec1df4d1"
             },
             {
-              "id": "587d6228-86c2-4793-ab9d-e4551f63b31c",
+              "id": "82997563-bf96-47d6-8b99-5ed415690684",
+              "title": "Бронирование CANCELLING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "f23c7284-d70c-457e-960d-324e2a8c9d59",
+              "title": "Бронирование CANCELLED",
+              "body": "Переименованный тур 7718f7e2"
+            },
+            {
+              "id": "dbbdb1e0-b1ab-41ca-a9a8-5ff6c801b8bd",
+              "title": "Бронирование CANCELLING",
+              "body": "Переименованный тур 7718f7e2"
+            },
+            {
+              "id": "7094309b-d05e-4607-bf27-8841f7d7834f",
+              "title": "Бронирование CANCELLED",
+              "body": "История Бреста"
+            },
+            {
+              "id": "bf112116-aeae-4aa5-b835-dabf95f79e5f",
               "title": "Возврат выполнен",
-              "body": "Защита c50b039f-2c0b-4475-9c84-3ac5b7e0f12e"
+              "body": "История Бреста"
             },
             {
-              "id": "947c779b-1cff-4243-ab42-012a44972523",
+              "id": "ce8ee5f3-8714-4481-b528-0b85f80d30d1",
               "title": "Бронирование REFUND_PENDING",
-              "body": "Защита c50b039f-2c0b-4475-9c84-3ac5b7e0f12e"
+              "body": "История Бреста"
             },
             {
-              "id": "04df7b5a-467c-4bb4-b849-b110647df06f",
+              "id": "23fc38bc-a505-4df8-848a-e8f8bf581393",
               "title": "Бронирование CANCELLING",
-              "body": "Защита c50b039f-2c0b-4475-9c84-3ac5b7e0f12e"
+              "body": "История Бреста"
             },
             {
-              "id": "d63d9b85-6d7d-4e0b-85d8-843c93dfb338",
+              "id": "cc399a9b-bfd0-4a6b-a40e-1ec88bb678e9",
               "title": "Бронирование CONFIRMED",
-              "body": "Защита c50b039f-2c0b-4475-9c84-3ac5b7e0f12e"
+              "body": "История Бреста"
             },
             {
-              "id": "bf361a4d-5eaa-4a42-9fa8-5640c50a0cab",
+              "id": "bdecf841-a565-4522-8500-664473798209",
               "title": "Платёж SUCCEEDED",
-              "body": "Защита c50b039f-2c0b-4475-9c84-3ac5b7e0f12e"
+              "body": "История Бреста"
             },
             {
-              "id": "a2205a19-a48c-44fe-ac5c-1c49fa6b8b63",
+              "id": "72ec8870-8cc5-4b2e-9a00-28457b4608c2",
               "title": "Бронирование PENDING_PAYMENT",
-              "body": "Защита c50b039f-2c0b-4475-9c84-3ac5b7e0f12e"
+              "body": "История Бреста"
             },
             {
-              "id": "0511f684-f892-4768-b125-09a026467ef4",
-              "title": "Бронирование CONFIRMED",
-              "body": "Защита b4f25c3f-2f05-47ac-9548-a70a5e51dff0"
-            },
-            {
-              "id": "f1c8d71e-8ca1-4244-ba66-a4a467b9034e",
-              "title": "Платёж SUCCEEDED",
-              "body": "Защита b4f25c3f-2f05-47ac-9548-a70a5e51dff0"
-            },
-            {
-              "id": "ae316520-790a-4fa3-aa61-78f6ae131726",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Защита b4f25c3f-2f05-47ac-9548-a70a5e51dff0"
-            },
-            {
-              "id": "08e42203-83dd-4974-a7e0-ed12abce7244",
+              "id": "e07f1e11-85fc-4812-a7b2-b507ede2be8c",
               "title": "Бронирование CANCELLED",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "История Бреста"
             },
             {
-              "id": "5223b75e-2bcc-45b1-8024-0c5df96ae6f8",
-              "title": "Бронирование CANCELLING",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "aa5685ad-2986-456d-a408-4082b93b3f8f",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "e79c466a-7ca4-4fd1-a532-9a9211c66767",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "8a6f6a3b-11a5-37bc-a61f-c1ac96c95dc0",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "0e2dff84-d316-31f8-a17a-6db10c5e782a",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "685a0136-2611-4614-b682-93e375b77856",
-              "title": "Бронирование CANCELLED",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "ecb0a85d-3d28-4b7a-a333-335d9f7b10ef",
-              "title": "Бронирование CANCELLED",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "65a77b76-9ec6-4e27-8086-a95d1f67172c",
-              "title": "Бронирование CANCELLED",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "f3b347b0-c523-49c1-a026-a394b9a82fcd",
+              "id": "f99b5197-f05d-46c5-b6b4-46227bb1e893",
               "title": "Возврат выполнен",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "История Бреста"
             },
             {
-              "id": "76718c2c-ffbf-4ae7-b041-653517d0af0e",
+              "id": "070a26c3-3e18-43aa-947c-6389f74fe150",
               "title": "Бронирование REFUND_PENDING",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "История Бреста"
             },
             {
-              "id": "269ca5ca-564b-47dd-a26f-a15c28fdde8d",
+              "id": "d4528f88-b513-4c9a-86d5-a761b88c6772",
+              "title": "Бронирование CANCELLING",
+              "body": "История Бреста"
+            },
+            {
+              "id": "1886aa17-dede-4f10-a454-b938e705e46d",
+              "title": "Бронирование CONFIRMED",
+              "body": "История Бреста"
+            },
+            {
+              "id": "50663856-b0d0-4691-a5b1-9563d5366641",
+              "title": "Платёж SUCCEEDED",
+              "body": "История Бреста"
+            },
+            {
+              "id": "e6d65ff5-be3e-49e0-bc67-fbc8f7487fc5",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "История Бреста"
+            },
+            {
+              "id": "6291e820-b5f6-44ff-880b-a71edcfcb16d",
               "title": "Бронирование CANCELLED",
-              "body": "ЛР7 e14d032d"
+              "body": "История Бреста"
             },
             {
-              "id": "362e97e7-d963-4d08-8a5e-edf2d6b622bc",
+              "id": "7c3f34fc-f9b1-4395-9e3a-768ab0276aae",
               "title": "Возврат выполнен",
-              "body": "ЛР7 e14d032d"
+              "body": "История Бреста"
             },
             {
-              "id": "bb15aa90-47ef-4e31-bf13-c3937aab4c90",
+              "id": "139436ac-d294-4858-81d8-533d4646784b",
               "title": "Бронирование REFUND_PENDING",
-              "body": "ЛР7 e14d032d"
+              "body": "История Бреста"
             },
             {
-              "id": "09283ae9-6df2-40b9-af62-5185abc1c112",
-              "title": "Бронирование CANCELLED",
-              "body": "ЛР7 e14d032d"
-            },
-            {
-              "id": "094a6920-b80c-4d2e-bceb-019446088355",
+              "id": "86f453ba-c883-4e95-8d66-1cc3730d608b",
               "title": "Бронирование CANCELLING",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "История Бреста"
             },
             {
-              "id": "1b3ee92e-37ac-4e84-b4ac-97ec0a63a8fd",
-              "title": "Бронирование CANCELLING",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "1e41654d-ae27-4910-98d2-6dac7b6a347a",
-              "title": "Бронирование CANCELLING",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "890c5e17-5d58-4b15-a176-113838abea01",
-              "title": "Бронирование CANCELLING",
-              "body": "ЛР7 e14d032d"
-            },
-            {
-              "id": "728b28c7-9da3-40e0-af79-f15f9e296cb4",
-              "title": "Бронирование CANCELLING",
-              "body": "ЛР7 e14d032d"
-            },
-            {
-              "id": "25c1b6f5-ac58-3d7c-af96-ffad42e53dbc",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "83cfa2ac-3042-3658-add0-1d8e8d286a14",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "9707a1c7-7438-35ba-8f2e-a33e3db19ee7",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "c1d728cc-392c-349e-a45d-030570546066",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "fea97458-d0e5-3b05-8524-9c895d1fcd30",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "912ddc90-beee-4d89-b2d1-a4d05cb605f8",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "0e11f8e2-4954-4a8e-894c-a3373839ea86",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "45ac51cf-b628-4449-b408-d295adb0c8df",
+              "id": "4e6831cd-dab6-489b-baa1-62d57050e059",
               "title": "Бронирование CONFIRMED",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "История Бреста"
             },
             {
-              "id": "45ab4dcc-d7ce-43ff-94fe-77bc0a0d8899",
+              "id": "8539d3c9-4e2e-42a8-ab98-0ac8938da6d1",
               "title": "Платёж SUCCEEDED",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "История Бреста"
             },
             {
-              "id": "62dc44aa-cd20-40de-a3fd-6bd7a855b2be",
+              "id": "f1058fa3-54b8-4c27-8cc5-e3755ca9edda",
               "title": "Бронирование PENDING_PAYMENT",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "История Бреста"
             },
             {
-              "id": "21445451-f9b6-45cf-be3d-e7123f489c1c",
+              "id": "b0e2f4ac-1a6c-4181-a1e1-519056b8ab9d",
               "title": "Бронирование CANCELLED",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Защита a495a1ad-dcfc-4678-b039-f4dcb87256b9"
             },
             {
-              "id": "f75ca4bb-40c9-4200-8182-f0cc5b583278",
+              "id": "ababd4fb-6cb5-463d-9be1-1d13d3651cb9",
               "title": "Возврат выполнен",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Защита a495a1ad-dcfc-4678-b039-f4dcb87256b9"
             },
             {
-              "id": "90ffbdf4-86dd-43de-bc7d-74abd6facb65",
+              "id": "bc121520-60d4-433d-93b8-fbef1bd09d89",
               "title": "Бронирование REFUND_PENDING",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Защита a495a1ad-dcfc-4678-b039-f4dcb87256b9"
             },
             {
-              "id": "7e386e2c-7a14-4774-9234-62054108396c",
+              "id": "f57ec52b-5797-4d23-aba3-3513c903e8a1",
               "title": "Бронирование CANCELLING",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Защита a495a1ad-dcfc-4678-b039-f4dcb87256b9"
             },
             {
-              "id": "eb8a823d-3af1-4c96-91a1-3c0330a2ee9b",
+              "id": "37cc7437-0d80-4930-bc46-8b0126e0aac7",
               "title": "Бронирование CONFIRMED",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Защита a495a1ad-dcfc-4678-b039-f4dcb87256b9"
             },
             {
-              "id": "1a0025c9-a34d-4736-8801-ae7a3bf80b3c",
+              "id": "632a6be1-2d74-4af8-b6d1-a63a34e863d3",
               "title": "Платёж SUCCEEDED",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Защита a495a1ad-dcfc-4678-b039-f4dcb87256b9"
             },
             {
-              "id": "5038d738-183d-400a-9f7a-93d112002c27",
+              "id": "52aeecb6-ffdf-4b7a-929c-b8b0322dfc54",
               "title": "Бронирование PENDING_PAYMENT",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Защита a495a1ad-dcfc-4678-b039-f4dcb87256b9"
             },
             {
-              "id": "b7ef6f40-6b92-473b-884e-d51f5e8f33c5",
+              "id": "9a8063dd-13d5-4f5e-a0c0-39fe6a0261f4",
+              "title": "Бронирование CONFIRMED",
+              "body": "Защита 09f8ad2b-a1cd-4a22-9361-b2e9af9902d3"
+            },
+            {
+              "id": "ffc20d68-0cbe-47b5-bd71-ceb0c30ca903",
+              "title": "Платёж SUCCEEDED",
+              "body": "Защита 09f8ad2b-a1cd-4a22-9361-b2e9af9902d3"
+            },
+            {
+              "id": "4f60c0cc-64c6-4138-93b4-58bfa4cbc937",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "Защита 09f8ad2b-a1cd-4a22-9361-b2e9af9902d3"
+            },
+            {
+              "id": "3113bd0c-74c9-3a50-b06d-02810d7cf108",
+              "title": "Изменение тура",
+              "body": "Защита 09f8ad2b-a1cd-4a22-9361-b2e9af9902d3"
+            },
+            {
+              "id": "719bde3f-5b4b-3528-97e2-4d3afc639891",
+              "title": "Изменение тура",
+              "body": "Защита 09f8ad2b-a1cd-4a22-9361-b2e9af9902d3"
+            },
+            {
+              "id": "ded5a11e-23e0-499d-bd05-0641c05f42f4",
               "title": "Бронирование CANCELLED",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "Переименованный тур ec1df4d1"
             },
             {
-              "id": "1a76097c-15f8-4251-a13f-a2a3038d0c81",
+              "id": "0e8ea99d-908d-4cb0-9854-7c418a8bb292",
+              "title": "Бронирование CANCELLING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "04cc002b-3206-4b9e-9419-5aabf3d8f63c",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "4eeecc28-48bb-4f65-8963-d2ca7ed47a17",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "a256bd15-3d6b-334d-b3c0-bcde88f482d3",
+              "title": "Изменение тура",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "e916e057-68ee-3406-af40-8e5d41fa2cb5",
+              "title": "Изменение тура",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "160679c4-a66b-42a1-b3c8-a5267fc1ebcc",
+              "title": "Бронирование CANCELLED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "ebb049e7-c8e2-4fdf-aee8-693b5a4e3fef",
+              "title": "Бронирование CANCELLED",
+              "body": "ЛР7 0435df3f"
+            },
+            {
+              "id": "3247a5ec-0e66-435f-8d62-396885371b06",
               "title": "Возврат выполнен",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "ЛР7 0435df3f"
             },
             {
-              "id": "25c750ed-609c-4789-97ca-6cd8344bb2b9",
+              "id": "c4fc8b44-90c8-44b7-8e58-bf90f06e52dc",
               "title": "Бронирование REFUND_PENDING",
-              "body": "Переименованный тур 7718f7e2"
+              "body": "ЛР7 0435df3f"
             },
             {
-              "id": "b43c408f-e9fa-405d-8e1b-0ec4a557471f",
-              "title": "Бронирование CANCELLING",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "316b61d5-5d6a-4f07-bf52-28f79a7badb9",
-              "title": "Бронирование CONFIRMED",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "b7b34699-44f1-412b-aec1-f88b9f028708",
-              "title": "Платёж SUCCEEDED",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "06a520fc-3521-4beb-a70b-a855761aa323",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "c6f09c64-a54d-4bb2-a72d-d9d45a5f41bb",
-              "title": "Бронирование CONFIRMED",
-              "body": "ЛР7 e14d032d"
-            },
-            {
-              "id": "bcc1ff22-ee0b-453c-97e1-1b227ba53cd5",
-              "title": "Платёж SUCCEEDED",
-              "body": "ЛР7 e14d032d"
-            },
-            {
-              "id": "8d9f03b2-5f3e-3109-b07d-0eb2147e5dc3",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "b77ddb02-ad6d-3651-b387-feacfef468c5",
-              "title": "Изменение тура",
-              "body": "Переименованный тур 7718f7e2"
-            },
-            {
-              "id": "9d072522-84fe-4c74-b9db-92eab964ff3c",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР7 e14d032d"
-            },
-            {
-              "id": "05322f07-92fe-4dec-80b2-b386c03f1d89",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР7 e14d032d"
-            },
-            {
-              "id": "384e46a9-1c16-4587-af51-4f7dd23e966c",
+              "id": "c373ace0-0344-4976-a39d-a25e33d36aff",
               "title": "Бронирование CANCELLED",
-              "body": "ЛР4 c72a1551"
+              "body": "ЛР7 0435df3f"
             },
             {
-              "id": "70873b88-ebbf-4383-a2ae-9920466c340d",
-              "title": "Бронирование CANCELLING",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "ad9eb24e-c180-4c80-9d81-12adc7b02abc",
+              "id": "5e310c54-f455-4ad0-b5ed-ab432bec4e31",
               "title": "Бронирование CANCELLED",
-              "body": "ЛР4 c72a1551"
+              "body": "Переименованный тур ec1df4d1"
             },
             {
-              "id": "15c052f3-3f46-45a1-a8f1-2b424f2965ce",
+              "id": "85fa4fef-d659-448f-9e94-11be537ce4b3",
+              "title": "Бронирование CANCELLED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "1e037746-ec2d-4dee-a7c9-0afbe3549f5d",
+              "title": "Возврат выполнен",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "56df420f-5aa0-4983-b86d-6f66b8ac86c2",
+              "title": "Бронирование REFUND_PENDING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "f74977f6-0744-4e86-980c-9cbe60aba889",
               "title": "Бронирование CANCELLING",
-              "body": "ЛР4 c72a1551"
+              "body": "Переименованный тур ec1df4d1"
             },
             {
-              "id": "933d7138-2d96-47e2-96a0-0d378d7d1bcc",
+              "id": "eb121fb7-9018-43dc-a7da-7756ef761c06",
+              "title": "Бронирование CANCELLING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "b27d4e86-7876-42ca-b383-309207e41bf7",
+              "title": "Бронирование CANCELLING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "708876cf-f889-453a-971f-8c1dbc4a5dcd",
+              "title": "Бронирование CANCELLING",
+              "body": "ЛР7 0435df3f"
+            },
+            {
+              "id": "a543ca61-f76a-4513-bc41-c4d5efd06c3c",
+              "title": "Бронирование CANCELLING",
+              "body": "ЛР7 0435df3f"
+            },
+            {
+              "id": "184ba419-bb26-3170-850b-5fc6059817da",
+              "title": "Изменение тура",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "41c7df27-a7e2-3f77-a27c-f833f4d20aee",
+              "title": "Изменение тура",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "b9fd95b0-561e-3d47-a72b-b2a274fb5983",
+              "title": "Изменение тура",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "33d87fe4-c223-4526-940f-4bf046c5c4b4",
               "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР4 c72a1551"
+              "body": "Переименованный тур ec1df4d1"
             },
             {
-              "id": "7caeee08-23af-41f5-9730-c22637ba0502",
+              "id": "feb9230e-cc8e-473e-b7b6-d4917d7adebf",
               "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР4 c72a1551"
+              "body": "Переименованный тур ec1df4d1"
             },
             {
-              "id": "3e0295aa-ecf5-4297-bcf2-43f5c56b13f2",
+              "id": "d0dfcc70-e3f7-4248-a5d1-677c2d79f468",
+              "title": "Бронирование CONFIRMED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "81378df2-a1fa-42cc-9911-800cd11a80d2",
+              "title": "Платёж SUCCEEDED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "ab69cb94-f6f7-4d6e-a1c2-c1e495a6ec1d",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "23a79f27-5758-4aa2-8603-d45c5bef1513",
+              "title": "Бронирование CANCELLED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "d356c634-bc9c-4984-bc51-338870e81fca",
+              "title": "Возврат выполнен",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "d03cea69-f541-4b76-af16-58c9fcdbc159",
+              "title": "Бронирование REFUND_PENDING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "765a29bd-203b-449c-8b6b-f5f2703a284b",
+              "title": "Бронирование CANCELLING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "df0b4e63-a964-481e-8c5b-14888977b062",
+              "title": "Бронирование CONFIRMED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "ebb927c4-1786-4956-98b2-a8c764ebaadd",
+              "title": "Платёж SUCCEEDED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "c82edf46-409a-4fcf-b98b-85f1ba7a8dfe",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "287a64db-e1e0-4c3d-9198-af541f57f35b",
+              "title": "Бронирование CANCELLED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "b339ce80-b890-4ccf-8899-62c2514806e4",
+              "title": "Возврат выполнен",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "8e0e2d5f-bbde-4686-9b7b-eb179b22bf66",
+              "title": "Бронирование REFUND_PENDING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "61a9f755-985f-4844-9e91-c801a05ecb35",
+              "title": "Бронирование CANCELLING",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "e7aca12c-2195-47d6-b0ea-519c44c847fd",
+              "title": "Бронирование CONFIRMED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "a8fc3080-1d75-4daa-8da3-5b3318a631bb",
+              "title": "Платёж SUCCEEDED",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "1ba4a34e-b9b7-45cd-8bd6-46b6e059bbbf",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "13fa0b0d-9c23-4e47-9b52-54b751069f11",
+              "title": "Бронирование CONFIRMED",
+              "body": "ЛР7 0435df3f"
+            },
+            {
+              "id": "c59ec0ad-0606-4cb3-a1ba-ef5e64b6470f",
+              "title": "Платёж SUCCEEDED",
+              "body": "ЛР7 0435df3f"
+            },
+            {
+              "id": "13827ea6-d7bb-3121-a5ab-19a89293ed58",
+              "title": "Изменение тура",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "3909217a-7e6b-3ddb-89cc-ec9d7a4fc1c6",
+              "title": "Изменение тура",
+              "body": "Переименованный тур ec1df4d1"
+            },
+            {
+              "id": "2e5efbd2-d95d-4455-97dc-a4346f74440d",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "ЛР7 0435df3f"
+            },
+            {
+              "id": "18482d89-e425-4946-bb73-d678f2873543",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "ЛР7 0435df3f"
+            },
+            {
+              "id": "71ce15db-0a19-4842-8766-e59f75b38653",
+              "title": "Бронирование CANCELLED",
+              "body": "ЛР4 69fdac66"
+            },
+            {
+              "id": "9f955c91-a6d9-494f-81a8-14fd369336a0",
+              "title": "Бронирование CANCELLING",
+              "body": "ЛР4 69fdac66"
+            },
+            {
+              "id": "fcc6b577-a8fc-4542-9bfb-22635f0c6384",
+              "title": "Бронирование CANCELLED",
+              "body": "ЛР4 69fdac66"
+            },
+            {
+              "id": "bad1660d-39f1-468b-92ba-138837145df7",
+              "title": "Бронирование CANCELLING",
+              "body": "ЛР4 69fdac66"
+            },
+            {
+              "id": "c794406f-4e64-4730-8680-7aa4d9061b51",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "ЛР4 69fdac66"
+            },
+            {
+              "id": "e5f1f627-2844-487e-989e-8842cd9d9755",
+              "title": "Бронирование PENDING_PAYMENT",
+              "body": "ЛР4 69fdac66"
+            },
+            {
+              "id": "d35d10f3-76ed-4161-9d04-a30b6fc73fb8",
               "title": "Бронирование COMPLETED",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "6ccff2b2-0be5-4a5e-8fd4-ed182048b4c5",
-              "title": "Бронирование CONFIRMED",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "570a6841-cd3c-4fb9-9bae-2ad28525057c",
-              "title": "Платёж SUCCEEDED",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "146fa0d8-9438-4abe-b756-e4bb573d5bfe",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "97718a85-5e20-416f-afbe-26998790e26a",
-              "title": "Бронирование CANCELLED",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "addab6fb-90a3-43ad-88b9-509ba0cee8d7",
-              "title": "Бронирование CANCELLING",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "7cea7df4-d0b4-42da-9239-e9945bac881d",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР4 c72a1551"
-            },
-            {
-              "id": "19cf061a-4cba-4775-963d-d9c42499eab4",
-              "title": "Бронирование CONFIRMED",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "74813c5c-6d71-42ec-ad00-f1e3c5d393cf",
-              "title": "Платёж SUCCEEDED",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "77e73d5a-7da3-4fa5-9a4a-7a28deb930c8",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "986dbeab-03be-4cf7-818c-a8718abe2e2a",
-              "title": "Бронирование CONFIRMED",
-              "body": "ЛР6 восстановление 2de00b31"
-            },
-            {
-              "id": "44c46b5c-2e9a-4762-a1de-0a70320a3cb4",
-              "title": "Платёж SUCCEEDED",
-              "body": "ЛР6 восстановление 2de00b31"
-            },
-            {
-              "id": "6f1db74b-00c2-43c7-878b-ebcef1652549",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР6 восстановление 2de00b31"
-            },
-            {
-              "id": "f6cda099-62ef-493e-982d-ac0112b2a8da",
-              "title": "Бронирование CANCELLED",
-              "body": "Expiry regression 0ca2b84e"
-            },
-            {
-              "id": "3430f159-b8b0-4f30-91a4-773393467e9a",
-              "title": "Бронирование CANCELLING",
-              "body": "Expiry regression 0ca2b84e"
-            },
-            {
-              "id": "725e0bc8-663d-47dd-9dbd-e3ebb3d6f628",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Expiry regression 0ca2b84e"
-            },
-            {
-              "id": "5e943fdc-1069-4846-a563-aa718cfba563",
-              "title": "Бронирование CANCELLED",
-              "body": "Expiry regression 0ca2b84e"
-            },
-            {
-              "id": "8bd70bbd-f9a9-4a04-bc08-b9f8b54ea1e7",
-              "title": "Бронирование CANCELLING",
-              "body": "Expiry regression 0ca2b84e"
-            },
-            {
-              "id": "28790eab-3cf5-418e-83c3-9bd9c5a2f45a",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "Expiry regression 0ca2b84e"
-            },
-            {
-              "id": "ff6a624e-af5b-4053-9554-4b87d8efbbaf",
-              "title": "Бронирование CONFIRMED",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "c5760a2f-ebdd-46df-ac35-9cf7d367e6db",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "57d2121a-301d-4150-8dfc-efdd1cc6709d",
-              "title": "Бронирование CANCELLED",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "1025e271-78c2-4d7e-ab85-fa06f938d2d4",
-              "title": "Бронирование CANCELLING",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "40ca64c5-6f7a-42ac-b5b1-1430663fdfbf",
-              "title": "Бронирование PENDING_PAYMENT",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "495e384a-384c-4337-bcb5-69ff9ea8e99f",
-              "title": "Бронирование CANCELLED",
-              "body": "ЛР567 aa9e2285"
-            },
-            {
-              "id": "4f197a45-64a7-47ee-9ade-09d445ffb638",
-              "title": "Бронирование CANCELLING",
-              "body": "ЛР567 aa9e2285"
+              "body": "ЛР4 69fdac66"
             }
           ]
         }
@@ -770,12 +773,12 @@
       "data": {
         "salesAnalytics": {
           "grossSales": {
-            "amountMinor": "15746000"
+            "amountMinor": "17350000"
           },
           "netSales": {
-            "amountMinor": "14366000"
+            "amountMinor": "15230000"
           },
-          "occupancy": 0.05806451612903226
+          "occupancy": 0.05705832628909552
         }
       }
     }
@@ -786,7 +789,7 @@
     "response": {
       "data": {
         "createBooking": {
-          "id": "cfe9709d-ec9d-32fa-a8b2-fd70e1a532ac",
+          "id": "2d451435-c7b6-32c7-846d-ec96eed213fa",
           "status": "PENDING_PAYMENT",
           "total": {
             "amountMinor": "120000"
@@ -869,6 +872,9 @@
             "id": "a79d329e-f758-41b5-b107-21b380524fb3"
           },
           {
+            "id": "b12ac53b-55b2-4419-b40d-49fb0eea6214"
+          },
+          {
             "id": "ed16c5c7-4819-4f10-9709-c7147fea03a0"
           },
           {
@@ -912,6 +918,9 @@
             "id": "a79d329e-f758-41b5-b107-21b380524fb3"
           },
           {
+            "id": "b12ac53b-55b2-4419-b40d-49fb0eea6214"
+          },
+          {
             "id": "ed16c5c7-4819-4f10-9709-c7147fea03a0"
           },
           {
@@ -927,7 +936,7 @@
   {
     "check": "Redis directions TTL",
     "ok": true,
-    "ttl": 30
+    "ttl": 11
   },
   {
     "check": "Tour unavailable produces bounded service error",
@@ -971,7 +980,7 @@
     "response": {
       "data": {
         "createBooking": {
-          "id": "d185c4a2-c661-3c93-9864-5795b4d174ed",
+          "id": "22d526c8-a8ba-399e-90e0-1c5803e5cfcc",
           "status": "PENDING_PAYMENT",
           "total": {
             "amountMinor": "120000"
@@ -987,7 +996,7 @@
     "response": {
       "data": {
         "createBooking": {
-          "id": "21f4438c-8e0c-3ba2-99b5-74352ab4a512",
+          "id": "7988fddb-1a59-387a-ad13-c5a28d7ec663",
           "status": "PENDING_PAYMENT",
           "total": {
             "amountMinor": "120000"
@@ -1003,7 +1012,7 @@
     "response": {
       "data": {
         "createBooking": {
-          "id": "177073cd-0a55-32d9-aa64-d095af9090bc",
+          "id": "81470fd2-653d-3c45-9148-a628cce1f86e",
           "status": "PENDING_PAYMENT",
           "total": {
             "amountMinor": "120000"

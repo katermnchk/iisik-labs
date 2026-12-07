@@ -1,5 +1,5 @@
-tour-service-1  | 2026-12-07T12:46:26.626Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=6bc61742-71e2-49c6-91e7-475969cb300e success
-tour-service-1  | 2026-12-07T12:46:27.966Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=1e18efc9-6d60-4bf1-9b23-9d3a0f0f4af0 success
-graphql-api-1   | 2026-12-07T12:46:26.629Z  INFO 1 --- [graphql-api] [0.0-8080-exec-7] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
-graphql-api-1   | 2026-12-07T12:46:26.648Z  INFO 1 --- [graphql-api] [0.0-8080-exec-9] b.b.t.gateway.config.CachedTourClient    : cache hit key=travel:cache:directions:true
-graphql-api-1   | 2026-12-07T12:46:27.970Z  INFO 1 --- [graphql-api] [0.0-8080-exec-8] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
+tour-service-1  | 2026-12-07T14:28:49.134Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=57ce1462-402d-4a01-84ab-aa7c551d650b success
+tour-service-1  | 2026-12-07T14:28:50.488Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=25ed6c0f-28f0-4cd1-b5ba-5b0fd3820da3 success
+graphql-api-1   | 2026-12-07T14:28:49.137Z  INFO 1 --- [graphql-api] [0.0-8080-exec-7] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
+graphql-api-1   | 2026-12-07T14:28:49.147Z  INFO 1 --- [graphql-api] [0.0-8080-exec-8] b.b.t.gateway.config.CachedTourClient    : cache hit key=travel:cache:directions:true
+graphql-api-1   | 2026-12-07T14:28:50.491Z  INFO 1 --- [graphql-api] [0.0-8080-exec-9] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
