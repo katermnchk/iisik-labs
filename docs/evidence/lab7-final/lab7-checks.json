@@ -107,22 +107,22 @@
   {
     "check": "registration trace: gateway to Auth",
     "ok": true,
-    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+    "correlationId": "d3403dbb-d888-4b72-8191-cd88b8d32780"
   },
   {
     "check": "registration trace: Auth operation",
     "ok": true,
-    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+    "correlationId": "d3403dbb-d888-4b72-8191-cd88b8d32780"
   },
   {
     "check": "registration trace: User gRPC",
     "ok": true,
-    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+    "correlationId": "d3403dbb-d888-4b72-8191-cd88b8d32780"
   },
   {
     "check": "registration trace: UserRegistered consumed",
     "ok": true,
-    "correlationId": "a76fd36e-a39f-4331-9eac-9abd9783ee3e"
+    "correlationId": "d3403dbb-d888-4b72-8191-cd88b8d32780"
   },
   {
     "check": "booking for notification",
@@ -147,7 +147,7 @@
   {
     "check": "payment event is still retried on the fifth delivery",
     "ok": true,
-    "eventId": "acfa0e6c-e88d-4b17-8381-b56eb8997078"
+    "eventId": "f10bf57e-da47-476f-917e-01f06897d782"
   },
   {
     "check": "booking confirmed after the database returned",
@@ -163,6 +163,159 @@
   },
   {
     "check": "malformed event reached the DLT",
+    "ok": true
+  },
+  {
+    "check": "booking to refund",
+    "ok": true
+  },
+  {
+    "check": "refund: payment created",
+    "ok": true
+  },
+  {
+    "check": "refund: payment confirmed",
+    "ok": true
+  },
+  {
+    "check": "client cancels paid booking",
+    "ok": true
+  },
+  {
+    "check": "paid booking is cancelled at once",
+    "ok": true
+  },
+  {
+    "check": "payment is refunded exactly once",
+    "ok": true
+  },
+  {
+    "check": "seats returned after refund",
+    "ok": true
+  },
+  {
+    "check": "analytics counts the refund",
+    "ok": true
+  },
+  {
+    "check": "client is told about the refund",
+    "ok": true
+  },
+  {
+    "check": "booking to refund during outage",
+    "ok": true
+  },
+  {
+    "check": "outage refund: payment created",
+    "ok": true
+  },
+  {
+    "check": "outage refund: payment confirmed",
+    "ok": true
+  },
+  {
+    "check": "cancel while Payment is stopped",
+    "ok": true
+  },
+  {
+    "check": "cancellation is accepted as REFUND_PENDING",
+    "ok": true
+  },
+  {
+    "check": "seats are already free",
+    "ok": true
+  },
+  {
+    "check": "refund completed after Payment returned",
+    "ok": true
+  },
+  {
+    "check": "paid booking of cancelled departure",
+    "ok": true
+  },
+  {
+    "check": "departure: payment created",
+    "ok": true
+  },
+  {
+    "check": "departure: payment confirmed",
+    "ok": true
+  },
+  {
+    "check": "unpaid booking of cancelled departure",
+    "ok": true
+  },
+  {
+    "check": "booking with unconfirmed payment of cancelled departure",
+    "ok": true
+  },
+  {
+    "check": "unconfirmed payment created",
+    "ok": true
+  },
+  {
+    "check": "employee cancels the departure",
+    "ok": true
+  },
+  {
+    "check": "all bookings of the departure are cancelled",
+    "ok": true
+  },
+  {
+    "check": "paid one is refunded",
+    "ok": true
+  },
+  {
+    "check": "unconfirmed payment is closed without a refund",
+    "ok": true
+  },
+  {
+    "check": "closed payment cannot be confirmed later",
+    "ok": true,
+    "codes": [
+      "INVALID_STATE"
+    ]
+  },
+  {
+    "check": "every seat is free again",
+    "ok": true
+  },
+  {
+    "check": "departure cancellation is traced in Booking",
+    "ok": true,
+    "correlationId": "1910f88d-5a1a-418a-83d9-b5e26ba17eaf"
+  },
+  {
+    "check": "departure for lock check",
+    "ok": true
+  },
+  {
+    "check": "lock check accommodation",
+    "ok": true
+  },
+  {
+    "check": "lock check transport",
+    "ok": true
+  },
+  {
+    "check": "booking that will wait for Payment",
+    "ok": true
+  },
+  {
+    "check": "another booking is created meanwhile",
+    "ok": true
+  },
+  {
+    "check": "it did not wait for the stuck request",
+    "ok": true,
+    "seconds": 0.09
+  },
+  {
+    "check": "tours sorted by popularity without Analytics",
+    "ok": true
+  },
+  {
+    "check": "fallback reports no popularity snapshot",
     "ok": true
   },
   {

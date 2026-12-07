@@ -19,11 +19,13 @@ public final class TopicCatalog {
           "BookingStatusChanged",
           BOOKING,
           "PaymentSucceeded",
+          PAYMENT,
+          "PaymentRefunded",
           PAYMENT);
   public static final Map<String, Set<String>> SUBSCRIPTIONS =
       Map.of(
           "booking",
-          Set.of(PAYMENT),
+          Set.of(PAYMENT, TOUR),
           "analytics",
           Set.of(PAYMENT, TOUR),
           "notification",

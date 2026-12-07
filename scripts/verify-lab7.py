@@ -5,6 +5,7 @@ import json
 import os
 import pathlib
 import subprocess
+import threading
 import time
 import urllib.request
 import uuid
@@ -215,6 +216,128 @@ subprocess.run(['docker', 'compose', 'exec', '-T', 'kafka', '/opt/kafka/bin/kafk
 wait(lambda: matching(log_lines('notification-service'), 'kafka dead-letter', bad['eventId']), 60)
 excerpt['dead letter'] = matching(log_lines('notification-service'), 'kafka dead-letter', bad['eventId'])[-1]
 check('malformed event reached the DLT', True)
+
+# Refunds: a paid booking is cancelled by the client, then with Payment stopped, then by the operator.
+STATUS = 'query($id:ID!){booking(id:$id){status payments{status}}}'
+CANCEL = 'mutation($i:CancelBookingInput!,$k:String!){cancelBooking(input:$i,idempotencyKey:$k){status}}'
+CAPACITY = 'query($id:ID!){tour(id:$id){schedules{id availableSeats version}}}'
+
+
+def departure():
+    return next(x for x in gql(CAPACITY, {'id': tid}, staff)['data']['tour']['schedules'] if x['id'] == sid)
+
+
+def state(booking_id):
+    return (gql(STATUS, {'id': booking_id}, client).get('data') or {}).get('booking') or {}
+
+
+def book(label):
+    return ok(label, BOOK, {'i': {'scheduleId': sid, 'travelerCount': 1, 'expectedPriceVersion': '1'},
+                            'k': uuid.uuid4().hex}, client)['createBooking']['id']
+
+
+def pay(booking_id, label):
+    pid = ok(label + ': payment created',
+             'mutation($i:CreatePaymentInput!,$k:String!){createPayment(input:$i,idempotencyKey:$k){id}}',
+             {'i': {'bookingId': booking_id}, 'k': uuid.uuid4().hex}, client)['createPayment']['id']
+    ok(label + ': payment confirmed', 'mutation($id:ID!){confirmPayment(paymentId:$id){status}}', {'id': pid}, staff)
+    wait(lambda: state(booking_id).get('status') == 'CONFIRMED', 60)
+    return pid
+
+
+def cancel(booking_id):
+    return {'i': {'bookingId': booking_id, 'reason': 'Проверка возврата'}, 'k': uuid.uuid4().hex}
+
+
+def refunds(pid):
+    return sql('payment', f"select count(*) from refunds where payment_id='{pid}' and status='SUCCEEDED'")
+
+
+seats = departure()['availableSeats']
+first = book('booking to refund')
+first_payment = pay(first, 'refund')
+done = ok('client cancels paid booking', CANCEL, cancel(first), client)['cancelBooking']
+check('paid booking is cancelled at once', done['status'] == 'CANCELLED')
+check('payment is refunded exactly once',
+      state(first)['payments'] == [{'status': 'REFUNDED'}] and refunds(first_payment) == '1')
+check('seats returned after refund', departure()['availableSeats'] == seats)
+wait(lambda: sql('analytics', f"select count(*) from sales_facts where payment_id='{first_payment}'"
+                 " and fact_type='REFUND'") == '1', 60)
+check('analytics counts the refund', True)
+wait(lambda: sql('notification', f"select count(*) from notifications where booking_id='{first}'"
+                 " and title='Возврат выполнен'") == '1', 60)
+check('client is told about the refund', True)
+
+second = book('booking to refund during outage')
+second_payment = pay(second, 'outage refund')
+compose('stop', 'payment-service')
+try:
+    answer = ok('cancel while Payment is stopped', CANCEL, cancel(second), client)['cancelBooking']
+    check('cancellation is accepted as REFUND_PENDING', answer['status'] == 'REFUND_PENDING')
+    check('seats are already free', departure()['availableSeats'] == seats)
+finally:
+    compose('start', 'payment-service')
+wait(lambda: state(second).get('status') == 'CANCELLED' and refunds(second_payment) == '1', 120)
+check('refund completed after Payment returned', True)
+
+paid = book('paid booking of cancelled departure')
+paid_payment = pay(paid, 'departure')
+unpaid = book('unpaid booking of cancelled departure')
+started_payment = book('booking with unconfirmed payment of cancelled departure')
+pending_payment = ok('unconfirmed payment created',
+                     'mutation($i:CreatePaymentInput!,$k:String!){createPayment(input:$i,idempotencyKey:$k){id}}',
+                     {'i': {'bookingId': started_payment}, 'k': uuid.uuid4().hex}, client)['createPayment']['id']
+ok('employee cancels the departure', 'mutation($i:UpdateScheduleInput!){updateSchedule(input:$i){status}}',
+   {'i': {'id': sid, 'status': 'CANCELLED', 'expectedVersion': departure()['version']}}, staff)
+trace = correlation(matching(log_lines('graphql-api'), 'graphql field=updateSchedule')[-1])
+wait(lambda: all(state(x).get('status') == 'CANCELLED' for x in [paid, unpaid, started_payment]), 120)
+check('all bookings of the departure are cancelled', True)
+check('paid one is refunded', refunds(paid_payment) == '1')
+check('unconfirmed payment is closed without a refund',
+      state(started_payment)['payments'] == [{'status': 'FAILED'}] and refunds(pending_payment) == '0')
+refused('closed payment cannot be confirmed later', 'INVALID_STATE',
+        'mutation($id:ID!){confirmPayment(paymentId:$id){status}}', {'id': pending_payment}, staff)
+check('every seat is free again', departure()['availableSeats'] == 5)
+check('departure cancellation is traced in Booking', bool(matching(log_lines('booking-service'), trace)),
+      correlationId=trace)
+excerpt['departure cancellation'] = matching(log_lines('booking-service'), trace, 'business operation')[-1]
+
+# A request waiting for a frozen service must not block other bookings.
+other = ok('departure for lock check', 'mutation($i:CreateScheduleInput!){createSchedule(input:$i){id}}',
+           {'i': {'tourId': tid, 'startsAt': '2030-10-01T10:00:00Z', 'endsAt': '2030-10-04T10:00:00Z',
+                  'capacity': 5, 'basePriceMinor': '50000'}}, staff)['createSchedule']['id']
+ok('lock check accommodation', ADD_ACCOMMODATION, {'i': accommodation(other)}, staff)
+ok('lock check transport', ADD_TRANSPORT, {'i': transport(other)}, staff)
+
+
+def book_other():
+    return {'i': {'scheduleId': other, 'travelerCount': 1, 'expectedPriceVersion': '1'}, 'k': uuid.uuid4().hex}
+
+
+stuck = ok('booking that will wait for Payment', BOOK, book_other(), client)['createBooking']['id']
+compose('pause', 'payment-service')
+try:
+    waiting = threading.Thread(target=lambda: gql(CANCEL, cancel(stuck), client))
+    waiting.start()
+    time.sleep(0.5)
+    began = time.monotonic()
+    ok('another booking is created meanwhile', BOOK, book_other(), client)
+    elapsed = round(time.monotonic() - began, 2)
+    check('it did not wait for the stuck request', elapsed < 2 and waiting.is_alive(), seconds=elapsed)
+finally:
+    compose('unpause', 'payment-service')
+waiting.join()
+
+# Popularity sorting degrades instead of failing when Analytics is stopped.
+compose('stop', 'analytics-service')
+try:
+    page = ok('tours sorted by popularity without Analytics',
+              '{tours(sort:{field:POPULARITY,direction:DESC},page:{page:0,size:5}){totalCount popularityAsOf}}',
+              token=client)['tours']
+    check('fallback reports no popularity snapshot', page['popularityAsOf'] is None)
+finally:
+    compose('start', 'analytics-service')
+wait(ready)
 
 # Both retry paths against stopped dependencies.
 compose('stop', 'tour-service')

@@ -1,40 +1,27 @@
 package by.bsuir.travel.booking.service;
 
-import by.bsuir.travel.contracts.*;
-import by.bsuir.travel.contracts.Identity.*;
-import by.bsuir.travel.contracts.Model.*;
-import by.bsuir.travel.transport.*;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.*;
+import by.bsuir.travel.business.BookingBusiness;
+import by.bsuir.travel.contracts.Identity.Settlement;
+import by.bsuir.travel.contracts.Model.BookingStatus;
+import by.bsuir.travel.transport.RpcClient;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.core.env.Environment;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class Recovery {
   private final JdbcTemplate j;
-  private final Reservations seats;
   private final Settlement payments;
-  private final TransactionTemplate tx;
-  private final BookingReadService read;
-  private final ObjectMapper mapper;
+  private final BookingBusiness bookings;
   private final Logger log = LoggerFactory.getLogger(Recovery.class);
 
-  public Recovery(
-      JdbcTemplate j,
-      RpcClient rpc,
-      Environment e,
-      PlatformTransactionManager tm,
-      BookingReadService r,
-      ObjectMapper m) {
+  public Recovery(JdbcTemplate j, RpcClient rpc, Environment e, BookingBusiness bookings) {
     this.j = j;
-    tx = new TransactionTemplate(tm);
-    read = r;
-    mapper = m;
-    seats = rpc.proxy(e.getProperty("TOUR_RPC", "localhost:9092"), Reservations.class);
+    this.bookings = bookings;
     payments = rpc.proxy(e.getProperty("PAYMENT_RPC", "localhost:9094"), Settlement.class);
   }
 
@@ -51,35 +38,46 @@ public class Recovery {
         log.warn("expiry deferred bookingId={} error={}", id, e.toString());
       }
     }
-    for (var row : j.queryForList("select id from bookings where status='CANCELLING'")) {
+    // Departures cancelled by the operator, including bookings committed after the event.
+    for (var row :
+        j.queryForList(
+            "select b.id,c.correlation_id from bookings b join cancelled_schedules c"
+                + " on c.schedule_id=b.schedule_id"
+                + " where b.status in ('PENDING_PAYMENT','CONFIRMED')")) {
       String id = row.get("id").toString();
-      try {
-        seats.release(id);
-        tx.execute(
-            s -> {
-              j.execute("select pg_advisory_xact_lock(417204)");
-              int changed =
-                  j.update(
-                      "update bookings set status='CANCELLED',version=version+1,updated_at=now()"
-                          + " where id=?::uuid and status='CANCELLING'",
-                      id);
-              if (changed == 1) {
-                j.update(
-                    "insert into booking_status_history"
-                        + "(id,booking_id,from_status,to_status,reason,changed_at) values"
-                        + " (?::uuid,?::uuid,'CANCELLING','CANCELLED','Cancellation"
-                        + " recovered',now())",
-                    java.util.UUID.randomUUID().toString(),
-                    id);
-                Outbox.add(
-                    j, mapper, "BookingChanged", id, read.booking(new GetBookingRequest(id)));
-                log.info("recovered cancellation bookingId={}", id);
-              }
-              return null;
-            });
-      } catch (Exception e) {
-        log.warn("cancellation recovery deferred bookingId={} error={}", id, e.toString());
-      }
+      traced(
+          row.get("correlation_id"),
+          () -> bookings.cancelForDeparture(id),
+          "departure cancellation",
+          id);
+    }
+    for (var row :
+        j.queryForList(
+            "select b.id,c.correlation_id from bookings b left join cancelled_schedules c"
+                + " on c.schedule_id=b.schedule_id"
+                + " where b.status in ('CANCELLING','REFUND_PENDING')")) {
+      String id = row.get("id").toString();
+      traced(
+          row.get("correlation_id"),
+          () -> {
+            var status = bookings.finishCancellation(id, "Cancellation recovered", null).status();
+            if (status == BookingStatus.CANCELLED)
+              log.info("recovered cancellation bookingId={}", id);
+            else log.warn("refund deferred bookingId={} status={}", id, status);
+          },
+          "cancellation recovery",
+          id);
+    }
+  }
+
+  private void traced(Object correlationId, Runnable step, String name, String bookingId) {
+    if (correlationId != null) MDC.put("correlationId", correlationId.toString());
+    try {
+      step.run();
+    } catch (Exception e) {
+      log.warn("{} deferred bookingId={} error={}", name, bookingId, e.toString());
+    } finally {
+      MDC.remove("correlationId");
     }
   }
 }

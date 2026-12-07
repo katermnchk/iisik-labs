@@ -89,7 +89,7 @@ class ExpiryAdmissionTest {
     when(seats.release(id)).thenReturn(true);
     assertTrue(service.releaseOrphanReservation(id));
     var order = inOrder(jdbc, seats);
-    order.verify(jdbc).execute("select pg_advisory_xact_lock(417204)");
+    order.verify(jdbc).queryForList(by.bsuir.travel.persistence.BookingLock.SQL, id);
     order.verify(jdbc).queryForList(anyString(), eq(id));
     order.verify(seats).release(id);
   }

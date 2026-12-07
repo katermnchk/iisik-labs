@@ -85,6 +85,16 @@ public class BusinessEvents {
           title = "Платёж SUCCEEDED";
           body = value.booking().tourTitle();
         }
+        case "PaymentRefunded" -> {
+          var value = mapper.treeToValue(event.payload(), PaymentSettled.class);
+          if (!event.aggregateId().equals(value.payment().id()))
+            throw new IllegalArgumentException("Payment identity");
+          uid = value.booking().clientId();
+          bid = value.booking().id();
+          kind = "PAYMENT_STATUS";
+          title = "Возврат выполнен";
+          body = value.booking().tourTitle();
+        }
         default -> throw new IllegalArgumentException("Unsupported notification event");
       }
       notify(event.eventId(), uid, bid, kind, title, body, event.occurredAt());

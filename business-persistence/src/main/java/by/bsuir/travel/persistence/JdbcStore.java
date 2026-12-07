@@ -87,4 +87,13 @@ public final class JdbcStore<T> implements Store<T> {
           return action.get();
         });
   }
+
+  @Override
+  public <R> R atomicFor(String bookingId, Supplier<R> action) {
+    return tx.execute(
+        status -> {
+          BookingLock.acquire(jdbc, bookingId);
+          return action.get();
+        });
+  }
 }

@@ -19,4 +19,9 @@ public interface Store<T> {
   void receipt(String key, String fingerprint, String resultId);
 
   <R> R atomic(Supplier<R> action);
+
+  /** Like {@link #atomic(Supplier)}, but only excludes other work on the same booking. */
+  default <R> R atomicFor(String bookingId, Supplier<R> action) {
+    return atomic(action);
+  }
 }

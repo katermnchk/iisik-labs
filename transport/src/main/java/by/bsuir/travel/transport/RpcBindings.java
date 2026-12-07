@@ -287,6 +287,14 @@ final class RpcBindings {
         BooleanResponse.getDefaultInstance(),
         "value",
         true);
+    query(
+        bindings,
+        Settlement.class,
+        "requestRefund",
+        PaymentServiceGrpc.getRequestRefundMethod(),
+        RequestRefundRequest.getDefaultInstance(),
+        RefundResponse.getDefaultInstance(),
+        "refund");
     var reserve = method(Reservations.class, "reserve");
     bindings.add(
         binding(

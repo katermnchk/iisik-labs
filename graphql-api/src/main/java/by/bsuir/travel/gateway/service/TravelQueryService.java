@@ -17,6 +17,8 @@ public class TravelQueryService {
   private final NotificationClient notifications;
   private final AnalyticsClient analytics;
   private final Clock clock;
+  private static final org.slf4j.Logger log =
+      org.slf4j.LoggerFactory.getLogger(TravelQueryService.class);
 
   public TravelQueryService(
       UserClient users,
@@ -50,7 +52,15 @@ public class TravelQueryService {
     if (sort != null && sort.field() == TourSortField.POPULARITY) {
       // Popularity is aggregated by complete UTC days, including the last 30 completed days.
       asOf = LocalDate.now(clock.withZone(ZoneOffset.UTC)).atStartOfDay().atOffset(ZoneOffset.UTC);
-      popularity = analytics.popularity(new GetPopularityRequest(asOf.minusDays(30), asOf));
+      try {
+        popularity = analytics.popularity(new GetPopularityRequest(asOf.minusDays(30), asOf));
+      } catch (DomainException e) {
+        if (!"SERVICE_UNAVAILABLE".equals(e.getCode())) throw e;
+        // The catalog stays usable: order by departure and report no popularity snapshot.
+        log.warn("popularity unavailable, sorting tours by departure");
+        sort = new TourSort(TourSortField.STARTS_AT, SortDirection.ASC);
+        asOf = null;
+      }
     }
     return tours.tours(new ListToursRequest(filter, sort, page, popularity, asOf));
   }

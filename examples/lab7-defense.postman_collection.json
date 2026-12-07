@@ -705,6 +705,82 @@
               }
             }
           ]
+        },
+        {
+          "name": "17. Отменить оплаченную бронь - возврат",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation($i:CancelBookingInput!,$k:String!){cancelBooking(input:$i,idempotencyKey:$k){id status}}\",\n  \"variables\": {\n    \"i\": {\n      \"bookingId\": \"{{bookingId}}\",\n      \"reason\": \"Отмена клиентом\"\n    },\n    \"k\": \"cancel-{{bookingId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const a=pm.response.json();",
+                  "pm.test('Оплаченная бронь отменена',()=>{pm.expect(a.errors).to.equal(undefined);pm.expect(a.data.cancelBooking.status).to.equal('CANCELLED');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "18. Проверить возврат платежа",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/graphql",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query($id:ID!){booking(id:$id){status payments{status}}}\",\n  \"variables\": {\n    \"id\": \"{{bookingId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const a=pm.response.json();",
+                  "pm.test('Платёж возвращён',()=>pm.expect(a.data.booking.payments[0].status).to.equal('REFUNDED'));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },

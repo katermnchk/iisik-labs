@@ -44,7 +44,15 @@ public final class Identity {
     Payment confirmPayment(String paymentId, Principal actor);
 
     Boolean expirePayment(String bookingId);
+
+    /**
+     * Closes every payment of a booking being cancelled. Idempotent; amount 0 means nothing was
+     * paid.
+     */
+    Refund requestRefund(RefundRequest input);
   }
+
+  public record RefundRequest(String bookingId, String reason) {}
 
   public record PaymentSettled(Payment payment, Booking booking) {}
 

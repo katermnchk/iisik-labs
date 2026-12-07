@@ -173,8 +173,8 @@
           "register": {
             "accessToken": "<redacted>",
             "user": {
-              "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
-              "email": "review5-2efef8668a8f4a5d86addc9a4e102137@example.test",
+              "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
+              "email": "review5-bb87616dfe9b4ee49c5ca1a49bedad5b@example.test",
               "role": {
                 "code": "CLIENT"
               }
@@ -220,8 +220,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
-            "email": "review5-2efef8668a8f4a5d86addc9a4e102137@example.test",
+            "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
+            "email": "review5-bb87616dfe9b4ee49c5ca1a49bedad5b@example.test",
             "role": {
               "code": "CLIENT"
             },
@@ -380,7 +380,7 @@
           "authenticate": {
             "accessToken": "<redacted>",
             "user": {
-              "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
+              "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
               "role": {
                 "code": "CLIENT"
               }
@@ -610,7 +610,7 @@
       "response": {
         "data": {
           "salesAnalytics": {
-            "occupancy": 0.06285310734463277
+            "occupancy": 0.061946902654867256
           }
         }
       }
@@ -623,7 +623,7 @@
       "response": {
         "data": {
           "updateUser": {
-            "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
+            "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
             "status": "ACTIVE",
             "role": {
               "code": "EMPLOYEE"
@@ -640,8 +640,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
-            "email": "review5-2efef8668a8f4a5d86addc9a4e102137@example.test",
+            "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
+            "email": "review5-bb87616dfe9b4ee49c5ca1a49bedad5b@example.test",
             "role": {
               "code": "EMPLOYEE"
             },
@@ -716,7 +716,7 @@
       "response": {
         "data": {
           "updateUser": {
-            "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
+            "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
             "status": "BLOCKED",
             "role": {
               "code": "EMPLOYEE"
@@ -787,7 +787,7 @@
       "response": {
         "data": {
           "updateUser": {
-            "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
+            "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
             "status": "ACTIVE",
             "role": {
               "code": "CLIENT"
@@ -804,8 +804,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
-            "email": "review5-2efef8668a8f4a5d86addc9a4e102137@example.test",
+            "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
+            "email": "review5-bb87616dfe9b4ee49c5ca1a49bedad5b@example.test",
             "role": {
               "code": "CLIENT"
             },
@@ -864,8 +864,8 @@
       "response": {
         "data": {
           "me": {
-            "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
-            "email": "review5-2efef8668a8f4a5d86addc9a4e102137@example.test",
+            "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
+            "email": "review5-bb87616dfe9b4ee49c5ca1a49bedad5b@example.test",
             "role": {
               "code": "CLIENT"
             },
@@ -943,7 +943,7 @@
           "authenticate": {
             "accessToken": "<redacted>",
             "user": {
-              "id": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
+              "id": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
               "role": {
                 "code": "CLIENT"
               }
@@ -1153,6 +1153,6 @@
       }
     }
   ],
-  "userId": "cd3f8201-1871-43c5-9a4a-b95c4d0219cb",
+  "userId": "432d1375-c04b-47e9-ba3a-eba17a17c0ad",
   "scope": "Real local services, PostgreSQL, Redis. One test-session TTL explicitly shortened; Redis briefly stopped and restored."
 }

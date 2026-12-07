@@ -180,13 +180,18 @@ public final class TourBusiness implements TourCommands, SeatPort {
               "Cancelled schedule cannot be changed");
           validSchedule(start, end, cap, price);
           require(cap >= s.reservedSeats(), "CONFLICT", "Capacity is below reserved seats");
-          if (s.reservedSeats() > 0)
+          if (s.reservedSeats() > 0) {
             require(
-                start.isEqual(s.startsAt())
-                    && end.isEqual(s.endsAt())
-                    && status != ScheduleStatus.CANCELLED,
+                start.isEqual(s.startsAt()) && end.isEqual(s.endsAt()),
                 "CONFLICT",
-                "Cannot move or cancel a schedule with reservations");
+                "Cannot move a schedule with reservations");
+            // Bookings of a cancelled departure are cancelled and refunded by Booking Service.
+            require(
+                status != ScheduleStatus.CANCELLED
+                    || s.startsAt().isAfter(OffsetDateTime.now(clock)),
+                "INVALID_STATE",
+                "A started departure cannot be cancelled");
+          }
           var result =
               new TourSchedule(
                   s.id(),

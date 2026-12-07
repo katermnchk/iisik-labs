@@ -62,6 +62,14 @@ public final class Model {
     FAILED
   }
 
+  public record Refund(
+      String refundId,
+      String paymentId,
+      Money amount,
+      RefundStatus status,
+      String providerRefundId,
+      java.time.OffsetDateTime createdAt) {}
+
   public enum NotificationKind {
     WELCOME,
     BOOKING_STATUS,

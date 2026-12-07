@@ -53,6 +53,10 @@ public class BusinessConfiguration {
         rpc.proxy(
             env.getProperty("PAYMENT_RPC", "localhost:9094"),
             by.bsuir.travel.contracts.Clients.PaymentClient.class);
+    var settlement =
+        rpc.proxy(
+            env.getProperty("PAYMENT_RPC", "localhost:9094"),
+            by.bsuir.travel.contracts.Identity.Settlement.class);
     var store =
         new JdbcStore<Booking>(
             j,
@@ -107,6 +111,27 @@ public class BusinessConfiguration {
               .isEmpty()) throw new DomainException("CONFLICT", "Booking has an admitted payment");
           return payments.payments(new ListPaymentsRequest(List.of(id)));
         },
-        clock());
+        clock(),
+        new by.bsuir.travel.business.RefundPort() {
+          public boolean paid(String id) {
+            return exists(
+                "select 1 from booking_status_history where booking_id=?::uuid"
+                    + " and from_status='CONFIRMED' and to_status='CANCELLING'",
+                id);
+          }
+
+          public boolean paymentStarted(String id) {
+            return paid(id) || exists("select 1 from payment_intents where booking_id=?::uuid", id);
+          }
+
+          public void refund(String id, String reason) {
+            settlement.requestRefund(
+                new by.bsuir.travel.contracts.Identity.RefundRequest(id, reason));
+          }
+
+          private boolean exists(String sql, String id) {
+            return !j.queryForList(sql, id).isEmpty();
+          }
+        });
   }
 }

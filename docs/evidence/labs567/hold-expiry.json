@@ -6,13 +6,13 @@
   {
     "check": "expired hold without payment",
     "ok": true,
-    "bookingId": "a546d28a-5268-3b56-8a5d-c0b393faade9",
+    "bookingId": "dde40d09-4c64-3e71-9709-68ebf54c48e6",
     "paymentId": null
   },
   {
     "check": "expired hold with pending payment",
     "ok": true,
-    "bookingId": "4f530e68-fa35-3009-bbb3-b3458b9b1dfe",
-    "paymentId": "f892ae00-c4c4-3702-905d-f81705167d0d"
+    "bookingId": "a31990d0-b812-3a9e-a0a6-ec7edeb26797",
+    "paymentId": "dc2fec81-a0b8-30f1-b042-9dfffba1ed58"
   }
 ]

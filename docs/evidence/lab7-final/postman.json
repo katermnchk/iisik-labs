@@ -7,8 +7,8 @@
   },
   {
     "collection": "lab7-defense.postman_collection.json",
-    "requests": 21,
-    "assertions": 46,
+    "requests": 23,
+    "assertions": 52,
     "failures": []
   }
 ]

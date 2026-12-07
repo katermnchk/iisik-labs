@@ -1,5 +1,5 @@
-graphql-api-1  | 2026-12-07T10:17:22.586Z  INFO 1 --- [graphql-api] [0.0-8080-exec-8] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
-graphql-api-1  | 2026-12-07T10:17:22.604Z  INFO 1 --- [graphql-api] [0.0-8080-exec-7] b.b.t.gateway.config.CachedTourClient    : cache hit key=travel:cache:directions:true
-graphql-api-1  | 2026-12-07T10:17:23.984Z  INFO 1 --- [graphql-api] [0.0-8080-exec-9] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
-tour-service-1  | 2026-12-07T10:17:22.579Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=6ee8d312-34cc-4d3a-94bd-1297f1a8e2ab success
-tour-service-1  | 2026-12-07T10:17:23.980Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=5d140d5f-8951-4e19-9e23-10dfcd168fe0 success
+graphql-api-1  | 2026-12-07T12:05:24.036Z  INFO 1 --- [graphql-api] [0.0-8080-exec-7] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
+graphql-api-1  | 2026-12-07T12:05:24.048Z  INFO 1 --- [graphql-api] [0.0-8080-exec-9] b.b.t.gateway.config.CachedTourClient    : cache hit key=travel:cache:directions:true
+graphql-api-1  | 2026-12-07T12:05:25.406Z  INFO 1 --- [graphql-api] [0.0-8080-exec-8] b.b.t.gateway.config.CachedTourClient    : cache miss key=travel:cache:directions:true
+tour-service-1  | 2026-12-07T12:05:24.034Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=ae7ae610-0885-4750-8408-74ea18c899f2 success
+tour-service-1  | 2026-12-07T12:05:25.404Z  INFO 1 --- [tour-service] [ault-executor-0] by.bsuir.travel.transport.RpcServer      : grpc server method=travel.v1.TourService/ListDirections correlationId=bd34e941-d652-41a3-9d05-516e1dd2d03b success

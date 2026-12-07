@@ -15,9 +15,20 @@ public final class BookingBusiness
   private final SeatPort seats;
   private final Function<String, List<Payment>> payments;
   private final Clock clock;
+  private final RefundPort refunds;
 
   public BookingBusiness(
       Store<Booking> store, SeatPort seats, Function<String, List<Payment>> payments, Clock clock) {
+    this(store, seats, payments, clock, RefundPort.NONE);
+  }
+
+  public BookingBusiness(
+      Store<Booking> store,
+      SeatPort seats,
+      Function<String, List<Payment>> payments,
+      Clock clock,
+      RefundPort refunds) {
+    this.refunds = refunds;
     this.store = store;
     this.seats = seats;
     this.payments = payments;
@@ -32,20 +43,20 @@ public final class BookingBusiness
 
   public Booking createBooking(CreateBookingInput i, String key, Principal p) {
     role(p, RoleCode.CLIENT);
-    return store.atomic(
+    String k = key(p, "createBooking", key);
+    String bid =
+        UUID.nameUUIDFromBytes(k.getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+    return store.atomicFor(
+        bid,
         () -> {
           String sid = id(i.scheduleId());
           require(
               i.travelerCount() > 0 && i.travelerCount() <= 100,
               "BAD_REQUEST",
               "Travelers must be in 1..100");
-          String k = key(p, "createBooking", key);
           String fingerprint = sid + ":" + i.travelerCount() + ":" + i.expectedPriceVersion();
           String old = store.receipt(k, fingerprint);
           if (old != null) return get(old);
-          String bid =
-              UUID.nameUUIDFromBytes(k.getBytes(java.nio.charset.StandardCharsets.UTF_8))
-                  .toString();
           var reservation = seats.reserve(bid, i);
           var s = reservation.schedule();
           var t = reservation.tour();
@@ -86,60 +97,113 @@ public final class BookingBusiness
 
   public Booking cancelBooking(CancelBookingInput i, String key, Principal p) {
     role(p, RoleCode.CLIENT, RoleCode.ADMIN, RoleCode.EMPLOYEE);
+    String bid = id(i.bookingId());
     var prepared =
-        store.atomic(
+        store.atomicFor(
+            bid,
             () -> {
-              var b = get(i.bookingId());
+              var b = get(bid);
               own(b, p);
               text(i.reason(), 255);
               String k = key(p, "cancelBooking", key), f = b.id() + ":" + i.reason();
               String old = store.receipt(k, f);
               if (old != null) return get(old);
-              if (b.status() == BookingStatus.CANCELLED) {
-                store.receipt(k, f, b.id());
-                return b;
-              }
-              if (b.status() == BookingStatus.CANCELLING) {
+              if (b.status() == BookingStatus.CANCELLED
+                  || b.status() == BookingStatus.CANCELLING
+                  || b.status() == BookingStatus.REFUND_PENDING) {
                 store.receipt(k, f, b.id());
                 return b;
               }
               require(
-                  b.status() == BookingStatus.PENDING_PAYMENT,
+                  b.status() == BookingStatus.PENDING_PAYMENT
+                      || b.status() == BookingStatus.CONFIRMED,
                   "INVALID_STATE",
-                  "Only an unpaid pending booking can be cancelled");
-              require(
-                  payments.apply(b.id()).stream()
-                      .noneMatch(
-                          x ->
-                              x.status() == PaymentStatus.PENDING
-                                  || x.status() == PaymentStatus.SUCCEEDED
-                                  || x.status() == PaymentStatus.REFUND_PENDING),
-                  "CONFLICT",
-                  "Booking has an active payment");
+                  "Booking cannot be cancelled");
+              if (b.status() == BookingStatus.CONFIRMED)
+                require(
+                    b.startsAt().isAfter(OffsetDateTime.now(clock)),
+                    "INVALID_STATE",
+                    "The departure has already started");
+              else
+                require(
+                    payments.apply(b.id()).stream()
+                        .noneMatch(
+                            x ->
+                                x.status() == PaymentStatus.PENDING
+                                    || x.status() == PaymentStatus.SUCCEEDED
+                                    || x.status() == PaymentStatus.REFUND_PENDING),
+                    "CONFLICT",
+                    "Booking has an active payment");
               var next = state(b, BookingStatus.CANCELLING);
               store.save(next, i.reason(), p.userId());
               store.receipt(k, f, b.id());
               return next;
             });
     if (prepared.status() == BookingStatus.CANCELLED) return prepared;
-    seats.release(prepared);
-    return store.atomic(
+    return finishCancellation(prepared.id(), i.reason(), p.userId());
+  }
+
+  /** Starts the cancellation of a booking whose departure was cancelled by the operator. */
+  public Booking cancelForDeparture(String bookingId) {
+    return store.atomicFor(
+        bookingId,
         () -> {
-          var current = get(prepared.id());
-          if (current.status() == BookingStatus.CANCELLED) return current;
+          var b = get(bookingId);
+          if (b.status() != BookingStatus.PENDING_PAYMENT && b.status() != BookingStatus.CONFIRMED)
+            return b;
+          var next = state(b, BookingStatus.CANCELLING);
+          store.save(next, "Departure cancelled", null);
+          return next;
+        });
+  }
+
+  /**
+   * Completes an accepted cancellation: returns the seats, then the money. Every step is durable
+   * and idempotent, so recovery may call this again after any failure.
+   */
+  public Booking finishCancellation(String bookingId, String reason, String actorId) {
+    var booking = get(bookingId);
+    if (booking.status() == BookingStatus.CANCELLED) return booking;
+    if (booking.status() == BookingStatus.CANCELLING) {
+      seats.release(booking);
+      if (refunds.paid(booking.id()))
+        booking = move(booking.id(), BookingStatus.REFUND_PENDING, reason, actorId);
+    }
+    if (booking.status() == BookingStatus.REFUND_PENDING || refunds.paymentStarted(booking.id())) {
+      try {
+        refunds.refund(booking.id(), reason);
+      } catch (DomainException e) {
+        // The cancellation is already accepted; recovery repeats the refund.
+        if (booking.status() == BookingStatus.REFUND_PENDING
+            && "SERVICE_UNAVAILABLE".equals(e.getCode())) return booking;
+        throw e;
+      }
+    }
+    return move(booking.id(), BookingStatus.CANCELLED, reason, actorId);
+  }
+
+  private Booking move(String bookingId, BookingStatus status, String reason, String actorId) {
+    return store.atomicFor(
+        bookingId,
+        () -> {
+          var current = get(bookingId);
+          if (current.status() == status || current.status() == BookingStatus.CANCELLED)
+            return current;
           require(
-              current.status() == BookingStatus.CANCELLING,
+              current.status() == BookingStatus.CANCELLING
+                  || current.status() == BookingStatus.REFUND_PENDING,
               "INVALID_STATE",
               "Cancellation state changed");
-          var result = state(current, BookingStatus.CANCELLED);
-          store.save(result, i.reason(), p.userId());
+          var result = state(current, status);
+          store.save(result, reason, actorId);
           return result;
         });
   }
 
   public Booking changeBookingStatus(ChangeBookingStatusInput i, Principal p) {
     role(p, RoleCode.EMPLOYEE, RoleCode.ADMIN);
-    return store.atomic(
+    return store.atomicFor(
+        id(i.bookingId()),
         () -> {
           var b = get(i.bookingId());
           text(i.reason(), 255);

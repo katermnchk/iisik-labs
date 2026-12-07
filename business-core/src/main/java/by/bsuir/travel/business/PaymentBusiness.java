@@ -33,9 +33,10 @@ public final class PaymentBusiness implements PaymentCommands {
 
   public Payment createPayment(CreatePaymentInput i, String key, Principal p) {
     role(p, RoleCode.CLIENT);
-    return store.atomic(
+    String bid = id(i.bookingId());
+    return store.atomicFor(
+        bid,
         () -> {
-          String bid = id(i.bookingId());
           var b = bookings.apply(bid);
           own(b, p);
           String k = key(p, "createPayment", key), f = bid;

@@ -9,18 +9,17 @@
 | User 9091 | user → GetUser; principal → GetPrincipal; registerProfile → RegisterProfile; updateUser → UpdateUser |
 | Tour 9092 | tour → GetTour; tours → ListTours; directions → ListDirections; schedule → GetSchedule; createTour → CreateTour; updateTour → UpdateTour; createSchedule → CreateSchedule; updateSchedule → UpdateSchedule; addAccommodation → AddAccommodation; addTransport → AddTransport; upsertDirection → UpsertDirection; reserve → ReserveSeats; release → ReleaseReservation |
 | Booking 9093 | booking → GetBooking; bookings → ListClientBookings; filtered → FilterBookings; summary → SummarizeBookings; createBooking → CreateBooking; cancelBooking → CancelBooking; changeBookingStatus → ChangeBookingStatus; claimPayment → ClaimPayment; expireBooking → ExpireBooking; releaseOrphanReservation → ReleaseOrphanReservation |
-| Payment 9094 | payments → ListBookingPayments; createPayment → CreatePayment; confirmPayment → ConfirmPayment; expirePayment → ExpirePayment |
+| Payment 9094 | payments → ListBookingPayments; createPayment → CreatePayment; confirmPayment → ConfirmPayment; expirePayment → ExpirePayment; requestRefund → RequestRefund |
 | Notification 9095 | notifications → ListUserNotifications |
 | Analytics 9096 | analytics → GetSalesAnalytics; popularity → GetPopularity |
 
 Регистрация/вход/проверка JWT и logout Gateway → Auth выполняются через REST отдельного Auth Service. Auth обращается к User по типизированному RPC. Проектные Authenticate/CreateUser в старом UserService не заменяют отдельный Auth Service ЛР5.
 
-В текущем runtime зарегистрировано 34 метода из 43 объявлений проектной схемы. Не зарегистрированы следующие 9 методов; они не используются текущим GraphQL и возвращают UNIMPLEMENTED:
+В текущем runtime зарегистрировано 35 методов из 43 объявлений проектной схемы. Не зарегистрированы следующие 8 методов; они не используются текущим GraphQL и возвращают UNIMPLEMENTED:
 
 - UserService: GetClientProfile, CreateUser, Authenticate.
 - TourService: ConfirmReservation.
 - BookingService: ListScheduleRecipients, GetPaymentContext, ApplyPaymentResult, ApplyRefundResult.
-- PaymentService: RequestRefund.
 
 Отдельный Auth Service выполняет регистрацию и вход. Подтверждение оплаты приходит в Booking через Kafka, а не через проектный ApplyPaymentResult. Неиспользуемые объявления не считаются работающими RPC.
 

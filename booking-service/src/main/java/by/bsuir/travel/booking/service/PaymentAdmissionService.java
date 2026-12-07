@@ -38,7 +38,7 @@ public class PaymentAdmissionService implements PaymentAdmission {
   public Boolean claimPayment(PaymentClaim i) {
     Rules.role(i.actor(), RoleCode.CLIENT);
     ReadSupport.id(i.paymentId());
-    j.execute("select pg_advisory_xact_lock(417204)");
+    by.bsuir.travel.persistence.BookingLock.acquire(j, i.bookingId());
     var b = read.booking(new GetBookingRequest(i.bookingId()));
     Rules.own(b, i.actor());
     Rules.require(
@@ -66,7 +66,7 @@ public class PaymentAdmissionService implements PaymentAdmission {
   @Transactional
   public Boolean expireBooking(String bookingId) {
     ReadSupport.id(bookingId);
-    j.execute("select pg_advisory_xact_lock(417204)");
+    by.bsuir.travel.persistence.BookingLock.acquire(j, bookingId);
     var b = read.booking(new GetBookingRequest(bookingId));
     if (b.status() == BookingStatus.CANCELLING || b.status() == BookingStatus.CANCELLED)
       return true; // Retry after Booking committed but the Payment transaction failed.
@@ -110,7 +110,7 @@ public class PaymentAdmissionService implements PaymentAdmission {
     ReadSupport.id(bookingId);
     // A read-only NOT_FOUND can observe an uncommitted create. Wait for its writer first,
     // and keep the lock through release so a retry cannot create a booking in between.
-    j.execute("select pg_advisory_xact_lock(417204)");
+    by.bsuir.travel.persistence.BookingLock.acquire(j, bookingId);
     if (!j.queryForList("select id from bookings where id=?::uuid", bookingId).isEmpty())
       return false;
     return seats.release(bookingId);

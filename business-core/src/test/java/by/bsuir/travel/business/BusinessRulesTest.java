@@ -219,7 +219,7 @@ class BusinessRulesTest {
   }
 
   @Test
-  void reservedScheduleCannotMoveOrBeCancelled() {
+  void reservedScheduleCannotMove() {
     var t = tours(3, 90000);
     code(
         "CONFLICT",
@@ -227,12 +227,6 @@ class BusinessRulesTest {
             t.updateSchedule(
                 new UpdateScheduleInput(
                     sid, now.plusDays(61), now.plusDays(63), null, null, null, 1),
-                staff));
-    code(
-        "CONFLICT",
-        () ->
-            t.updateSchedule(
-                new UpdateScheduleInput(sid, null, null, null, null, ScheduleStatus.CANCELLED, 1),
                 staff));
   }
 
@@ -662,5 +656,116 @@ class BusinessRulesTest {
     assertEquals(
         BookingStatus.CANCELLED, service.cancelBooking(input, "shared-cancel", client).status());
     assertEquals(9, t.schedule(sid).availableSeats());
+  }
+
+  /** Money side of a cancellation; {@code offline} imitates an unavailable Payment Service. */
+  static final class FakeRefunds implements RefundPort {
+    boolean paid, offline;
+    int refunds;
+
+    public boolean paid(String bookingId) {
+      return paid;
+    }
+
+    public boolean paymentStarted(String bookingId) {
+      return paid;
+    }
+
+    public void refund(String bookingId, String reason) {
+      if (offline) throw new DomainException("SERVICE_UNAVAILABLE", "Payment offline");
+      refunds++;
+    }
+  }
+
+  Booking confirmed(Store<Booking> data, TourBusiness t, String key) {
+    var b = bookings(t, data).createBooking(new CreateBookingInput(sid, 2, 1), key, client);
+    var paid =
+        new Booking(
+            b.id(),
+            b.clientId(),
+            b.scheduleId(),
+            b.directionId(),
+            b.tourTitle(),
+            b.directionName(),
+            b.startsAt(),
+            b.travelerCount(),
+            b.unitPrice(),
+            b.total(),
+            BookingStatus.CONFIRMED,
+            null,
+            b.createdAt(),
+            b.version() + 1,
+            List.of());
+    data.save(paid);
+    return paid;
+  }
+
+  @Test
+  void cancellingPaidBookingReturnsSeatsAndMoney() {
+    var t = tours(0, 90000);
+    var data = store();
+    var b = confirmed(data, t, "paid");
+    var money = new FakeRefunds();
+    money.paid = true;
+    var service = new BookingBusiness(data, t, id -> List.of(), clock, money);
+    var result = service.cancelBooking(new CancelBookingInput(b.id(), "Отмена"), "c", client);
+    assertEquals(BookingStatus.CANCELLED, result.status());
+    assertEquals(1, money.refunds);
+    assertEquals(10, t.schedule(sid).availableSeats());
+  }
+
+  @Test
+  void unavailablePaymentLeavesRefundPendingUntilRecovery() {
+    var t = tours(0, 90000);
+    var data = store();
+    var b = confirmed(data, t, "pending-refund");
+    var money = new FakeRefunds();
+    money.paid = true;
+    money.offline = true;
+    var service = new BookingBusiness(data, t, id -> List.of(), clock, money);
+    var result = service.cancelBooking(new CancelBookingInput(b.id(), "Отмена"), "c", client);
+    assertEquals(BookingStatus.REFUND_PENDING, result.status());
+    assertEquals(10, t.schedule(sid).availableSeats());
+    money.offline = false;
+    assertEquals(
+        BookingStatus.CANCELLED,
+        service.finishCancellation(b.id(), "Cancellation recovered", null).status());
+    service.finishCancellation(b.id(), "Cancellation recovered", null);
+    assertEquals(1, money.refunds);
+    assertEquals(10, t.schedule(sid).availableSeats());
+  }
+
+  @Test
+  void startedDepartureCannotBeCancelledByClient() {
+    var t = tours(0, 90000);
+    var data = store();
+    var b = confirmed(data, t, "started");
+    var later = Clock.offset(clock, java.time.Duration.ofDays(61));
+    var service = new BookingBusiness(data, t, id -> List.of(), later);
+    code(
+        "INVALID_STATE",
+        () -> service.cancelBooking(new CancelBookingInput(b.id(), "Отмена"), "c", client));
+  }
+
+  @Test
+  void cancelledDepartureAcceptsSoldSeatsAndCancelsTheirBookings() {
+    var t = tours(0, 90000);
+    var data = store();
+    var b = confirmed(data, t, "departure");
+    var s0 = t.schedule(sid);
+    var cancelled =
+        t.updateSchedule(
+            new UpdateScheduleInput(
+                sid, null, null, null, null, ScheduleStatus.CANCELLED, s0.version()),
+            staff);
+    assertEquals(ScheduleStatus.CANCELLED, cancelled.status());
+    var money = new FakeRefunds();
+    money.paid = true;
+    var service = new BookingBusiness(data, t, id -> List.of(), clock, money);
+    assertEquals(BookingStatus.CANCELLING, service.cancelForDeparture(b.id()).status());
+    assertEquals(
+        BookingStatus.CANCELLED,
+        service.finishCancellation(b.id(), "Departure cancelled", null).status());
+    assertEquals(1, money.refunds);
   }
 }

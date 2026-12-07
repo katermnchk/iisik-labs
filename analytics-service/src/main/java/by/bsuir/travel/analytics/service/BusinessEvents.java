@@ -116,6 +116,8 @@ public class BusinessEvents {
             event.occurredAt().withOffsetSameInstant(ZoneOffset.UTC).toLocalDate(),
             b.directionId(),
             b.travelerCount());
+      } else if (event.eventType().equals("PaymentRefunded")) {
+        refunded(mapper.treeToValue(event.payload(), PaymentSettled.class), event);
       } else throw new IllegalArgumentException("Unsupported analytics event");
       j.update("update analytics_projection_state set snapshot_at=clock_timestamp() where id=true");
       log.info(
@@ -129,5 +131,50 @@ public class BusinessEvents {
     } finally {
       MDC.remove("correlationId");
     }
+  }
+
+  /** Adds the REFUND fact and takes the tourists back out of load and popularity. */
+  private void refunded(PaymentSettled settled, Outbox.Event event) {
+    var p = settled.payment();
+    var b = settled.booking();
+    if (!event.aggregateId().equals(p.id())
+        || !b.id().equals(p.bookingId())
+        || p.status() != PaymentStatus.REFUNDED)
+      throw new IllegalArgumentException("Refund event identity");
+    int inserted =
+        j.update(
+            "insert into"
+                + " sales_facts(fact_id,source_event_id,source_operation_id,payment_id,booking_id,schedule_id,direction_id,amount_minor,currency,fact_type,occurred_at)"
+                + " values"
+                + " (?::uuid,?::uuid,?::uuid,?::uuid,?::uuid,?::uuid,?::uuid,?,'BYN','REFUND',?) on"
+                + " conflict do nothing",
+            event.eventId(),
+            event.eventId(),
+            p.id(),
+            p.id(),
+            b.id(),
+            b.scheduleId(),
+            b.directionId(),
+            p.amount().amountMinor(),
+            event.occurredAt());
+    if (inserted == 0) return;
+    j.update(
+        "update schedule_load_facts set confirmed_seats=greatest(confirmed_seats-?,0),"
+            + "updated_at=now() where schedule_id=?::uuid",
+        b.travelerCount(),
+        b.scheduleId());
+    // Popularity is taken back from the day of the sale, not of the refund.
+    for (var sale :
+        j.queryForList(
+            "select (occurred_at at time zone 'UTC')::date as day from sales_facts"
+                + " where payment_id=?::uuid and fact_type='SALE'",
+            p.id()))
+      j.update(
+          "update direction_popularity_daily set"
+              + " confirmed_tourists=greatest(confirmed_tourists-?,0)"
+              + " where day=? and direction_id=?::uuid",
+          b.travelerCount(),
+          sale.get("day"),
+          b.directionId());
   }
 }

@@ -43,4 +43,22 @@ class PopularityWindowTest {
                 null));
     verify(tours).tours(any());
   }
+
+  @Test
+  void unavailableAnalyticsFallsBackToDepartureOrder() {
+    var analytics = mock(AnalyticsClient.class);
+    when(analytics.popularity(any()))
+        .thenThrow(new by.bsuir.travel.contracts.DomainException("SERVICE_UNAVAILABLE", "down"));
+    var tours = mock(TourClient.class);
+    new TravelQueryService(null, tours, null, null, null, analytics, Clock.systemUTC())
+        .tours(
+            null,
+            new TourSort(TourSortField.POPULARITY, SortDirection.DESC),
+            new PageInput(0, 10),
+            null);
+    var sent = org.mockito.ArgumentCaptor.forClass(ListToursRequest.class);
+    verify(tours).tours(sent.capture());
+    assertEquals(TourSortField.STARTS_AT, sent.getValue().sort().field());
+    assertNull(sent.getValue().popularityAsOf());
+  }
 }

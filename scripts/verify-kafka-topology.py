@@ -10,11 +10,11 @@ assert expected.issubset(names),'Missing domain topics: '+str(expected-set(names
 description=cli('kafka-topics.sh','--describe','--topic','(user|tour|booking|payment)\\.events\\.v1.*')
 for line in description.splitlines():
  if 'PartitionCount:' in line:assert 'PartitionCount: 3' in line,line
-for topic,consumer in [('user.events.v1','notification'),('booking.events.v1','notification'),('payment.events.v1','notification'),('payment.events.v1','booking'),('payment.events.v1','analytics'),('tour.events.v1','analytics'),('tour.events.v1','notification')]:
+for topic,consumer in [('user.events.v1','notification'),('booking.events.v1','notification'),('payment.events.v1','notification'),('payment.events.v1','booking'),('payment.events.v1','analytics'),('tour.events.v1','analytics'),('tour.events.v1','notification'),('tour.events.v1','booking')]:
  assert topic+'.'+consumer+'.dlt' in names,(topic,consumer)
 print('PASS four domain topics, three partitions each, independent consumer DLTs')
 
-subscriptions={'booking':{'payment.events.v1'},'analytics':{'payment.events.v1','tour.events.v1'},'notification':{'user.events.v1','tour.events.v1','booking.events.v1','payment.events.v1'}}
+subscriptions={'booking':{'payment.events.v1','tour.events.v1'},'analytics':{'payment.events.v1','tour.events.v1'},'notification':{'user.events.v1','tour.events.v1','booking.events.v1','payment.events.v1'}}
 assignments={}
 for consumer,topics in subscriptions.items():
  members=cli('kafka-consumer-groups.sh','--describe','--group','travel-'+consumer+'-v1','--members','--verbose')
